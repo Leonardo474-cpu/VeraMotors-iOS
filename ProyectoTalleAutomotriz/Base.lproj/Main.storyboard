@@ -468,29 +468,29 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="SvS-02-top">
+                                <rect key="frame" x="20" y="111" width="353" height="60"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Mi servicio" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="jqf-XC-DEo">
+                                        <rect key="frame" x="0" y="0" width="353" height="34"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
+                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Conoce el estado de tu vehículo." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="SvL-02-sub">
+                                        <rect key="frame" x="0" y="42" width="353" height="18"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </label>
+                                </subviews>
+                            </stackView>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-00-scr">
-                                <rect key="frame" x="0" y="103" width="393" height="660"/>
+                                <rect key="frame" x="0" y="171" width="393" height="592"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-00-box">
-                                        <rect key="frame" x="20" y="16" width="353" height="726"/>
+                                        <rect key="frame" x="20" y="20" width="353" height="618"/>
                                         <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="SvS-02-top">
-                                                <rect key="frame" x="0" y="0" width="353" height="60"/>
-                                                <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Mi servicio" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="jqf-XC-DEo">
-                                                        <rect key="frame" x="0" y="0" width="353" height="34"/>
-                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
-                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </label>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Conoce el estado de tu vehículo." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="SvL-02-sub">
-                                                        <rect key="frame" x="0" y="42" width="353" height="18"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
                                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hv8-qQ-EYB">
-                                                <rect key="frame" x="0" y="84" width="353" height="156"/>
+                                                <rect key="frame" x="0" y="0" width="353" height="156"/>
                                                 <subviews>
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="SvS-02-sum">
                                                         <rect key="frame" x="16" y="16" width="321" height="124"/>
@@ -555,13 +555,18 @@
                                                                     </label>
                                                                 </subviews>
                                                             </stackView>
-                                                            <progressView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XKB-Hy-GuO">
+                                                            <progressView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XKB-Hy-GuO">
                                                                 <rect key="frame" x="0" y="90" width="321" height="6"/>
                                                                 <constraints>
                                                                     <constraint firstAttribute="height" constant="6" id="SvC-02-007"/>
                                                                 </constraints>
                                                                 <color key="progressTintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                 <color key="trackTintColor" red="0.796078431" green="0.850980392" blue="0.91372549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <real key="value" value="3"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
                                                             </progressView>
                                                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Etapa actual" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="5qc-wa-rae">
                                                                 <rect key="frame" x="0" y="108" width="321" height="16"/>
@@ -585,32 +590,31 @@
                                                 </userDefinedRuntimeAttributes>
                                             </view>
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="SvS-02-tim">
-                                                <rect key="frame" x="0" y="264" width="353" height="390"/>
+                                                <rect key="frame" x="0" y="180" width="353" height="366"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Etapas del servicio" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="KQ8-uY-PSP">
                                                         <rect key="frame" x="0" y="0" width="353" height="22"/>
                                                         <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
                                                         <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                     </label>
-                                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" bounces="NO" alwaysBounceVertical="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="64" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="oj4-7g-Da7">
-                                                        <rect key="frame" x="0" y="30" width="353" height="360"/>
+                                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" scrollEnabled="NO" bounces="NO" alwaysBounceVertical="NO" showsVerticalScrollIndicator="NO" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" rowHeight="56" estimatedRowHeight="56" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="oj4-7g-Da7">
+                                                        <rect key="frame" x="0" y="30" width="353" height="336"/>
                                                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                         <constraints>
-                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="120" id="SvC-02-012"/>
-                                                            <constraint firstAttribute="height" priority="249" constant="360" id="SvC-02-013"/>
+                                                            <constraint firstAttribute="height" priority="999" constant="336" id="SvC-02-013"/>
                                                         </constraints>
                                                         <prototypes>
                                                             <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="EtapaCell" textLabel="Cc0-3A-CWm" detailTextLabel="wQy-MM-zfn" style="IBUITableViewCellStyleSubtitle" id="ZZY-fr-uvP">
-                                                                <rect key="frame" x="0.0" y="50" width="353" height="51"/>
+                                                                <rect key="frame" x="0.0" y="0" width="353" height="56"/>
                                                                 <autoresizingMask key="autoresizingMask"/>
                                                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="ZZY-fr-uvP" id="HmS-mq-tBC">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="51"/>
+                                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="56"/>
                                                                     <autoresizingMask key="autoresizingMask"/>
                                                                     <subviews>
                                                                         <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Etapa" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="Cc0-3A-CWm">
                                                                             <rect key="frame" x="20" y="8" width="32" height="14.333333333333334"/>
                                                                             <autoresizingMask key="autoresizingMask"/>
-                                                                            <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                                                             <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                             <nil key="highlightedColor"/>
                                                                         </label>
@@ -623,13 +627,14 @@
                                                                         </label>
                                                                     </subviews>
                                                                 </tableViewCellContentView>
+                                                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                                             </tableViewCell>
                                                         </prototypes>
                                                     </tableView>
                                                 </subviews>
                                             </stackView>
                                             <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ccf157ea">
-                                                <rect key="frame" x="0" y="678" width="353" height="48"/>
+                                                <rect key="frame" x="0" y="570" width="353" height="48"/>
                                                 <constraints>
                                                     <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="SvC-02-014"/>
                                                 </constraints>
@@ -650,22 +655,98 @@
                                     </stackView>
                                 </subviews>
                                 <constraints>
-                                    <constraint firstItem="VMs-00-box" firstAttribute="leading" secondItem="VMs-00-scr" secondAttribute="leading" constant="20" id="SvC-02-015"/>
-                                    <constraint firstItem="VMs-00-scr" firstAttribute="trailing" secondItem="VMs-00-box" secondAttribute="trailing" constant="20" id="SvC-02-016"/>
-                                    <constraint firstItem="VMs-00-box" firstAttribute="top" secondItem="VMs-00-scr" secondAttribute="top" constant="16" id="SvC-02-017"/>
-                                    <constraint firstItem="VMs-00-scr" firstAttribute="bottom" secondItem="VMs-00-box" secondAttribute="bottom" constant="16" id="SvC-02-018"/>
-                                    <constraint firstItem="VMs-00-box" firstAttribute="width" secondItem="VMs-00-scr" secondAttribute="width" constant="-40" id="SvC-02-019"/>
+                                    <constraint firstItem="VMs-00-box" firstAttribute="leading" secondItem="Stg-21-cnt" secondAttribute="leading" constant="20" id="Stc-21-001"/>
+                                    <constraint firstItem="Stg-21-cnt" firstAttribute="trailing" secondItem="VMs-00-box" secondAttribute="trailing" constant="20" id="Stc-21-002"/>
+                                    <constraint firstItem="VMs-00-box" firstAttribute="top" secondItem="Stg-21-cnt" secondAttribute="top" constant="20" id="Stc-21-003"/>
+                                    <constraint firstItem="Stg-21-cnt" firstAttribute="bottom" secondItem="VMs-00-box" secondAttribute="bottom" constant="32" id="Stc-21-004"/>
+                                    <constraint firstItem="VMs-00-box" firstAttribute="width" secondItem="Stg-21-frm" secondAttribute="width" constant="-40" id="Stc-21-005"/>
                                 </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Stg-21-cnt"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Stg-21-frm"/>
+                            </scrollView>
+                            <scrollView hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Stv-21-nil">
+                                <rect key="frame" x="0" y="171" width="393" height="592"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Stv-21-box">
+                                        <rect key="frame" x="0" y="0" width="393" height="592"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Sts-21-emp">
+                                                <rect key="frame" x="20" y="211" width="353" height="170"/>
+                                                <subviews>
+                                                    <view clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Stb-21-ico">
+                                                        <rect key="frame" x="140.5" y="0" width="72" height="72"/>
+                                                        <subviews>
+                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="wrench" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Sti-21-ico">
+                                                                <rect key="frame" x="19" y="19" width="34" height="34"/>
+                                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="34" id="Stc-21-006"/>
+                                                                    <constraint firstAttribute="height" constant="34" id="Stc-21-007"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="72" id="Stc-21-008"/>
+                                                            <constraint firstAttribute="height" constant="72" id="Stc-21-009"/>
+                                                            <constraint firstItem="Sti-21-ico" firstAttribute="centerX" secondItem="Stb-21-ico" secondAttribute="centerX" id="Stc-21-010"/>
+                                                            <constraint firstItem="Sti-21-ico" firstAttribute="centerY" secondItem="Stb-21-ico" secondAttribute="centerY" id="Stc-21-011"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <real key="value" value="20"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sin servicios activos" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Stl-21-ttl">
+                                                        <rect key="frame" x="0" y="84" width="353" height="22"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Cuando tu vehículo ingrese al taller, podrás consultar aquí el avance de su servicio." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Stl-21-msg">
+                                                        <rect key="frame" x="0" y="118" width="353" height="52"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                        </subviews>
+                                        <constraints>
+                                            <constraint firstItem="Sts-21-emp" firstAttribute="centerY" secondItem="Stv-21-box" secondAttribute="centerY" id="Stc-21-012"/>
+                                            <constraint firstItem="Sts-21-emp" firstAttribute="top" relation="greaterThanOrEqual" secondItem="Stv-21-box" secondAttribute="top" constant="20" id="Stc-21-013"/>
+                                            <constraint firstItem="Sts-21-emp" firstAttribute="leading" secondItem="Stv-21-box" secondAttribute="leading" constant="20" id="Stc-21-014"/>
+                                            <constraint firstItem="Stv-21-box" firstAttribute="trailing" secondItem="Sts-21-emp" secondAttribute="trailing" constant="20" id="Stc-21-015"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Stv-21-box" firstAttribute="leading" secondItem="Stg-21-nil" secondAttribute="leading" id="Stc-21-016"/>
+                                    <constraint firstItem="Stg-21-nil" firstAttribute="trailing" secondItem="Stv-21-box" secondAttribute="trailing" id="Stc-21-017"/>
+                                    <constraint firstItem="Stv-21-box" firstAttribute="top" secondItem="Stg-21-nil" secondAttribute="top" id="Stc-21-018"/>
+                                    <constraint firstItem="Stg-21-nil" firstAttribute="bottom" secondItem="Stv-21-box" secondAttribute="bottom" id="Stc-21-019"/>
+                                    <constraint firstItem="Stv-21-box" firstAttribute="width" secondItem="Stg-21-vie" secondAttribute="width" id="Stc-21-020"/>
+                                    <constraint firstItem="Stv-21-box" firstAttribute="height" relation="greaterThanOrEqual" secondItem="Stg-21-vie" secondAttribute="height" id="Stc-21-021"/>
+                                    <constraint firstItem="Stv-21-box" firstAttribute="height" secondItem="Stg-21-vie" secondAttribute="height" priority="249" id="Stc-21-022"/>
+                                </constraints>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Stg-21-nil"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Stg-21-vie"/>
                             </scrollView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="BvF-wK-Vdw"/>
                         <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="VMs-00-scr" firstAttribute="leading" secondItem="BvF-wK-Vdw" secondAttribute="leading" id="SvC-02-020"/>
-                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="trailing" secondItem="VMs-00-scr" secondAttribute="trailing" id="SvC-02-021"/>
-                            <constraint firstItem="VMs-00-scr" firstAttribute="top" secondItem="BvF-wK-Vdw" secondAttribute="top" id="SvC-02-022"/>
-                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="bottom" secondItem="VMs-00-scr" secondAttribute="bottom" id="SvC-02-023"/>
+                            <constraint firstItem="SvS-02-top" firstAttribute="leading" secondItem="BvF-wK-Vdw" secondAttribute="leading" constant="20" id="Stc-21-023"/>
+                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="trailing" secondItem="SvS-02-top" secondAttribute="trailing" constant="20" id="Stc-21-024"/>
+                            <constraint firstItem="SvS-02-top" firstAttribute="top" secondItem="BvF-wK-Vdw" secondAttribute="top" constant="8" id="Stc-21-025"/>
+                            <constraint firstItem="VMs-00-scr" firstAttribute="leading" secondItem="BvF-wK-Vdw" secondAttribute="leading" id="Stc-21-026"/>
+                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="trailing" secondItem="VMs-00-scr" secondAttribute="trailing" id="Stc-21-027"/>
+                            <constraint firstItem="VMs-00-scr" firstAttribute="top" secondItem="SvS-02-top" secondAttribute="bottom" id="Stc-21-028"/>
+                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="bottom" secondItem="VMs-00-scr" secondAttribute="bottom" id="Stc-21-029"/>
+                            <constraint firstItem="Stv-21-nil" firstAttribute="leading" secondItem="BvF-wK-Vdw" secondAttribute="leading" id="Stc-21-030"/>
+                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="trailing" secondItem="Stv-21-nil" secondAttribute="trailing" id="Stc-21-031"/>
+                            <constraint firstItem="Stv-21-nil" firstAttribute="top" secondItem="SvS-02-top" secondAttribute="bottom" id="Stc-21-032"/>
+                            <constraint firstItem="BvF-wK-Vdw" firstAttribute="bottom" secondItem="Stv-21-nil" secondAttribute="bottom" id="Stc-21-033"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="OsP-7U-Xs4"/>
@@ -676,6 +757,8 @@
                         <outlet property="lblProgreso" destination="yc5-fy-fyM" id="5sx-5W-cY9"/>
                         <outlet property="lblVehiculo" destination="BVR-4b-U4h" id="67q-0E-g6T"/>
                         <outlet property="prgProgreso" destination="XKB-Hy-GuO" id="lUV-QP-4IU"/>
+                        <outlet property="vistaVacia" destination="Stv-21-nil" id="Sto-21-emp"/>
+                        <outlet property="vistaServicio" destination="VMs-00-scr" id="Sto-21-srv"/>
                         <outlet property="tblEtapas" destination="oj4-7g-Da7" id="cFz-Gs-rox"/>
                     </connections>
                 </viewController>
