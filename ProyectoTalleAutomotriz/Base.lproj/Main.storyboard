@@ -1544,107 +1544,89 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-04-scr">
-                                <rect key="frame" x="0" y="103" width="393" height="660"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-04-box">
+                                <rect key="frame" x="20" y="123" width="353" height="620"/>
                                 <subviews>
-                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-04-box">
-                                        <rect key="frame" x="0" y="0" width="393" height="660"/>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Aps-02-top">
+                                        <rect key="frame" x="0" y="0" width="353" height="60"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Mis citas" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="b8973630">
-                                                <rect key="frame" x="20" y="20" width="353" height="34"/>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Mis citas" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="b8973630">
+                                                <rect key="frame" x="0" y="0" width="353" height="34"/>
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
-                                                <color key="textColor" red="0.078431373" green="0.137254902" blue="0.203921569" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="9c8ca3c8">
-                                                <rect key="frame" x="20" y="70" width="353" height="48"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="VMc-AL-138"/>
-                                                </constraints>
-                                                <buttonConfiguration key="configuration" style="filled" title="Solicitar nueva cita" titleAlignment="center" cornerStyle="fixed">
-                                                    <backgroundConfiguration key="background" cornerRadius="12">
-                                                        <color key="backgroundColor" red="0" green="0.215686275" blue="0.435294118" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </backgroundConfiguration>
-                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
-                                                    <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <color key="baseBackgroundColor" red="0" green="0.215686275" blue="0.435294118" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <segue destination="Rm5-i1-iGd" kind="show" identifier="mostrarAgregarCita" id="yw3-5H-e6M"/>
-                                                </connections>
-                                            </button>
-                                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Kjr-Pu-gD9">
-                                                <rect key="frame" x="20" y="142" width="353" height="498"/>
-                                                <color key="backgroundColor" red="0.97254902" green="0.976470588" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="120" id="VMc-AL-139"/>
-                                                </constraints>
-                                                <color key="separatorColor" red="0.878431373" green="0.898039216" blue="0.929411765" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <prototypes>
-                                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="CitaCell" textLabel="28V-aS-Y9x" detailTextLabel="JhR-b8-iEu" style="IBUITableViewCellStyleSubtitle" id="Kfv-bM-TE5">
-                                                        <rect key="frame" x="0.0" y="50" width="353" height="51"/>
-                                                        <autoresizingMask key="autoresizingMask"/>
-                                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Kfv-bM-TE5" id="5fV-MT-mio">
-                                                            <rect key="frame" x="0.0" y="0.0" width="353" height="51"/>
-                                                            <autoresizingMask key="autoresizingMask"/>
-                                                            <subviews>
-                                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="28V-aS-Y9x">
-                                                                    <rect key="frame" x="16" y="8" width="25" height="14.333333333333334"/>
-                                                                    <autoresizingMask key="autoresizingMask"/>
-                                                                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
-                                                                    <color key="textColor" red="0.078431373" green="0.137254902" blue="0.203921569" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                    <nil key="highlightedColor"/>
-                                                                </label>
-                                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Subtitle" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="JhR-b8-iEu">
-                                                                    <rect key="frame" x="15.999999999999996" y="24.333333333333336" width="52.666666666666664" height="18"/>
-                                                                    <autoresizingMask key="autoresizingMask"/>
-                                                                    <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                                                    <color key="textColor" red="0.360784314" green="0.4" blue="0.458823529" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                    <nil key="highlightedColor"/>
-                                                                </label>
-                                                            </subviews>
-                                                        </tableViewCellContentView>
-                                                    </tableViewCell>
-                                                </prototypes>
-                                                <userDefinedRuntimeAttributes>
-                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                        <real key="value" value="14"/>
-                                                    </userDefinedRuntimeAttribute>
-                                                </userDefinedRuntimeAttributes>
-                                            </tableView>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Organiza tus visitas al taller." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Apl-02-sub">
+                                                <rect key="frame" x="0" y="42" width="353" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
                                         </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="9c8ca3c8">
+                                        <rect key="frame" x="0" y="84" width="353" height="48"/>
                                         <constraints>
-                                            <constraint firstItem="b8973630" firstAttribute="leading" secondItem="VMs-04-box" secondAttribute="leading" constant="20" id="VMc-AL-140"/>
-                                            <constraint firstItem="VMs-04-box" firstAttribute="trailing" secondItem="b8973630" secondAttribute="trailing" constant="20" id="VMc-AL-141"/>
-                                            <constraint firstItem="b8973630" firstAttribute="top" secondItem="VMs-04-box" secondAttribute="top" constant="20" id="VMc-AL-142"/>
-                                            <constraint firstItem="9c8ca3c8" firstAttribute="leading" secondItem="VMs-04-box" secondAttribute="leading" constant="20" id="VMc-AL-143"/>
-                                            <constraint firstItem="VMs-04-box" firstAttribute="trailing" secondItem="9c8ca3c8" secondAttribute="trailing" constant="20" id="VMc-AL-144"/>
-                                            <constraint firstItem="9c8ca3c8" firstAttribute="top" secondItem="b8973630" secondAttribute="bottom" constant="16" id="VMc-AL-145"/>
-                                            <constraint firstItem="Kjr-Pu-gD9" firstAttribute="leading" secondItem="VMs-04-box" secondAttribute="leading" constant="20" id="VMc-AL-146"/>
-                                            <constraint firstItem="VMs-04-box" firstAttribute="trailing" secondItem="Kjr-Pu-gD9" secondAttribute="trailing" constant="20" id="VMc-AL-147"/>
-                                            <constraint firstItem="Kjr-Pu-gD9" firstAttribute="top" secondItem="9c8ca3c8" secondAttribute="bottom" constant="24" id="VMc-AL-148"/>
-                                            <constraint firstItem="VMs-04-box" firstAttribute="bottom" secondItem="Kjr-Pu-gD9" secondAttribute="bottom" constant="20" id="VMc-AL-149"/>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="Apc-02-001"/>
                                         </constraints>
-                                    </view>
+                                        <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="calendar.badge.plus" catalog="system" imagePlacement="leading" imagePadding="8" title="Solicitar cita" cornerStyle="fixed">
+                                            <backgroundConfiguration key="background" cornerRadius="12">
+                                                <color key="backgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </backgroundConfiguration>
+                                            <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
+                                            <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <color key="baseBackgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <segue destination="Rm5-i1-iGd" kind="show" identifier="mostrarAgregarCita" id="yw3-5H-e6M"/>
+                                        </connections>
+                                    </button>
+                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="80" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Kjr-Pu-gD9">
+                                        <rect key="frame" x="0" y="156" width="353" height="464"/>
+                                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <color key="separatorColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <inset key="separatorInset" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
+                                        <prototypes>
+                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="CitaCell" textLabel="28V-aS-Y9x" detailTextLabel="JhR-b8-iEu" style="IBUITableViewCellStyleSubtitle" id="Kfv-bM-TE5">
+                                                <rect key="frame" x="0.0" y="50" width="353" height="80"/>
+                                                <autoresizingMask key="autoresizingMask"/>
+                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Kfv-bM-TE5" id="5fV-MT-mio">
+                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="80"/>
+                                                    <autoresizingMask key="autoresizingMask"/>
+                                                    <subviews>
+                                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Motivo" numberOfLines="0" textAlignment="natural" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="28V-aS-Y9x">
+                                                            <rect key="frame" x="16" y="21" width="60" height="20"/>
+                                                            <autoresizingMask key="autoresizingMask"/>
+                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                            <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Fecha · Estado" numberOfLines="0" textAlignment="natural" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="JhR-b8-iEu">
+                                                            <rect key="frame" x="16" y="43" width="120" height="16"/>
+                                                            <autoresizingMask key="autoresizingMask"/>
+                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                            <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            <nil key="highlightedColor"/>
+                                                        </label>
+                                                    </subviews>
+                                                    <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" priority="999" constant="80" id="Apc-02-002"/>
+                                                </constraints>
+                                            </tableViewCellContentView>
+                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </tableViewCell>
+                                        </prototypes>
+                                    </tableView>
                                 </subviews>
-                                <constraints>
-                                    <constraint firstItem="VMs-04-box" firstAttribute="leading" secondItem="VMs-04-scr" secondAttribute="leading" id="VMc-AL-150"/>
-                                    <constraint firstItem="VMs-04-scr" firstAttribute="trailing" secondItem="VMs-04-box" secondAttribute="trailing" id="VMc-AL-151"/>
-                                    <constraint firstItem="VMs-04-box" firstAttribute="top" secondItem="VMs-04-scr" secondAttribute="top" id="VMc-AL-152"/>
-                                    <constraint firstItem="VMs-04-scr" firstAttribute="bottom" secondItem="VMs-04-box" secondAttribute="bottom" id="VMc-AL-153"/>
-                                    <constraint firstItem="VMs-04-box" firstAttribute="width" secondItem="VMs-04-scr" secondAttribute="width" id="VMc-AL-154"/>
-                                    <constraint firstItem="VMs-04-box" firstAttribute="height" relation="greaterThanOrEqual" secondItem="VMs-04-scr" secondAttribute="height" id="VMc-AL-155"/>
-                                    <constraint firstItem="VMs-04-box" firstAttribute="height" priority="249" secondItem="VMs-04-scr" secondAttribute="height" id="VMc-AL-156"/>
-                                </constraints>
-                            </scrollView>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="66ce2a5a"/>
-                        <color key="backgroundColor" red="0.97254902" green="0.976470588" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <color key="tintColor" red="0" green="0.215686275" blue="0.435294118" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="VMs-04-scr" firstAttribute="leading" secondItem="66ce2a5a" secondAttribute="leading" id="VMc-AL-157"/>
-                            <constraint firstItem="66ce2a5a" firstAttribute="trailing" secondItem="VMs-04-scr" secondAttribute="trailing" id="VMc-AL-158"/>
-                            <constraint firstItem="VMs-04-scr" firstAttribute="top" secondItem="66ce2a5a" secondAttribute="top" id="VMc-AL-159"/>
-                            <constraint firstItem="66ce2a5a" firstAttribute="bottom" secondItem="VMs-04-scr" secondAttribute="bottom" id="VMc-AL-160"/>
+                            <constraint firstItem="VMs-04-box" firstAttribute="leading" secondItem="66ce2a5a" secondAttribute="leading" constant="20" id="Apc-02-003"/>
+                            <constraint firstItem="66ce2a5a" firstAttribute="trailing" secondItem="VMs-04-box" secondAttribute="trailing" constant="20" id="Apc-02-004"/>
+                            <constraint firstItem="VMs-04-box" firstAttribute="top" secondItem="66ce2a5a" secondAttribute="top" constant="20" id="Apc-02-005"/>
+                            <constraint firstItem="66ce2a5a" firstAttribute="bottom" secondItem="VMs-04-box" secondAttribute="bottom" constant="20" id="Apc-02-006"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="0sm-Q4-4IP"/>
@@ -1957,6 +1939,7 @@
         <image name="bell.badge.fill" catalog="system" width="116" height="128"/>
         <image name="bubble.left" catalog="system" width="128" height="118"/>
         <image name="calendar" catalog="system" width="128" height="111"/>
+        <image name="calendar.badge.plus" catalog="system" width="128" height="116"/>
         <image name="car" catalog="system" width="128" height="99"/>
         <image name="car.fill" catalog="system" width="128" height="99"/>
         <image name="chevron.right" catalog="system" width="64" height="128"/>
