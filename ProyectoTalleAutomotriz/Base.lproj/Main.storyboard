@@ -220,97 +220,157 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bg4-oY-J2A">
-                                <rect key="frame" x="24" y="235" width="345" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" title="+ Nuevo Reclamo"/>
-                                <connections>
-                                    <segue destination="EbY-3O-zrB" kind="show" identifier="mostrarAgregarReclamo" id="HOc-Sp-6V9"/>
-                                </connections>
-                            </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Registra  un reclamo o solicitud y da seguimiento a su estado" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="swH-DQ-Yzj">
-                                <rect key="frame" x="24" y="174.33333333333334" width="345" height="40.666666666666657"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Reclamos y solicitudes" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9041b98b">
-                                <rect key="frame" x="79.666666666666686" y="133" width="234" height="26.333333333333343"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="22"/>
-                                <color key="textColor" red="0.080000000000000002" green="0.12" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="7aM-nc-aez">
-                                <rect key="frame" x="35.666666666666657" y="331" width="322" height="315"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="315" id="NcX-hm-K5C"/>
-                                    <constraint firstAttribute="width" constant="322" id="gEK-Os-sWE"/>
-                                </constraints>
-                                <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ReclamoCell" textLabel="9V5-Qp-qs2" detailTextLabel="tbu-34-6ww" style="IBUITableViewCellStyleSubtitle" id="s8I-SI-hCd">
-                                        <rect key="frame" x="0.0" y="50" width="322" height="51"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="s8I-SI-hCd" id="8CB-g2-1xO">
-                                            <rect key="frame" x="0.0" y="0.0" width="322" height="51"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Título" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="9V5-Qp-qs2">
-                                                    <rect key="frame" x="20" y="8" width="32" height="14.333333333333334"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="0.0"/>
-                                                    <nil key="textColor"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                                <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Estado" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="tbu-34-6ww">
-                                                    <rect key="frame" x="20.000000000000004" y="24.333333333333336" width="47.333333333333336" height="18"/>
-                                                    <autoresizingMask key="autoresizingMask"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                    <nil key="textColor"/>
-                                                    <nil key="highlightedColor"/>
-                                                </label>
-                                            </subviews>
-                                        </tableViewCellContentView>
-                                    </tableViewCell>
-                                </prototypes>
-                            </tableView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Total de reclamos y solicitudes: 0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TfY-ti-NMf">
-                                <rect key="frame" x="24" y="285" width="345" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Toca un reclamo o solicitud para ver su descripción completa." textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UdZ-Ho-dKH">
-                                <rect key="frame" x="24" y="666" width="345" height="40.666666666666629"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Rcs-02-all">
+                                <rect key="frame" x="20" y="111" width="353" height="632"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Rcs-02-top">
+                                        <rect key="frame" x="0" y="0" width="353" height="60"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Reclamos" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="9041b98b">
+                                                <rect key="frame" x="0" y="0" width="353" height="34"/>
+                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
+                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Consulta el estado de tus solicitudes." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="swH-DQ-Yzj">
+                                                <rect key="frame" x="0" y="42" width="353" height="18"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                        </subviews>
+                                    </stackView>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bg4-oY-J2A">
+                                        <rect key="frame" x="0" y="84" width="353" height="48"/>
+                                        <constraints>
+                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="Rcc-02-018"/>
+                                        </constraints>
+                                        <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <buttonConfiguration key="configuration" style="filled" image="plus" catalog="system" imagePlacement="leading" imagePadding="8" title="Nuevo reclamo" cornerStyle="fixed">
+                                            <backgroundConfiguration key="background" cornerRadius="12">
+                                                <color key="backgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </backgroundConfiguration>
+                                            <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
+                                            <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            <color key="baseBackgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <segue destination="EbY-3O-zrB" kind="show" identifier="mostrarAgregarReclamo" id="HOc-Sp-6V9"/>
+                                        </connections>
+                                    </button>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Rcs-02-ctn">
+                                        <rect key="frame" x="0" y="156" width="353" height="476"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Reclamos registrados" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="TfY-ti-NMf">
+                                                <rect key="frame" x="0" y="0" width="353" height="17"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                            </label>
+                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rcv-02-lst">
+                                                <rect key="frame" x="0" y="29" width="353" height="447"/>
+                                                <subviews>
+                                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="80" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="7aM-nc-aez">
+                                                        <rect key="frame" x="0" y="0" width="353" height="447"/>
+                                                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <color key="separatorColor" red="0.843137255" green="0.874509804" blue="0.909803922" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <inset key="separatorInset" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
+                                                        <prototypes>
+                                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="ReclamoCell" textLabel="9V5-Qp-qs2" detailTextLabel="tbu-34-6ww" style="IBUITableViewCellStyleSubtitle" id="s8I-SI-hCd">
+                                                                <rect key="frame" x="0.0" y="0" width="353" height="80"/>
+                                                                <autoresizingMask key="autoresizingMask"/>
+                                                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="s8I-SI-hCd" id="8CB-g2-1xO">
+                                                                    <rect key="frame" x="0.0" y="0.0" width="353" height="80"/>
+                                                                    <autoresizingMask key="autoresizingMask"/>
+                                                                    <subviews>
+                                                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Título" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="9V5-Qp-qs2">
+                                                                            <rect key="frame" x="16" y="21" width="110" height="20"/>
+                                                                            <autoresizingMask key="autoresizingMask"/>
+                                                                            <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                                            <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                        <label opaque="NO" multipleTouchEnabled="YES" contentMode="left" insetsLayoutMarginsFromSafeArea="NO" text="Estado · Fecha" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="tbu-34-6ww">
+                                                                            <rect key="frame" x="16" y="43" width="130" height="16"/>
+                                                                            <autoresizingMask key="autoresizingMask"/>
+                                                                            <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                                            <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                            <nil key="highlightedColor"/>
+                                                                        </label>
+                                                                    </subviews>
+                                                                </tableViewCellContentView>
+                                                            <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </tableViewCell>
+                                                        </prototypes>
+                                                    </tableView>
+                                                    <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Rcs-02-emp">
+                                                        <rect key="frame" x="12" y="149.5" width="329" height="148"/>
+                                                        <subviews>
+                                                            <view clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rcb-02-ico">
+                                                                <rect key="frame" x="130.5" y="0" width="68" height="68"/>
+                                                                <subviews>
+                                                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="bubble.left" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Rci-02-ico">
+                                                                        <rect key="frame" x="18" y="18" width="32" height="32"/>
+                                                                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="32" id="Rcc-02-001"/>
+                                                                            <constraint firstAttribute="height" constant="32" id="Rcc-02-002"/>
+                                                                        </constraints>
+                                                                    </imageView>
+                                                                </subviews>
+                                                                <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="68" id="Rcc-02-003"/>
+                                                                    <constraint firstAttribute="height" constant="68" id="Rcc-02-004"/>
+                                                                    <constraint firstItem="Rci-02-ico" firstAttribute="centerX" secondItem="Rcb-02-ico" secondAttribute="centerX" id="Rcc-02-005"/>
+                                                                    <constraint firstItem="Rci-02-ico" firstAttribute="centerY" secondItem="Rcb-02-ico" secondAttribute="centerY" id="Rcc-02-006"/>
+                                                                </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <real key="value" value="20"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                            </view>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sin reclamos registrados" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Rcl-02-ttl">
+                                                                <rect key="frame" x="0" y="80" width="329" height="22"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Aquí podrás consultar y dar seguimiento a tus reclamos." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Rcl-02-tip">
+                                                                <rect key="frame" x="0" y="114" width="329" height="34"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                                                <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                                <constraints>
+                                                    <constraint firstItem="7aM-nc-aez" firstAttribute="leading" secondItem="Rcv-02-lst" secondAttribute="leading" id="Rcc-02-007"/>
+                                                    <constraint firstItem="Rcv-02-lst" firstAttribute="trailing" secondItem="7aM-nc-aez" secondAttribute="trailing" id="Rcc-02-008"/>
+                                                    <constraint firstItem="7aM-nc-aez" firstAttribute="top" secondItem="Rcv-02-lst" secondAttribute="top" id="Rcc-02-009"/>
+                                                    <constraint firstItem="Rcv-02-lst" firstAttribute="bottom" secondItem="7aM-nc-aez" secondAttribute="bottom" id="Rcc-02-010"/>
+                                                    <constraint firstItem="Rcs-02-emp" firstAttribute="centerY" secondItem="Rcv-02-lst" secondAttribute="centerY" id="Rcc-02-011"/>
+                                                    <constraint firstItem="Rcs-02-emp" firstAttribute="leading" secondItem="Rcv-02-lst" secondAttribute="leading" constant="12" id="Rcc-02-012"/>
+                                                    <constraint firstItem="Rcv-02-lst" firstAttribute="trailing" secondItem="Rcs-02-emp" secondAttribute="trailing" constant="12" id="Rcc-02-013"/>
+                                                </constraints>
+                                            </view>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
+                            </stackView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="zrp-o4-PSQ"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="TfY-ti-NMf" firstAttribute="leading" secondItem="zrp-o4-PSQ" secondAttribute="leading" constant="24" id="7QR-DV-vtd"/>
-                            <constraint firstItem="7aM-nc-aez" firstAttribute="top" secondItem="TfY-ti-NMf" secondAttribute="bottom" constant="25" id="7jY-EV-38k"/>
-                            <constraint firstItem="9041b98b" firstAttribute="centerX" secondItem="faS-N0-bYq" secondAttribute="centerX" id="Bfm-PU-LIJ"/>
-                            <constraint firstItem="zrp-o4-PSQ" firstAttribute="trailing" secondItem="UdZ-Ho-dKH" secondAttribute="trailing" constant="24" id="DAm-6T-gHO"/>
-                            <constraint firstItem="swH-DQ-Yzj" firstAttribute="top" secondItem="9041b98b" secondAttribute="bottom" constant="15" id="HZ0-EI-w4g"/>
-                            <constraint firstItem="UdZ-Ho-dKH" firstAttribute="top" secondItem="7aM-nc-aez" secondAttribute="bottom" constant="20" id="ImE-7X-AXG"/>
-                            <constraint firstItem="7aM-nc-aez" firstAttribute="centerX" secondItem="faS-N0-bYq" secondAttribute="centerX" id="PIQ-wb-u4e"/>
-                            <constraint firstItem="zrp-o4-PSQ" firstAttribute="trailing" secondItem="TfY-ti-NMf" secondAttribute="trailing" constant="24" id="Qon-IL-2MN"/>
-                            <constraint firstItem="zrp-o4-PSQ" firstAttribute="trailing" secondItem="Bg4-oY-J2A" secondAttribute="trailing" constant="24" id="XIB-kO-2Ui"/>
-                            <constraint firstItem="Bg4-oY-J2A" firstAttribute="leading" secondItem="zrp-o4-PSQ" secondAttribute="leading" constant="24" id="ari-AW-EZn"/>
-                            <constraint firstItem="TfY-ti-NMf" firstAttribute="top" secondItem="Bg4-oY-J2A" secondAttribute="bottom" constant="15" id="bch-vg-pgv"/>
-                            <constraint firstItem="zrp-o4-PSQ" firstAttribute="trailing" secondItem="swH-DQ-Yzj" secondAttribute="trailing" constant="24" id="cXe-KQ-zcO"/>
-                            <constraint firstItem="9041b98b" firstAttribute="top" secondItem="zrp-o4-PSQ" secondAttribute="top" constant="20" id="e3s-Go-v2Q"/>
-                            <constraint firstItem="UdZ-Ho-dKH" firstAttribute="leading" secondItem="zrp-o4-PSQ" secondAttribute="leading" constant="24" id="ikV-oP-VFT"/>
-                            <constraint firstItem="Bg4-oY-J2A" firstAttribute="top" secondItem="swH-DQ-Yzj" secondAttribute="bottom" constant="20" id="rla-My-xHv"/>
-                            <constraint firstItem="swH-DQ-Yzj" firstAttribute="leading" secondItem="zrp-o4-PSQ" secondAttribute="leading" constant="24" id="yYO-pq-h66"/>
+                            <constraint firstItem="Rcs-02-all" firstAttribute="leading" secondItem="zrp-o4-PSQ" secondAttribute="leading" constant="20" id="Rcc-02-014"/>
+                            <constraint firstItem="zrp-o4-PSQ" firstAttribute="trailing" secondItem="Rcs-02-all" secondAttribute="trailing" constant="20" id="Rcc-02-015"/>
+                            <constraint firstItem="Rcs-02-all" firstAttribute="top" secondItem="zrp-o4-PSQ" secondAttribute="top" constant="8" id="Rcc-02-016"/>
+                            <constraint firstItem="zrp-o4-PSQ" firstAttribute="bottom" secondItem="Rcs-02-all" secondAttribute="bottom" constant="20" id="Rcc-02-017"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="6jq-at-Qqp"/>
                     <connections>
                         <outlet property="lblResumen" destination="TfY-ti-NMf" id="6R0-0P-shS"/>
                         <outlet property="tblReclamos" destination="7aM-nc-aez" id="vJL-lD-B2K"/>
+                        <outlet property="vistaVacia" destination="Rcs-02-emp" id="Rco-02-emp"/>
                         <segue destination="9FB-mO-jHK" kind="show" identifier="mostrarDetalleReclamo" id="f5y-vw-Wn8"/>
                     </connections>
                 </viewController>
@@ -2201,6 +2261,7 @@
         <image name="exclamationmark.circle" catalog="system" width="128" height="128"/>
         <image name="house.fill" catalog="system" width="128" height="108"/>
         <image name="person.crop.circle.fill" catalog="system" width="128" height="128"/>
+        <image name="plus" catalog="system" width="128" height="128"/>
         <image name="star" catalog="system" width="128" height="120"/>
         <image name="wrench" catalog="system" width="128" height="128"/>
         <image name="wrench.and.screwdriver.fill" catalog="system" width="128" height="122"/>
