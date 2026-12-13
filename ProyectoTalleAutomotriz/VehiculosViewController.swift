@@ -10,10 +10,22 @@ class VehiculosViewController: UIViewController, UITableViewDelegate, UITableVie
     
     override func viewDidLoad() {
         super.viewDidLoad()
+
         tblVehiculos.delegate = self
         tblVehiculos.dataSource = self
+
+        configurarInterfaz()
         cargarVehiculos()
-        
+    }
+
+    private func configurarInterfaz() {
+        VeraMotorsTheme.styleScreen(view)
+        VeraMotorsTheme.styleCaption(lblResumen)
+        VeraMotorsTheme.styleTable(tblVehiculos)
+
+        tblVehiculos.layer.cornerRadius = 14
+        tblVehiculos.clipsToBounds = true
+        tblVehiculos.estimatedRowHeight = 76
     }
     
     private func cargarVehiculos() {
@@ -34,14 +46,25 @@ class VehiculosViewController: UIViewController, UITableViewDelegate, UITableVie
         return vehiculos.count
     }
 
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "VehiculoCell", for: indexPath)
+    func tableView(
+        _ tableView: UITableView,
+        cellForRowAt indexPath: IndexPath
+    ) -> UITableViewCell {
+
+        let cell = tableView.dequeueReusableCell(
+            withIdentifier: "VehiculoCell",
+            for: indexPath
+        )
+
         let vehiculo = vehiculos[indexPath.row]
+
+        VeraMotorsTheme.styleCell(cell)
 
         cell.textLabel?.text = vehiculo.nombreCompleto
         cell.detailTextLabel?.text = "Placa: \(vehiculo.placa)"
         cell.imageView?.image = UIImage(systemName: "car.fill")
-        cell.imageView?.tintColor = .systemBlue
+        cell.imageView?.tintColor = VeraMotorsTheme.primary
+
         return cell
     }
     

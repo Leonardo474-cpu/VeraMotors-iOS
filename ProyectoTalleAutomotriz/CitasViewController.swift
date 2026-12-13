@@ -9,9 +9,21 @@ class CitasViewController: UIViewController, UITableViewDelegate, UITableViewDat
     
     override func viewDidLoad() {
         super.viewDidLoad()
+
         tblCitas.delegate = self
         tblCitas.dataSource = self
+
+        configurarInterfaz()
         cargarCitas()
+    }
+
+    private func configurarInterfaz() {
+        VeraMotorsTheme.styleScreen(view)
+        VeraMotorsTheme.styleTable(tblCitas)
+
+        tblCitas.layer.cornerRadius = 14
+        tblCitas.clipsToBounds = true
+        tblCitas.estimatedRowHeight = 80
     }
     
     private func cargarCitas() {
@@ -55,6 +67,7 @@ class CitasViewController: UIViewController, UITableViewDelegate, UITableViewDat
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "CitaCell", for: indexPath)
+        VeraMotorsTheme.styleCell(cell)
 
         if let cita = cita(en: indexPath) {
             cell.textLabel?.text = cita.motivo

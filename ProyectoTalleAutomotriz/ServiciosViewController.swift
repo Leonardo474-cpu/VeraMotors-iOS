@@ -14,10 +14,32 @@ class ServiciosViewController: UIViewController, UITableViewDelegate, UITableVie
     
     override func viewDidLoad() {
         super.viewDidLoad()
+
         tblEtapas.delegate = self
         tblEtapas.dataSource = self
         tblEtapas.allowsSelection = false
-        
+
+        configurarInterfaz()
+    }
+
+    private func configurarInterfaz() {
+        VeraMotorsTheme.styleScreen(view)
+        VeraMotorsTheme.styleBody(lblVehiculo)
+        VeraMotorsTheme.styleCaption(lblPlaca)
+        VeraMotorsTheme.styleBody(lblEstado)
+        VeraMotorsTheme.styleBody(lblEtapaActual)
+        VeraMotorsTheme.styleCaption(lblProgreso)
+        VeraMotorsTheme.styleProgress(prgProgreso)
+        VeraMotorsTheme.styleTable(tblEtapas)
+
+        lblVehiculo.font = .systemFont(
+            ofSize: 17,
+            weight: .semibold
+        )
+
+        tblEtapas.layer.cornerRadius = 14
+        tblEtapas.clipsToBounds = true
+        tblEtapas.estimatedRowHeight = 64
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -55,6 +77,7 @@ class ServiciosViewController: UIViewController, UITableViewDelegate, UITableVie
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "EtapaCell", for: indexPath)
+        VeraMotorsTheme.styleCell(cell)
         cell.textLabel?.text = OrdenServicioEntity.etapas[indexPath.row]
 
         if let orden {
