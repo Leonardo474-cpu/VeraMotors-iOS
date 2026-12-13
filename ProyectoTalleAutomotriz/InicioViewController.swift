@@ -2,31 +2,17 @@ import UIKit
 import CoreData
 
 class InicioViewController: UIViewController {
+
     @IBOutlet weak var lblVehiculo: UILabel!
     @IBOutlet weak var lblPlaca: UILabel!
     @IBOutlet weak var lblEstado: UILabel!
     @IBOutlet weak var lblProgreso: UILabel!
     @IBOutlet weak var prgProgreso: UIProgressView!
     @IBOutlet weak var lblActualizacion: UILabel!
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
         configurarInterfaz()
-    }
-
-    private func configurarInterfaz() {
-        VeraMotorsTheme.styleScreen(view)
-        VeraMotorsTheme.styleBody(lblVehiculo)
-        VeraMotorsTheme.styleCaption(lblPlaca)
-        VeraMotorsTheme.styleBody(lblEstado)
-        VeraMotorsTheme.styleBody(lblProgreso)
-        VeraMotorsTheme.styleCaption(lblActualizacion)
-        VeraMotorsTheme.styleProgress(prgProgreso)
-
-        lblVehiculo.font = .systemFont(
-            ofSize: 17,
-            weight: .semibold
-        )
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -34,25 +20,92 @@ class InicioViewController: UIViewController {
         mostrarOrdenActual()
     }
 
+    private func configurarInterfaz() {
+        let azul = UIColor(
+            red: 49.0 / 255,
+            green: 93.0 / 255,
+            blue: 136.0 / 255,
+            alpha: 1
+        )
+
+        view.backgroundColor = UIColor(
+            red: 245.0 / 255,
+            green: 247.0 / 255,
+            blue: 250.0 / 255,
+            alpha: 1
+        )
+
+        view.tintColor = azul
+
+        VeraMotorsTheme.styleBody(lblVehiculo)
+        VeraMotorsTheme.styleCaption(lblPlaca)
+        VeraMotorsTheme.styleBody(lblEstado)
+        VeraMotorsTheme.styleBody(lblProgreso)
+        VeraMotorsTheme.styleCaption(lblActualizacion)
+
+        lblVehiculo.font = .systemFont(
+            ofSize: 18,
+            weight: .semibold
+        )
+
+        lblPlaca.font = .systemFont(ofSize: 13)
+
+        lblEstado.font = .systemFont(
+            ofSize: 14,
+            weight: .medium
+        )
+
+        lblProgreso.font = .systemFont(
+            ofSize: 15,
+            weight: .semibold
+        )
+
+        lblProgreso.textColor = azul
+        lblProgreso.textAlignment = .right
+
+        lblActualizacion.font = .systemFont(ofSize: 12)
+
+        prgProgreso.progressTintColor = azul
+
+        prgProgreso.trackTintColor = UIColor(
+            red: 203.0 / 255,
+            green: 217.0 / 255,
+            blue: 233.0 / 255,
+            alpha: 1
+        )
+
+        prgProgreso.layer.cornerRadius = 3
+        prgProgreso.clipsToBounds = true
+    }
+
     private func mostrarOrdenActual() {
-        guard let orden = OrdenServicioEntity.actual(en: contexto) else {
+        guard let orden = OrdenServicioEntity.actual(
+            en: contexto
+        ) else {
             lblVehiculo.text = "Sin servicio activo"
-            lblPlaca.text = "—"
+            lblPlaca.text = nil
             lblEstado.text = "Sin órdenes"
             lblEstado.textColor = .systemGray
-            lblProgreso.text = "Progreso del servicio: 0%"
+            lblProgreso.text = "0%"
             prgProgreso.progress = 0
-            lblActualizacion.text = "Última actualización: —"
+            lblActualizacion.text = nil
+            lblPlaca.isHidden = true
+            lblActualizacion.isHidden = true
             return
         }
+
+        lblPlaca.isHidden = false
+        lblActualizacion.isHidden = false
 
         lblVehiculo.text = orden.nombreVehiculo
         lblPlaca.text = orden.placaVehiculo
         lblEstado.text = orden.estadoTexto
         lblEstado.textColor = orden.colorEstado
-        lblProgreso.text = "Progreso del servicio: \(orden.progreso)%"
+        lblProgreso.text = "\(orden.progreso)%"
+
         prgProgreso.progress = Float(orden.progreso) / 100
-        lblActualizacion.text = "Última actualización: \(orden.ultimaActualizacion.textoCorto)"
+
+        lblActualizacion.text =
+            "Actualizado: \(orden.ultimaActualizacion.textoCorto)"
     }
-    
 }
