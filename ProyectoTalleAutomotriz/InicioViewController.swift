@@ -9,6 +9,26 @@ class InicioViewController: UIViewController {
     @IBOutlet weak var prgProgreso: UIProgressView!
     @IBOutlet weak var lblActualizacion: UILabel!
     
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        configurarInterfaz()
+    }
+
+    private func configurarInterfaz() {
+        VeraMotorsTheme.styleScreen(view)
+        VeraMotorsTheme.styleBody(lblVehiculo)
+        VeraMotorsTheme.styleCaption(lblPlaca)
+        VeraMotorsTheme.styleBody(lblEstado)
+        VeraMotorsTheme.styleBody(lblProgreso)
+        VeraMotorsTheme.styleCaption(lblActualizacion)
+        VeraMotorsTheme.styleProgress(prgProgreso)
+
+        lblVehiculo.font = .systemFont(
+            ofSize: 17,
+            weight: .semibold
+        )
+    }
+
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         mostrarOrdenActual()
