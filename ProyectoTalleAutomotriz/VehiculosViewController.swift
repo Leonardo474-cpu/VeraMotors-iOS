@@ -1,12 +1,10 @@
 import UIKit
 import CoreData
 
-class VehiculosViewController: UIViewController,
-    UITableViewDelegate,
-    UITableViewDataSource,
-    AgregarVehiculoDelegate {
+class VehiculosViewController: UIViewController, UITableViewDataSource {
 
     @IBOutlet weak var lblResumen: UILabel!
+    @IBOutlet weak var vistaVacia: UIView!
     @IBOutlet weak var tblVehiculos: UITableView!
 
     private var vehiculos: [VehiculoEntity] = []
@@ -14,7 +12,6 @@ class VehiculosViewController: UIViewController,
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        tblVehiculos.delegate = self
         tblVehiculos.dataSource = self
 
         cargarVehiculos()
@@ -40,6 +37,8 @@ class VehiculosViewController: UIViewController,
 
     private func actualizarResumen() {
         let cantidad = vehiculos.count
+        vistaVacia.isHidden = !vehiculos.isEmpty
+        tblVehiculos.isHidden = vehiculos.isEmpty
 
         if cantidad == 1 {
             lblResumen.text = "1 vehículo"
@@ -74,121 +73,5 @@ class VehiculosViewController: UIViewController,
         cell.imageView?.image = UIImage(systemName: "car.fill")
 
         return cell
-    }
-
-    // MARK: - Eliminar
-
-    func tableView(
-        _ tableView: UITableView,
-        trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath
-    ) -> UISwipeActionsConfiguration? {
-
-        let eliminar = UIContextualAction(
-            style: .destructive,
-            title: "Eliminar"
-        ) { [weak self] _, _, completion in
-
-            guard let self else {
-                completion(false)
-                return
-            }
-
-            let vehiculo = self.vehiculos[indexPath.row]
-
-            self.contexto.delete(vehiculo)
-            self.guardarContexto()
-
-            self.vehiculos.remove(at: indexPath.row)
-            self.actualizarResumen()
-
-            tableView.deleteRows(
-                at: [indexPath],
-                with: .automatic
-            )
-
-            completion(true)
-        }
-
-        return UISwipeActionsConfiguration(
-            actions: [eliminar]
-        )
-    }
-
-    // MARK: - Editar
-
-    func tableView(
-        _ tableView: UITableView,
-        leadingSwipeActionsConfigurationForRowAt indexPath: IndexPath
-    ) -> UISwipeActionsConfiguration? {
-
-        let vehiculo = vehiculos[indexPath.row]
-
-        let editar = UIContextualAction(
-            style: .normal,
-            title: "Editar"
-        ) { [weak self] _, _, completion in
-
-            self?.performSegue(
-                withIdentifier: "mostrarAgregarVehiculo",
-                sender: vehiculo
-            )
-
-            completion(true)
-        }
-
-        editar.backgroundColor = .systemBlue
-
-        return UISwipeActionsConfiguration(
-            actions: [editar]
-        )
-    }
-
-    // MARK: - Navegación
-
-    override func prepare(
-        for segue: UIStoryboardSegue,
-        sender: Any?
-    ) {
-        if segue.identifier == "mostrarAgregarVehiculo",
-           let destino = segue.destination
-            as? AgregarVehiculoViewController {
-
-            destino.delegate = self
-            destino.vehiculoAEditar = sender as? VehiculoEntity
-        }
-    }
-
-    // MARK: - Agregar vehículo
-
-    func agregarVehiculo(
-        marca: String,
-        modelo: String,
-        placa: String
-    ) {
-        let vehiculo = VehiculoEntity(context: contexto)
-
-        vehiculo.id = UUID()
-        vehiculo.marca = marca
-        vehiculo.modelo = modelo
-        vehiculo.placa = placa
-
-        guardarContexto()
-        cargarVehiculos()
-    }
-
-    // MARK: - Actualizar vehículo
-
-    func actualizarVehiculo(
-        _ vehiculo: VehiculoEntity,
-        marca: String,
-        modelo: String,
-        placa: String
-    ) {
-        vehiculo.marca = marca
-        vehiculo.modelo = modelo
-        vehiculo.placa = placa
-
-        guardarContexto()
-        cargarVehiculos()
     }
 }

@@ -1152,186 +1152,6 @@
             </objects>
             <point key="canvasLocation" x="153" y="0.0"/>
         </scene>
-        <!--Agregar Vehiculo View Controller-->
-        <scene sceneID="I7C-zh-EaR">
-            <objects>
-                <viewController id="kQ3-bW-eXj" customClass="AgregarVehiculoViewController" customModule="ProyectoTalleAutomotriz" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="hWq-iO-sUP">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Vfv-02-scr">
-                                <rect key="frame" x="0" y="103" width="393" height="660"/>
-                                <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-all">
-                                        <rect key="frame" x="24" y="24" width="345" height="485"/>
-                                        <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-top">
-                                                <rect key="frame" x="0" y="0" width="345" height="98"/>
-                                                <subviews>
-                                                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vfv-02-ico">
-                                                        <rect key="frame" x="138.5" y="0" width="68" height="68"/>
-                                                        <subviews>
-                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="car.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Vfi-02-car">
-                                                                <rect key="frame" x="15" y="15" width="38" height="38"/>
-                                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="width" constant="38" id="Vfc-02-001"/>
-                                                                    <constraint firstAttribute="height" constant="38" id="Vfc-02-002"/>
-                                                                </constraints>
-                                                            </imageView>
-                                                        </subviews>
-                                                        <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="width" constant="68" id="Vfc-02-003"/>
-                                                            <constraint firstAttribute="height" constant="68" id="Vfc-02-004"/>
-                                                            <constraint firstItem="Vfi-02-car" firstAttribute="centerX" secondItem="Vfv-02-ico" secondAttribute="centerX" id="Vfc-02-005"/>
-                                                            <constraint firstItem="Vfi-02-car" firstAttribute="centerY" secondItem="Vfv-02-ico" secondAttribute="centerY" id="Vfc-02-006"/>
-                                                        </constraints>
-                                                        <userDefinedRuntimeAttributes>
-                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                                <real key="value" value="20"/>
-                                                            </userDefinedRuntimeAttribute>
-                                                        </userDefinedRuntimeAttributes>
-                                                    </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Completa los datos de tu vehículo." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="TxR-4J-Hqb">
-                                                        <rect key="frame" x="0" y="80" width="345" height="18"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-frm">
-                                                <rect key="frame" x="0" y="122" width="345" height="287"/>
-                                                <subviews>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-fld">
-                                                        <rect key="frame" x="0" y="0" width="345" height="263"/>
-                                                        <subviews>
-                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-mar">
-                                                                <rect key="frame" x="0" y="0" width="345" height="77"/>
-                                                                <subviews>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Marca" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="wyM-co-Q3Q">
-                                                                        <rect key="frame" x="0" y="0" width="345" height="17"/>
-                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
-                                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                    </label>
-                                                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ej. Toyota" textAlignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="CXu-os-NX5">
-                                                                        <rect key="frame" x="0" y="25" width="345" height="52"/>
-                                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <constraints>
-                                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Vfc-02-007"/>
-                                                                        </constraints>
-                                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits"/>
-                                                                        <accessibility key="accessibilityConfiguration" label="Marca"/>
-                                                                    </textField>
-                                                                </subviews>
-                                                            </stackView>
-                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-mod">
-                                                                <rect key="frame" x="0" y="93" width="345" height="77"/>
-                                                                <subviews>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Modelo" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="iKj-so-atn">
-                                                                        <rect key="frame" x="0" y="0" width="345" height="17"/>
-                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
-                                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                    </label>
-                                                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ej. Hilux" textAlignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="NdA-N0-rzX">
-                                                                        <rect key="frame" x="0" y="25" width="345" height="52"/>
-                                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <constraints>
-                                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Vfc-02-008"/>
-                                                                        </constraints>
-                                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits"/>
-                                                                        <accessibility key="accessibilityConfiguration" label="Modelo"/>
-                                                                    </textField>
-                                                                </subviews>
-                                                            </stackView>
-                                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Vfs-02-pla">
-                                                                <rect key="frame" x="0" y="186" width="345" height="77"/>
-                                                                <subviews>
-                                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Placa" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="OEi-cy-9RY">
-                                                                        <rect key="frame" x="0" y="0" width="345" height="17"/>
-                                                                        <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
-                                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                    </label>
-                                                                    <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ej. ABC-123" textAlignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="TOv-Th-Kne">
-                                                                        <rect key="frame" x="0" y="25" width="345" height="52"/>
-                                                                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <constraints>
-                                                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Vfc-02-009"/>
-                                                                        </constraints>
-                                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                                                        <textInputTraits key="textInputTraits" autocapitalizationType="allCharacters" autocorrectionType="no"/>
-                                                                        <accessibility key="accessibilityConfiguration" label="Placa"/>
-                                                                    </textField>
-                                                                </subviews>
-                                                            </stackView>
-                                                        </subviews>
-                                                    </stackView>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Verifica que la placa corresponda a tu vehículo." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Vfl-02-tip">
-                                                        <rect key="frame" x="0" y="271" width="345" height="16"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
-                                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="UPe-ge-C05">
-                                                <rect key="frame" x="0" y="433" width="345" height="52"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Vfc-02-010"/>
-                                                </constraints>
-                                                <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Guardar vehículo" cornerStyle="fixed">
-                                                    <backgroundConfiguration key="background" cornerRadius="12">
-                                                        <color key="backgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </backgroundConfiguration>
-                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
-                                                    <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <color key="baseBackgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <action selector="btnGuardar:" destination="kQ3-bW-eXj" eventType="touchUpInside" id="Cl7-Yl-ald"/>
-                                                </connections>
-                                            </button>
-                                        </subviews>
-                                    </stackView>
-                                </subviews>
-                                <constraints>
-                                    <constraint firstItem="Vfs-02-all" firstAttribute="leading" secondItem="Vfg-02-cnt" secondAttribute="leading" constant="24" id="Vfc-02-011"/>
-                                    <constraint firstItem="Vfg-02-cnt" firstAttribute="trailing" secondItem="Vfs-02-all" secondAttribute="trailing" constant="24" id="Vfc-02-012"/>
-                                    <constraint firstItem="Vfs-02-all" firstAttribute="top" secondItem="Vfg-02-cnt" secondAttribute="top" constant="24" id="Vfc-02-013"/>
-                                    <constraint firstItem="Vfg-02-cnt" firstAttribute="bottom" secondItem="Vfs-02-all" secondAttribute="bottom" constant="24" id="Vfc-02-014"/>
-                                    <constraint firstItem="Vfs-02-all" firstAttribute="width" secondItem="Vfg-02-frm" secondAttribute="width" constant="-48" id="Vfc-02-015"/>
-                                </constraints>
-                                <viewLayoutGuide key="contentLayoutGuide" id="Vfg-02-cnt"/>
-                                <viewLayoutGuide key="frameLayoutGuide" id="Vfg-02-frm"/>
-                            </scrollView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="crX-gg-wn2"/>
-                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="Vfv-02-scr" firstAttribute="leading" secondItem="crX-gg-wn2" secondAttribute="leading" id="Vfc-02-016"/>
-                            <constraint firstItem="crX-gg-wn2" firstAttribute="trailing" secondItem="Vfv-02-scr" secondAttribute="trailing" id="Vfc-02-017"/>
-                            <constraint firstItem="Vfv-02-scr" firstAttribute="top" secondItem="crX-gg-wn2" secondAttribute="top" id="Vfc-02-018"/>
-                            <constraint firstItem="crX-gg-wn2" firstAttribute="bottom" secondItem="Vfv-02-scr" secondAttribute="bottom" id="Vfc-02-019"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" id="ugu-0K-EXR"/>
-                    <connections>
-                        <outlet property="txtMarca" destination="CXu-os-NX5" id="msx-8m-M21"/>
-                        <outlet property="txtModelo" destination="NdA-N0-rzX" id="CUc-6d-xjc"/>
-                        <outlet property="txtPlaca" destination="TOv-Th-Kne" id="FiB-ds-GME"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="tt7-SC-MZW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="-1129.0076335877861" y="1451.4084507042255"/>
-        </scene>
         <!--Vehiculos View Controller-->
         <scene sceneID="Ukg-HQ-kLE">
             <objects>
@@ -1341,7 +1161,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-03-box">
-                                <rect key="frame" x="20" y="123" width="353" height="620"/>
+                                <rect key="frame" x="20" y="111" width="353" height="632"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Vhs-02-top">
                                         <rect key="frame" x="0" y="0" width="353" height="60"/>
@@ -1351,51 +1171,23 @@
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
                                                 <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Gestiona tus vehículos registrados." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Vhl-02-sub">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Consulta tus vehículos registrados" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Vhl-02-sub">
                                                 <rect key="frame" x="0" y="42" width="353" height="18"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                 <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             </label>
                                         </subviews>
                                     </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Vhs-02-num">
-                                        <rect key="frame" x="0" y="80" width="353" height="44"/>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Vehículos registrados" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="202c8cb7">
+                                        <rect key="frame" x="0" y="80" width="353" height="20"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
+                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </label>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Vhs-02-lst">
+                                        <rect key="frame" x="0" y="120" width="353" height="512"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Vehículos registrados" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="202c8cb7">
-                                                <rect key="frame" x="0" y="12" width="225" height="20"/>
-                                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="16"/>
-                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            </label>
-                                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" horizontalHuggingPriority="760" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="fd12f7cb">
-                                                <rect key="frame" x="237" y="0" width="116" height="44"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="Vhc-02-001"/>
-                                                </constraints>
-                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <buttonConfiguration key="configuration" style="filled" image="plus" catalog="system" imagePlacement="leading" imagePadding="8" title="Agregar" cornerStyle="fixed">
-                                                    <backgroundConfiguration key="background" cornerRadius="12">
-                                                        <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </backgroundConfiguration>
-                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="15"/>
-                                                    <color key="baseForegroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <color key="baseBackgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <segue destination="kQ3-bW-eXj" kind="show" identifier="mostrarAgregarVehiculo" id="PWz-5f-FL4"/>
-                                                </connections>
-                                            </button>
-                                        </subviews>
-                                    </stackView>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Vhs-02-lst">
-                                        <rect key="frame" x="0" y="144" width="353" height="476"/>
-                                        <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Desliza un vehículo para editarlo o eliminarlo." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Vhl-02-tip">
-                                                <rect key="frame" x="0" y="0" width="353" height="15"/>
-                                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
-                                                <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            </label>
                                             <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="default" allowsSelection="NO" rowHeight="72" estimatedRowHeight="72" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="2mw-Z4-BCf">
-                                                <rect key="frame" x="0" y="27" width="353" height="449"/>
+                                                <rect key="frame" x="0" y="0" width="353" height="512"/>
                                                 <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                 <color key="separatorColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -1429,8 +1221,40 @@
                                                     </tableViewCell>
                                                 </prototypes>
                                             </tableView>
+                                            <stackView hidden="YES" opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Vre-em-box">
+                                                <rect key="frame" x="12" y="194" width="329" height="124"/>
+                                                <subviews>
+                                                    <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="car.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Vre-em-car">
+                                                        <rect key="frame" x="140.5" y="0" width="48" height="40"/>
+                                                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="48" id="Vre-03-001"/>
+                                                            <constraint firstAttribute="height" constant="40" id="Vre-03-002"/>
+                                                        </constraints>
+                                                    </imageView>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sin vehículos registrados" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Vre-em-ttl">
+                                                        <rect key="frame" x="0" y="52" width="329" height="22"/>
+                                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                                        <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </label>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Los vehículos registrados por tu taller aparecerán aquí." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Vre-em-msg">
+                                                        <rect key="frame" x="0" y="86" width="329" height="38"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
                                         </subviews>
-                                    </stackView>
+                                        <constraints>
+                                            <constraint firstItem="2mw-Z4-BCf" firstAttribute="leading" secondItem="Vhs-02-lst" secondAttribute="leading" id="Vre-03-003"/>
+                                            <constraint firstItem="Vhs-02-lst" firstAttribute="trailing" secondItem="2mw-Z4-BCf" secondAttribute="trailing" id="Vre-03-004"/>
+                                            <constraint firstItem="2mw-Z4-BCf" firstAttribute="top" secondItem="Vhs-02-lst" secondAttribute="top" id="Vre-03-005"/>
+                                            <constraint firstItem="Vhs-02-lst" firstAttribute="bottom" secondItem="2mw-Z4-BCf" secondAttribute="bottom" id="Vre-03-006"/>
+                                            <constraint firstItem="Vre-em-box" firstAttribute="centerY" secondItem="Vhs-02-lst" secondAttribute="centerY" id="Vre-03-007"/>
+                                            <constraint firstItem="Vre-em-box" firstAttribute="leading" secondItem="Vhs-02-lst" secondAttribute="leading" constant="12" id="Vre-03-008"/>
+                                            <constraint firstItem="Vhs-02-lst" firstAttribute="trailing" secondItem="Vre-em-box" secondAttribute="trailing" constant="12" id="Vre-03-009"/>
+                                        </constraints>
+                                    </view>
                                 </subviews>
                             </stackView>
                         </subviews>
@@ -1440,12 +1264,13 @@
                         <constraints>
                             <constraint firstItem="VMs-03-box" firstAttribute="leading" secondItem="W2l-aM-d0P" secondAttribute="leading" constant="20" id="Vhc-02-002"/>
                             <constraint firstItem="W2l-aM-d0P" firstAttribute="trailing" secondItem="VMs-03-box" secondAttribute="trailing" constant="20" id="Vhc-02-003"/>
-                            <constraint firstItem="VMs-03-box" firstAttribute="top" secondItem="W2l-aM-d0P" secondAttribute="top" constant="20" id="Vhc-02-004"/>
+                            <constraint firstItem="VMs-03-box" firstAttribute="top" secondItem="W2l-aM-d0P" secondAttribute="top" constant="8" id="Vhc-02-004"/>
                             <constraint firstItem="W2l-aM-d0P" firstAttribute="bottom" secondItem="VMs-03-box" secondAttribute="bottom" constant="20" id="Vhc-02-005"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="zTk-Ig-ufp"/>
                     <connections>
+                        <outlet property="vistaVacia" destination="Vre-em-box" id="Vre-em-out"/>
                         <outlet property="lblResumen" destination="202c8cb7" id="XeT-30-dd3"/>
                         <outlet property="tblVehiculos" destination="2mw-Z4-BCf" id="XB2-hY-e9W"/>
                     </connections>
@@ -2221,7 +2046,6 @@
         <image name="exclamationmark.circle" catalog="system" width="128" height="128"/>
         <image name="house.fill" catalog="system" width="128" height="108"/>
         <image name="person.crop.circle.fill" catalog="system" width="128" height="128"/>
-        <image name="plus" catalog="system" width="128" height="128"/>
         <image name="star" catalog="system" width="128" height="120"/>
         <image name="wrench" catalog="system" width="128" height="128"/>
         <image name="wrench.and.screwdriver.fill" catalog="system" width="128" height="122"/>
