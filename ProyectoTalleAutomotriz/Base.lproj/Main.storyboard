@@ -1820,77 +1820,176 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Solicitar cita" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb3-H7-pLR">
-                                <rect key="frame" x="127" y="133" width="139" height="29"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Fecha y hora" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="JUN-Eg-rsJ">
-                                <rect key="frame" x="30" y="192" width="333" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Motivo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hyQ-S3-lDV">
-                                <rect key="frame" x="30" y="327" width="333" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Y9i-dS-bSH">
-                                <rect key="frame" x="60" y="462" width="273" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Guardar"/>
-                                <connections>
-                                    <action selector="btnGuardar:" destination="Rm5-i1-iGd" eventType="touchUpInside" id="qwj-eI-Dbp"/>
-                                </connections>
-                            </button>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Revisión de frenos" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="3xy-lf-8vT">
-                                <rect key="frame" x="30" y="378" width="333" height="34"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </textField>
-                            <datePicker contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="dateAndTime" minuteInterval="1" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="Byl-h4-L8V">
-                                <rect key="frame" x="30" y="243" width="333" height="64"/>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-scr">
+                                <rect key="frame" x="0" y="103" width="393" height="660"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-all">
+                                        <rect key="frame" x="24" y="24" width="345" height="436"/>
+                                        <subviews>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-top">
+                                                <rect key="frame" x="0" y="0" width="345" height="98"/>
+                                                <subviews>
+                                                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-ico">
+                                                        <rect key="frame" x="138.5" y="0" width="68" height="68"/>
+                                                        <subviews>
+                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="calendar.badge.plus" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Afi-02-cal">
+                                                                <rect key="frame" x="16" y="16" width="36" height="36"/>
+                                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="36" id="Afc-02-001"/>
+                                                                    <constraint firstAttribute="height" constant="36" id="Afc-02-002"/>
+                                                                </constraints>
+                                                            </imageView>
+                                                        </subviews>
+                                                        <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="68" id="Afc-02-003"/>
+                                                            <constraint firstAttribute="height" constant="68" id="Afc-02-004"/>
+                                                            <constraint firstItem="Afi-02-cal" firstAttribute="centerX" secondItem="Afv-02-ico" secondAttribute="centerX" id="Afc-02-005"/>
+                                                            <constraint firstItem="Afi-02-cal" firstAttribute="centerY" secondItem="Afv-02-ico" secondAttribute="centerY" id="Afc-02-006"/>
+                                                        </constraints>
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <real key="value" value="20"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+                                                    </view>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Programa tu próxima visita al taller." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Lb3-H7-pLR">
+                                                        <rect key="frame" x="0" y="80" width="345" height="18"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </label>
+                                                </subviews>
+                                            </stackView>
+                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-fld">
+                                                <rect key="frame" x="0" y="122" width="345" height="174"/>
+                                                <subviews>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-dat">
+                                                        <rect key="frame" x="0" y="0" width="345" height="81"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Fecha y hora" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="JUN-Eg-rsJ">
+                                                                <rect key="frame" x="0" y="0" width="345" height="17"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <datePicker clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="dateAndTime" minuteInterval="1" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="Byl-h4-L8V">
+                                                                <rect key="frame" x="0" y="25" width="345" height="56"/>
+                                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="56" id="Afc-02-007"/>
+                                                                </constraints>
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                        <real key="value" value="10"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+                                                            </datePicker>
+                                                        </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-why">
+                                                        <rect key="frame" x="0" y="97" width="345" height="77"/>
+                                                        <subviews>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Motivo de la cita" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="hyQ-S3-lDV">
+                                                                <rect key="frame" x="0" y="0" width="345" height="17"/>
+                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ej. Mantenimiento preventivo" textAlignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="3xy-lf-8vT">
+                                                                <rect key="frame" x="0" y="25" width="345" height="52"/>
+                                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Afc-02-008"/>
+                                                                </constraints>
+                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                                                <textInputTraits key="textInputTraits"/>
+                                                                <accessibility key="accessibilityConfiguration" label="Motivo de la cita"/>
+                                                            </textField>
+                                                        </subviews>
+                                                    </stackView>
+                                                </subviews>
+                                            </stackView>
+                                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-tip">
+                                                <rect key="frame" x="0" y="320" width="345" height="40"/>
+                                                <subviews>
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tu solicitud quedará pendiente de confirmación." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Afl-02-tip">
+                                                        <rect key="frame" x="12" y="12" width="321" height="16"/>
+                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                                                        <color key="textColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </label>
+                                                </subviews>
+                                                <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <constraints>
+                                                    <constraint firstItem="Afl-02-tip" firstAttribute="leading" secondItem="Afv-02-tip" secondAttribute="leading" constant="12" id="Afc-02-009"/>
+                                                    <constraint firstItem="Afv-02-tip" firstAttribute="trailing" secondItem="Afl-02-tip" secondAttribute="trailing" constant="12" id="Afc-02-010"/>
+                                                    <constraint firstItem="Afl-02-tip" firstAttribute="top" secondItem="Afv-02-tip" secondAttribute="top" constant="12" id="Afc-02-011"/>
+                                                    <constraint firstItem="Afv-02-tip" firstAttribute="bottom" secondItem="Afl-02-tip" secondAttribute="bottom" constant="12" id="Afc-02-012"/>
+                                                </constraints>
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="12"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+                                            </view>
+                                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Y9i-dS-bSH">
+                                                <rect key="frame" x="0" y="384" width="345" height="52"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Afc-02-013"/>
+                                                </constraints>
+                                                <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <buttonConfiguration key="configuration" style="filled" title="Solicitar cita" cornerStyle="fixed">
+                                                    <backgroundConfiguration key="background" cornerRadius="12">
+                                                        <color key="backgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    </backgroundConfiguration>
+                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
+                                                    <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                    <color key="baseBackgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                </buttonConfiguration>
+                                                <connections>
+                                                    <action selector="btnGuardar:" destination="Rm5-i1-iGd" eventType="touchUpInside" id="qwj-eI-Dbp"/>
+                                                </connections>
+                                            </button>
+                                        </subviews>
+                                    </stackView>
+                                </subviews>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="64" id="80D-8L-buj"/>
-                                    <constraint firstAttribute="width" constant="333" id="R1f-6g-BMK"/>
+                                    <constraint firstItem="Afs-02-all" firstAttribute="leading" secondItem="Afg-02-cnt" secondAttribute="leading" constant="24" id="Afc-02-014"/>
+                                    <constraint firstItem="Afg-02-cnt" firstAttribute="trailing" secondItem="Afs-02-all" secondAttribute="trailing" constant="24" id="Afc-02-015"/>
+                                    <constraint firstItem="Afs-02-all" firstAttribute="top" secondItem="Afg-02-cnt" secondAttribute="top" constant="24" id="Afc-02-016"/>
+                                    <constraint firstItem="Afg-02-cnt" firstAttribute="bottom" secondItem="Afs-02-all" secondAttribute="bottom" constant="24" id="Afc-02-017"/>
+                                    <constraint firstItem="Afs-02-all" firstAttribute="width" secondItem="Afg-02-frm" secondAttribute="width" constant="-48" id="Afc-02-018"/>
                                 </constraints>
-                                <date key="minimumDate" timeIntervalSinceReferenceDate="818614800">
-                                    <!--2026-12-10 17:00:00 +0000-->
-                                </date>
-                            </datePicker>
+                                <viewLayoutGuide key="contentLayoutGuide" id="Afg-02-cnt"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="Afg-02-frm"/>
+                            </scrollView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="I9n-pR-IOU"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
-                            <constraint firstItem="3xy-lf-8vT" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" constant="30" id="2SR-bV-Jfj"/>
-                            <constraint firstItem="Y9i-dS-bSH" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" constant="60" id="8XK-If-pav"/>
-                            <constraint firstItem="hyQ-S3-lDV" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" constant="30" id="INz-9r-olg"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="3xy-lf-8vT" secondAttribute="trailing" constant="30" id="Ibr-CE-Ffk"/>
-                            <constraint firstItem="Lb3-H7-pLR" firstAttribute="top" secondItem="I9n-pR-IOU" secondAttribute="top" constant="20" id="OFm-MQ-aNC"/>
-                            <constraint firstItem="Byl-h4-L8V" firstAttribute="centerX" secondItem="a5l-oy-uGq" secondAttribute="centerX" id="Oyf-I5-JgB"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="Y9i-dS-bSH" secondAttribute="trailing" constant="60" id="PbR-pe-S3G"/>
-                            <constraint firstItem="JUN-Eg-rsJ" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" constant="30" id="Q9A-dx-i5x"/>
-                            <constraint firstItem="JUN-Eg-rsJ" firstAttribute="top" secondItem="Lb3-H7-pLR" secondAttribute="bottom" constant="30" id="Riy-4R-5NW"/>
-                            <constraint firstItem="3xy-lf-8vT" firstAttribute="top" secondItem="hyQ-S3-lDV" secondAttribute="bottom" constant="30" id="TAm-lq-frx"/>
-                            <constraint firstItem="3xy-lf-8vT" firstAttribute="centerX" secondItem="a5l-oy-uGq" secondAttribute="centerX" id="Tvr-0a-wDK"/>
-                            <constraint firstItem="Lb3-H7-pLR" firstAttribute="centerX" secondItem="a5l-oy-uGq" secondAttribute="centerX" id="dMg-A2-hue"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="hyQ-S3-lDV" secondAttribute="trailing" constant="30" id="eUD-iS-ynD"/>
-                            <constraint firstItem="hyQ-S3-lDV" firstAttribute="top" secondItem="Byl-h4-L8V" secondAttribute="bottom" constant="20" id="fGc-et-CR8"/>
-                            <constraint firstItem="Y9i-dS-bSH" firstAttribute="top" secondItem="3xy-lf-8vT" secondAttribute="bottom" constant="50" id="hDs-v5-wdM"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="Byl-h4-L8V" secondAttribute="trailing" constant="30" id="iHF-HO-K2A"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="JUN-Eg-rsJ" secondAttribute="trailing" constant="30" id="pKC-Ox-QhF"/>
-                            <constraint firstItem="Byl-h4-L8V" firstAttribute="top" secondItem="JUN-Eg-rsJ" secondAttribute="bottom" constant="30" id="snX-h7-vIA"/>
-                            <constraint firstItem="Byl-h4-L8V" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" constant="30" id="z9m-1z-4fS"/>
+                            <constraint firstItem="Afv-02-scr" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" id="Afc-02-020"/>
+                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="Afv-02-scr" secondAttribute="trailing" id="Afc-02-021"/>
+                            <constraint firstItem="Afv-02-scr" firstAttribute="top" secondItem="I9n-pR-IOU" secondAttribute="top" id="Afc-02-022"/>
+                            <constraint firstItem="I9n-pR-IOU" firstAttribute="bottom" secondItem="Afv-02-scr" secondAttribute="bottom" id="Afc-02-023"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="PVI-P7-9AO">
-                        <barButtonItem key="leftBarButtonItem" style="plain" systemItem="cancel" id="2j0-iq-IdX">
-                            <connections>
-                                <action selector="btnCancelar:" destination="Rm5-i1-iGd" id="ona-sc-As6"/>
-                            </connections>
+                        <barButtonItem key="leftBarButtonItem" style="plain" id="2j0-iq-IdX">
+                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" key="customView" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Afb-02-can">
+                                <rect key="frame" x="0" y="0" width="72" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="Afc-02-019"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
+                                <color key="tintColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <state key="normal" title="Cancelar">
+                                    <color key="titleColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                </state>
+                                <connections>
+                                    <action selector="btnCancelar:" destination="Rm5-i1-iGd" eventType="touchUpInside" id="ona-sc-As6"/>
+                                </connections>
+                            </button>
                         </barButtonItem>
                     </navigationItem>
                     <connections>
