@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="25436" systemVersion="25G342" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="CalificacionEntity" representedClassName="CalificacionEntity" syncable="YES">
+        <attribute name="comentario" attributeType="String"/>
+        <attribute name="estrellas" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="fecha" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="CitaEntity" representedClassName="CitaEntity" syncable="YES">
+        <attribute name="estado" attributeType="String"/>
+        <attribute name="fecha" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="motivo" attributeType="String"/>
+    </entity>
+    <entity name="NotificacionEntity" representedClassName="NotificacionEntity" syncable="YES">
+        <attribute name="fecha" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="leida" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="mensaje" attributeType="String"/>
+        <attribute name="titulo" attributeType="String"/>
+    </entity>
+    <entity name="OrdenServicioEntity" representedClassName="OrdenServicioEntity" syncable="YES">
+        <attribute name="descripcion" attributeType="String"/>
+        <attribute name="etapa" attributeType="String"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="progreso" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="ultimaActualizacion" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="vehiculo" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="VehiculoEntity" inverseName="ordenes" inverseEntity="VehiculoEntity"/>
+    </entity>
+    <entity name="ReclamoEntity" representedClassName="ReclamoEntity" syncable="YES">
+        <attribute name="descripcion" attributeType="String"/>
+        <attribute name="estado" attributeType="String"/>
+        <attribute name="fecha" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="titulo" attributeType="String"/>
+    </entity>
+    <entity name="VehiculoEntity" representedClassName="VehiculoEntity" syncable="YES">
+        <attribute name="id" attributeType="UUID" usesScalarValueType="NO"/>
+        <attribute name="marca" attributeType="String"/>
+        <attribute name="modelo" attributeType="String"/>
+        <attribute name="placa" attributeType="String"/>
+        <relationship name="ordenes" optional="YES" toMany="YES" deletionRule="Cascade" destinationEntity="OrdenServicioEntity" inverseName="vehiculo" inverseEntity="OrdenServicioEntity"/>
+    </entity>
+</model>
