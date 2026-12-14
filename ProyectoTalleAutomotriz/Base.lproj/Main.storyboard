@@ -442,83 +442,817 @@
         <!--Agregar Reclamo View Controller-->
         <scene sceneID="gdR-g9-YYO">
             <objects>
-                <viewController id="EbY-3O-zrB" customClass="AgregarReclamoViewController" customModule="ProyectoTalleAutomotriz" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="EbY-3O-zrB"
+                    customClass="AgregarReclamoViewController"
+                    customModule="ProyectoTalleAutomotriz"
+                    customModuleProvider="target"
+                    sceneMemberID="viewController">
+
                     <view key="view" contentMode="scaleToFill" id="nbW-Nr-ShD">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Título" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="fcf9cee6">
-                                <rect key="frame" x="30" y="192" width="333" height="24"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
-                                <color key="textColor" red="0.080000000000000002" green="0.12" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Descripción" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="22e7b7c0">
-                                <rect key="frame" x="30" y="290" width="333" height="18"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="15"/>
-                                <nil key="textColor"/>
-                            </label>
-                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ejem: Demora en la entrega" translatesAutoresizingMaskIntoConstraints="NO" id="a0b95ba2">
-                                <rect key="frame" x="30" y="236" width="333" height="34"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </textField>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Nuevo reclamo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZvC-jW-6Sc">
-                                <rect key="frame" x="113" y="133" width="167" height="29"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Cuentanos qué sucedió" translatesAutoresizingMaskIntoConstraints="NO" id="G6l-RK-wmO">
-                                <rect key="frame" x="30" y="328" width="333" height="34"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </textField>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bKM-Nc-mhr">
-                                <rect key="frame" x="50" y="412" width="293" height="35"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Guardar"/>
-                                <connections>
-                                    <action selector="btnGuardar:" destination="EbY-3O-zrB" eventType="touchUpInside" id="8Ho-A9-Xet"/>
-                                </connections>
-                            </button>
+
+                            <!-- CONTENEDOR DESPLAZABLE -->
+
+                            <scrollView clipsSubviews="YES"
+                                multipleTouchEnabled="YES"
+                                contentMode="scaleToFill"
+                                keyboardDismissMode="interactive"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="NR2-scroll-01">
+
+                                <rect key="frame" x="0" y="103" width="393" height="715"/>
+
+                                <subviews>
+
+                                    <!-- CONTENEDOR PRINCIPAL -->
+
+                                    <stackView opaque="NO"
+                                        contentMode="scaleToFill"
+                                        axis="vertical"
+                                        spacing="24"
+                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                        id="NR2-main-01">
+
+                                        <rect key="frame" x="20" y="24" width="353" height="568"/>
+
+                                        <subviews>
+
+                                            <!-- ENCABEZADO -->
+
+                                            <stackView opaque="NO"
+                                                contentMode="scaleToFill"
+                                                alignment="center"
+                                                spacing="14"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="NR2-header-01">
+
+                                                <subviews>
+
+                                                    <!-- ICONO -->
+
+                                                    <view contentMode="scaleToFill"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="NR2-icon-01">
+
+                                                        <subviews>
+
+                                                            <imageView clipsSubviews="YES"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="scaleAspectFit"
+                                                                image="bubble.left.and.bubble.right.fill"
+                                                                catalog="system"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-icon-02">
+
+                                                                <color key="tintColor"
+                                                                    red="0.141"
+                                                                    green="0.365"
+                                                                    blue="0.882"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width"
+                                                                        constant="25"
+                                                                        id="NR2-c-001"/>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="25"
+                                                                        id="NR2-c-002"/>
+                                                                </constraints>
+
+                                                            </imageView>
+
+                                                        </subviews>
+
+                                                        <color key="backgroundColor"
+                                                            red="0.886"
+                                                            green="0.922"
+                                                            blue="1"
+                                                            alpha="1"
+                                                            colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                        <constraints>
+                                                            <constraint firstAttribute="width"
+                                                                constant="56"
+                                                                id="NR2-c-003"/>
+                                                            <constraint firstAttribute="height"
+                                                                constant="56"
+                                                                id="NR2-c-004"/>
+                                                            <constraint firstItem="NR2-icon-02"
+                                                                firstAttribute="centerX"
+                                                                secondItem="NR2-icon-01"
+                                                                secondAttribute="centerX"
+                                                                id="NR2-c-005"/>
+                                                            <constraint firstItem="NR2-icon-02"
+                                                                firstAttribute="centerY"
+                                                                secondItem="NR2-icon-01"
+                                                                secondAttribute="centerY"
+                                                                id="NR2-c-006"/>
+                                                        </constraints>
+
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute
+                                                                type="number"
+                                                                keyPath="layer.cornerRadius">
+                                                                <real key="value" value="16"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+
+                                                    </view>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="4"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="NR2-headtext-01">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Nuevo reclamo"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="ZvC-jW-6Sc">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    weight="bold"
+                                                                    pointSize="27"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078"
+                                                                    green="0.125"
+                                                                    blue="0.200"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Estamos para ayudarte."
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-subtitle-01">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    pointSize="14"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408"
+                                                                    green="0.463"
+                                                                    blue="0.545"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+                                                    </stackView>
+
+                                                </subviews>
+
+                                            </stackView>
+
+                                            <!-- TARJETA DEL FORMULARIO -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="NR2-card-01">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="18"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="NR2-form-01">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Datos del reclamo"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-formtitle-01">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    weight="semibold"
+                                                                    pointSize="18"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078"
+                                                                    green="0.125"
+                                                                    blue="0.200"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <!-- SEPARADOR -->
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-divider-01">
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.902"
+                                                                    green="0.918"
+                                                                    blue="0.941"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="1"
+                                                                        id="NR2-c-007"/>
+                                                                </constraints>
+
+                                                            </view>
+
+                                                            <!-- CAMPO TITULO -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                axis="vertical"
+                                                                spacing="8"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-titlegroup-01">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Título"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="fcf9cee6">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="semibold"
+                                                                            pointSize="15"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.204"
+                                                                            green="0.251"
+                                                                            blue="0.329"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                    <textField opaque="NO"
+                                                                        contentMode="scaleToFill"
+                                                                        contentHorizontalAlignment="left"
+                                                                        contentVerticalAlignment="center"
+                                                                        borderStyle="roundedRect"
+                                                                        placeholder="Ej. Demora en la entrega"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="a0b95ba2">
+
+                                                                        <color key="backgroundColor"
+                                                                            red="0.961"
+                                                                            green="0.969"
+                                                                            blue="0.980"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.078"
+                                                                            green="0.125"
+                                                                            blue="0.200"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            pointSize="15"/>
+
+                                                                        <textInputTraits key="textInputTraits"
+                                                                            autocapitalizationType="sentences"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="50"
+                                                                                id="NR2-c-008"/>
+                                                                        </constraints>
+
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute
+                                                                                type="number"
+                                                                                keyPath="layer.cornerRadius">
+                                                                                <real key="value" value="10"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
+
+                                                                    </textField>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                            <!-- CAMPO DESCRIPCION -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                axis="vertical"
+                                                                spacing="8"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-descriptiongroup-01">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Descripción"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="22e7b7c0">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="semibold"
+                                                                            pointSize="15"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.204"
+                                                                            green="0.251"
+                                                                            blue="0.329"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                    <textView clipsSubviews="YES"
+                                                                        multipleTouchEnabled="YES"
+                                                                        contentMode="scaleToFill"
+                                                                        textAlignment="natural"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="G6l-RK-wmO">
+
+                                                                        <color key="backgroundColor"
+                                                                            red="0.961"
+                                                                            green="0.969"
+                                                                            blue="0.980"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.078"
+                                                                            green="0.125"
+                                                                            blue="0.200"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            pointSize="15"/>
+
+                                                                        <textInputTraits key="textInputTraits"
+                                                                            autocapitalizationType="sentences"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="140"
+                                                                                id="NR2-c-009"/>
+                                                                        </constraints>
+
+                                                                        <userDefinedRuntimeAttributes>
+
+                                                                            <userDefinedRuntimeAttribute
+                                                                                type="number"
+                                                                                keyPath="layer.cornerRadius">
+                                                                                <real key="value" value="10"/>
+                                                                            </userDefinedRuntimeAttribute>
+
+                                                                            <userDefinedRuntimeAttribute
+                                                                                type="number"
+                                                                                keyPath="layer.borderWidth">
+                                                                                <real key="value" value="0.5"/>
+                                                                            </userDefinedRuntimeAttribute>
+
+                                                                        </userDefinedRuntimeAttributes>
+
+                                                                    </textView>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Cuéntanos qué sucedió y describe el inconveniente con claridad."
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="NR2-descriptionhint-01">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            pointSize="12"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.408"
+                                                                            green="0.463"
+                                                                            blue="0.545"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1"
+                                                    alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+
+                                                    <constraint firstItem="NR2-form-01"
+                                                        firstAttribute="top"
+                                                        secondItem="NR2-card-01"
+                                                        secondAttribute="top"
+                                                        constant="20"
+                                                        id="NR2-c-010"/>
+
+                                                    <constraint firstItem="NR2-form-01"
+                                                        firstAttribute="leading"
+                                                        secondItem="NR2-card-01"
+                                                        secondAttribute="leading"
+                                                        constant="20"
+                                                        id="NR2-c-011"/>
+
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="NR2-form-01"
+                                                        secondAttribute="trailing"
+                                                        constant="20"
+                                                        id="NR2-c-012"/>
+
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="NR2-form-01"
+                                                        secondAttribute="bottom"
+                                                        constant="20"
+                                                        id="NR2-c-013"/>
+
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number"
+                                                        keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- MENSAJE INFORMATIVO -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="NR2-info-01">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        alignment="top"
+                                                        spacing="12"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="NR2-infostack-01">
+
+                                                        <subviews>
+
+                                                            <imageView clipsSubviews="YES"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="scaleAspectFit"
+                                                                image="info.circle.fill"
+                                                                catalog="system"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-infoicon-01">
+
+                                                                <color key="tintColor"
+                                                                    red="0.141"
+                                                                    green="0.365"
+                                                                    blue="0.882"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width"
+                                                                        constant="20"
+                                                                        id="NR2-c-014"/>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="20"
+                                                                        id="NR2-c-015"/>
+                                                                </constraints>
+
+                                                            </imageView>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Nuestro equipo revisará tu reclamo y te mantendrá informado."
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="NR2-infotext-01">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    pointSize="13"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.212"
+                                                                    green="0.333"
+                                                                    blue="0.541"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    red="0.910"
+                                                    green="0.937"
+                                                    blue="1"
+                                                    alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                                <constraints>
+
+                                                    <constraint firstItem="NR2-infostack-01"
+                                                        firstAttribute="top"
+                                                        secondItem="NR2-info-01"
+                                                        secondAttribute="top"
+                                                        constant="16"
+                                                        id="NR2-c-016"/>
+
+                                                    <constraint firstItem="NR2-infostack-01"
+                                                        firstAttribute="leading"
+                                                        secondItem="NR2-info-01"
+                                                        secondAttribute="leading"
+                                                        constant="16"
+                                                        id="NR2-c-017"/>
+
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="NR2-infostack-01"
+                                                        secondAttribute="trailing"
+                                                        constant="16"
+                                                        id="NR2-c-018"/>
+
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="NR2-infostack-01"
+                                                        secondAttribute="bottom"
+                                                        constant="16"
+                                                        id="NR2-c-019"/>
+
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number"
+                                                        keyPath="layer.cornerRadius">
+                                                        <real key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- BOTON ENVIAR -->
+
+                                            <button opaque="NO"
+                                                contentMode="scaleToFill"
+                                                contentHorizontalAlignment="center"
+                                                contentVerticalAlignment="center"
+                                                buttonType="system"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="bKM-Nc-mhr">
+
+                                                <constraints>
+                                                    <constraint firstAttribute="height"
+                                                        constant="54"
+                                                        id="NR2-c-020"/>
+                                                </constraints>
+
+                                                <state key="normal" title="Enviar reclamo"/>
+
+                                                <buttonConfiguration key="configuration"
+                                                    style="filled"
+                                                    image="paperplane.fill"
+                                                    catalog="system"
+                                                    title="Enviar reclamo"
+                                                    imagePadding="10"
+                                                    cornerStyle="large">
+
+                                                    <fontDescription key="titleFontDescription"
+                                                        type="system"
+                                                        weight="semibold"
+                                                        pointSize="16"/>
+
+                                                    <color key="baseForegroundColor"
+                                                        white="1"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                    <color key="baseBackgroundColor"
+                                                        red="0.141"
+                                                        green="0.365"
+                                                        blue="0.882"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                </buttonConfiguration>
+
+                                                <connections>
+                                                    <action selector="btnGuardar:"
+                                                        destination="EbY-3O-zrB"
+                                                        eventType="touchUpInside"
+                                                        id="8Ho-A9-Xet"/>
+                                                </connections>
+
+                                            </button>
+
+                                        </subviews>
+
+                                    </stackView>
+
+                                </subviews>
+
+                                <!-- RESTRICCIONES DEL SCROLLVIEW -->
+
+                                <constraints>
+
+                                    <constraint firstItem="NR2-main-01"
+                                        firstAttribute="top"
+                                        secondItem="NR2-content-01"
+                                        secondAttribute="top"
+                                        constant="24"
+                                        id="NR2-c-021"/>
+
+                                    <constraint firstItem="NR2-main-01"
+                                        firstAttribute="leading"
+                                        secondItem="NR2-content-01"
+                                        secondAttribute="leading"
+                                        constant="20"
+                                        id="NR2-c-022"/>
+
+                                    <constraint firstItem="NR2-content-01"
+                                        firstAttribute="trailing"
+                                        secondItem="NR2-main-01"
+                                        secondAttribute="trailing"
+                                        constant="20"
+                                        id="NR2-c-023"/>
+
+                                    <constraint firstItem="NR2-content-01"
+                                        firstAttribute="bottom"
+                                        secondItem="NR2-main-01"
+                                        secondAttribute="bottom"
+                                        constant="24"
+                                        id="NR2-c-024"/>
+
+                                    <constraint firstItem="NR2-content-01"
+                                        firstAttribute="width"
+                                        secondItem="NR2-frame-01"
+                                        secondAttribute="width"
+                                        id="NR2-c-025"/>
+
+                                </constraints>
+
+                                <viewLayoutGuide key="contentLayoutGuide"
+                                    id="NR2-content-01"/>
+
+                                <viewLayoutGuide key="frameLayoutGuide"
+                                    id="NR2-frame-01"/>
+
+                            </scrollView>
+
                         </subviews>
+
                         <viewLayoutGuide key="safeArea" id="Gv6-z5-gpG"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+
+                        <color key="backgroundColor"
+                            red="0.961"
+                            green="0.969"
+                            blue="0.980"
+                            alpha="1"
+                            colorSpace="custom"
+                            customColorSpace="sRGB"/>
+
+                        <!-- RESTRICCIONES PRINCIPALES -->
+
                         <constraints>
-                            <constraint firstItem="Gv6-z5-gpG" firstAttribute="trailing" secondItem="fcf9cee6" secondAttribute="trailing" constant="30" id="2H4-wB-pvI"/>
-                            <constraint firstItem="ZvC-jW-6Sc" firstAttribute="centerX" secondItem="nbW-Nr-ShD" secondAttribute="centerX" id="2Md-D3-H4G"/>
-                            <constraint firstItem="G6l-RK-wmO" firstAttribute="leading" secondItem="Gv6-z5-gpG" secondAttribute="leading" constant="30" id="2oo-sb-6XQ"/>
-                            <constraint firstItem="a0b95ba2" firstAttribute="top" secondItem="fcf9cee6" secondAttribute="bottom" constant="20" id="Di6-h4-tBw"/>
-                            <constraint firstItem="Gv6-z5-gpG" firstAttribute="trailing" secondItem="G6l-RK-wmO" secondAttribute="trailing" constant="30" id="HJL-Hl-djA"/>
-                            <constraint firstItem="22e7b7c0" firstAttribute="top" secondItem="a0b95ba2" secondAttribute="bottom" constant="20" id="Jrt-sY-YnV"/>
-                            <constraint firstItem="bKM-Nc-mhr" firstAttribute="leading" secondItem="Gv6-z5-gpG" secondAttribute="leading" constant="50" id="RVz-Fz-uwN"/>
-                            <constraint firstItem="ZvC-jW-6Sc" firstAttribute="top" secondItem="Gv6-z5-gpG" secondAttribute="top" constant="20" id="SR3-Jk-O0F"/>
-                            <constraint firstItem="bKM-Nc-mhr" firstAttribute="top" secondItem="G6l-RK-wmO" secondAttribute="bottom" constant="50" id="ULk-eh-BrT"/>
-                            <constraint firstItem="a0b95ba2" firstAttribute="leading" secondItem="Gv6-z5-gpG" secondAttribute="leading" constant="30" id="dng-3a-hrm"/>
-                            <constraint firstItem="fcf9cee6" firstAttribute="leading" secondItem="Gv6-z5-gpG" secondAttribute="leading" constant="30" id="jls-wi-o8e"/>
-                            <constraint firstItem="22e7b7c0" firstAttribute="leading" secondItem="Gv6-z5-gpG" secondAttribute="leading" constant="30" id="k13-yw-TY2"/>
-                            <constraint firstItem="Gv6-z5-gpG" firstAttribute="trailing" secondItem="a0b95ba2" secondAttribute="trailing" constant="30" id="l31-dv-Mcd"/>
-                            <constraint firstItem="Gv6-z5-gpG" firstAttribute="trailing" secondItem="bKM-Nc-mhr" secondAttribute="trailing" constant="50" id="os5-aF-wwb"/>
-                            <constraint firstItem="G6l-RK-wmO" firstAttribute="top" secondItem="22e7b7c0" secondAttribute="bottom" constant="20" id="qJR-nY-Tvb"/>
-                            <constraint firstItem="fcf9cee6" firstAttribute="top" secondItem="ZvC-jW-6Sc" secondAttribute="bottom" constant="30" id="rHp-Id-cLL"/>
-                            <constraint firstItem="Gv6-z5-gpG" firstAttribute="trailing" secondItem="22e7b7c0" secondAttribute="trailing" constant="30" id="zXm-8z-liJ"/>
+
+                            <constraint firstItem="NR2-scroll-01"
+                                firstAttribute="top"
+                                secondItem="Gv6-z5-gpG"
+                                secondAttribute="top"
+                                id="NR2-c-026"/>
+
+                            <constraint firstItem="NR2-scroll-01"
+                                firstAttribute="leading"
+                                secondItem="Gv6-z5-gpG"
+                                secondAttribute="leading"
+                                id="NR2-c-027"/>
+
+                            <constraint firstItem="NR2-scroll-01"
+                                firstAttribute="trailing"
+                                secondItem="Gv6-z5-gpG"
+                                secondAttribute="trailing"
+                                id="NR2-c-028"/>
+
+                            <constraint firstItem="NR2-scroll-01"
+                                firstAttribute="bottom"
+                                secondItem="Gv6-z5-gpG"
+                                secondAttribute="bottom"
+                                id="NR2-c-029"/>
+
                         </constraints>
+
                     </view>
-                    <navigationItem key="navigationItem" id="bws-us-dyA">
-                        <barButtonItem key="leftBarButtonItem" style="plain" systemItem="cancel" id="v76-KU-9v9">
+
+                    <navigationItem key="navigationItem"
+                        id="bws-us-dyA">
+
+                        <barButtonItem key="leftBarButtonItem"
+                            title="Cancelar"
+                            style="plain"
+                            id="v76-KU-9v9">
+
                             <connections>
-                                <action selector="btnCancelar:" destination="EbY-3O-zrB" id="gJw-LP-YvW"/>
+                                <action selector="btnCancelar:"
+                                    destination="EbY-3O-zrB"
+                                    id="gJw-LP-YvW"/>
                             </connections>
+
                         </barButtonItem>
+
                     </navigationItem>
+
                     <connections>
-                        <outlet property="txtDescripcion" destination="G6l-RK-wmO" id="kuG-Zz-SIu"/>
-                        <outlet property="txtTitulo" destination="a0b95ba2" id="eQK-4f-uOL"/>
+
+                        <outlet property="txtDescripcion"
+                            destination="G6l-RK-wmO"
+                            id="kuG-Zz-SIu"/>
+
+                        <outlet property="txtTitulo"
+                            destination="a0b95ba2"
+                            id="eQK-4f-uOL"/>
+
                     </connections>
+
                 </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="1aO-DU-REu" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+
+                <placeholder placeholderIdentifier="IBFirstResponder"
+                    id="1aO-DU-REu"
+                    userLabel="First Responder"
+                    customClass="UIResponder"
+                    sceneMemberID="firstResponder"/>
+
             </objects>
+
             <point key="canvasLocation" x="3271" y="-332"/>
+
         </scene>
         <!--Servicios View Controller-->
         <scene sceneID="kNW-3e-Lz7">
@@ -2251,6 +2985,9 @@
         <image name="bell" catalog="system" width="121" height="128"/>
         <image name="bell.badge.fill" catalog="system" width="116" height="128"/>
         <image name="bubble.left" catalog="system" width="128" height="118"/>
+        <image name="bubble.left.and.bubble.right.fill" catalog="system" width="128" height="110"/>
+        <image name="info.circle.fill" catalog="system" width="128" height="123"/>
+        <image name="paperplane.fill" catalog="system" width="128" height="121"/>
         <image name="calendar" catalog="system" width="128" height="111"/>
         <image name="calendar.badge.plus" catalog="system" width="128" height="116"/>
         <image name="car" catalog="system" width="128" height="99"/>
