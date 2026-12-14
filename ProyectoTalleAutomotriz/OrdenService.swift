@@ -97,6 +97,35 @@ final class OrdenService {
         }
     }
 
+    func obtenerTodasCliente(
+        completion: @escaping (
+            Result<[Orden], Error>
+        ) -> Void
+    ) {
+
+        obtenerTodas(
+            ruta: rutaBase
+        ) { (resultado: Result<[Orden], Error>) in
+
+            switch resultado {
+
+            case .success(let ordenes):
+
+                let ordenadas = ordenes.sorted {
+
+                    $0.fechaActualizacion >
+                    $1.fechaActualizacion
+                }
+
+                completion(.success(ordenadas))
+
+            case .failure(let error):
+
+                completion(.failure(error))
+            }
+        }
+    }
+
     private func obtenerTodas<T: Decodable>(
         ruta: String,
         completion: @escaping (Result<[T], Error>) -> Void

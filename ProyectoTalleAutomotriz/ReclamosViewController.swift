@@ -1,54 +1,155 @@
 import UIKit
-import CoreData
 
 class ReclamosViewController: UIViewController,
     UITableViewDelegate,
-    UITableViewDataSource,
-    AgregarReclamoDelegate {
+    UITableViewDataSource {
 
     @IBOutlet weak var tblReclamos: UITableView!
     @IBOutlet weak var lblResumen: UILabel!
     @IBOutlet weak var vistaVacia: UIView!
 
-    private var reclamos: [ReclamoEntity] = []
+    @IBOutlet weak var lblTituloVacio: UILabel!
+    @IBOutlet weak var lblMensajeVacio: UILabel!
+
+    private var reclamos: [Reclamo] = []
+
+    private var cargando = false
 
     override func viewDidLoad() {
+
         super.viewDidLoad()
 
         tblReclamos.delegate = self
         tblReclamos.dataSource = self
 
+        let refresh = UIRefreshControl()
+
+        refresh.addTarget(
+            self,
+            action: #selector(cargarReclamos),
+            for: .valueChanged
+        )
+
+        tblReclamos.refreshControl = refresh
+
+        navigationItem.rightBarButtonItem =
+            UIBarButtonItem(
+                barButtonSystemItem: .refresh,
+                target: self,
+                action: #selector(cargarReclamos)
+            )
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+
+        super.viewWillAppear(animated)
+
         cargarReclamos()
     }
 
-    private func cargarReclamos() {
-        let request: NSFetchRequest<ReclamoEntity> =
-            ReclamoEntity.fetchRequest()
+    @objc private func cargarReclamos() {
 
-        request.sortDescriptors = [
-            NSSortDescriptor(key: "fecha", ascending: false)
-        ]
+        if cargando {
+            return
+        }
 
-        do {
-            reclamos = try contexto.fetch(request)
+        cargando = true
 
-            actualizarResumen()
-            tblReclamos.reloadData()
-        } catch {
-            print("Error al cargar reclamos: \(error.localizedDescription)")
+        navigationItem.rightBarButtonItem?
+            .isEnabled = false
+
+        reclamos.removeAll()
+
+        tblReclamos.reloadData()
+
+        mostrarMensaje(
+            titulo: "Consultando reclamos",
+            mensaje: "Obteniendo tus solicitudes..."
+        )
+
+        let identificador =
+            Sesion.shared.identificador
+
+        ReclamoService.shared.obtenerReclamos {
+            [weak self] resultado in
+
+            guard let self else {
+                return
+            }
+
+            self.cargando = false
+
+            self.navigationItem.rightBarButtonItem?
+                .isEnabled = true
+
+            self.tblReclamos.refreshControl?
+                .endRefreshing()
+
+            guard identificador ==
+                Sesion.shared.identificador else {
+
+                return
+            }
+
+            switch resultado {
+
+            case .success(let reclamos):
+
+                self.reclamos = reclamos
+
+                self.actualizarResumen()
+
+                self.tblReclamos.reloadData()
+
+            case .failure(let error):
+
+                self.mostrarMensaje(
+                    titulo: "Consulta no disponible",
+                    mensaje: error.localizedDescription
+                )
+            }
         }
     }
 
     private func actualizarResumen() {
-        vistaVacia.isHidden = !reclamos.isEmpty
-        tblReclamos.isHidden = reclamos.isEmpty
-        lblResumen.isHidden = reclamos.isEmpty
 
-        if reclamos.count == 1 {
-            lblResumen.text = "1 reclamo registrado"
-        } else {
-            lblResumen.text = "\(reclamos.count) reclamos registrados"
+        let cantidad = reclamos.count
+
+        if cantidad == 0 {
+
+            mostrarMensaje(
+                titulo: "Sin reclamos registrados",
+                mensaje: "Aquí podrás consultar y dar seguimiento a tus reclamos."
+            )
+
+            return
         }
+
+        vistaVacia.isHidden = true
+
+        tblReclamos.isHidden = false
+
+        lblResumen.isHidden = false
+
+        lblResumen.text = cantidad == 1
+            ? "1 reclamo registrado"
+            : "\(cantidad) reclamos registrados"
+    }
+
+    private func mostrarMensaje(
+        titulo: String,
+        mensaje: String
+    ) {
+
+        vistaVacia.isHidden = false
+
+        tblReclamos.isHidden = true
+
+        lblResumen.isHidden = true
+
+        lblTituloVacio.text = titulo
+
+        lblMensajeVacio.text = mensaje
     }
 
     // MARK: - Tabla
@@ -57,6 +158,7 @@ class ReclamosViewController: UIViewController,
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
+
         return reclamos.count
     }
 
@@ -75,101 +177,51 @@ class ReclamosViewController: UIViewController,
         cell.textLabel?.text = reclamo.titulo
 
         cell.detailTextLabel?.text =
-            "\(reclamo.estado) · \(reclamo.fecha.textoCorto)"
+            "\(reclamo.estadoTexto) · \(reclamo.fechaTexto)"
+
+        cell.detailTextLabel?.textColor =
+            reclamo.colorEstado
 
         cell.imageView?.image = UIImage(
             systemName: reclamo.iconoEstado
         )
 
-        cell.imageView?.tintColor = reclamo.colorEstado
+        cell.imageView?.tintColor =
+            reclamo.colorEstado
+
+        cell.accessoryType = .disclosureIndicator
 
         return cell
     }
 
-    // MARK: - Seleccionar reclamo
+    // MARK: - Navegación
 
     func tableView(
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-        performSegue(
-            withIdentifier: "mostrarDetalleReclamo",
-            sender: reclamos[indexPath.row]
-        )
 
         tableView.deselectRow(
             at: indexPath,
             animated: true
         )
-    }
 
-    // MARK: - Eliminar reclamo
-
-    func tableView(
-        _ tableView: UITableView,
-        trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath
-    ) -> UISwipeActionsConfiguration? {
-
-        let eliminar = UIContextualAction(
-            style: .destructive,
-            title: "Eliminar"
-        ) { [weak self] _, _, completion in
-
-            guard let self else {
-                completion(false)
-                return
-            }
-
-            let reclamo = self.reclamos[indexPath.row]
-
-            self.contexto.delete(reclamo)
-            self.guardarContexto()
-            self.cargarReclamos()
-
-            completion(true)
-        }
-
-        return UISwipeActionsConfiguration(
-            actions: [eliminar]
+        performSegue(
+            withIdentifier: "mostrarDetalleReclamo",
+            sender: reclamos[indexPath.row]
         )
     }
-
-    // MARK: - Navegación
 
     override func prepare(
         for segue: UIStoryboardSegue,
         sender: Any?
     ) {
-        if segue.identifier == "mostrarAgregarReclamo",
-           let destino = segue.destination
-            as? AgregarReclamoViewController {
-
-            destino.delegate = self
-        }
 
         if segue.identifier == "mostrarDetalleReclamo",
            let destino = segue.destination
-            as? DetalleReclamoViewController {
+                as? DetalleReclamoViewController {
 
-            destino.reclamo = sender as? ReclamoEntity
+            destino.reclamo = sender as? Reclamo
         }
-    }
-
-    // MARK: - Registrar reclamo
-
-    func agregarReclamo(
-        titulo: String,
-        descripcion: String
-    ) {
-        let reclamo = ReclamoEntity(context: contexto)
-
-        reclamo.id = UUID()
-        reclamo.titulo = titulo
-        reclamo.descripcion = descripcion
-        reclamo.estado = "Pendiente"
-        reclamo.fecha = Date()
-
-        guardarContexto()
-        cargarReclamos()
     }
 }
