@@ -1959,6 +1959,60 @@
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="VMs-00-box">
                                         <rect key="frame" x="20" y="20" width="353" height="618"/>
                                         <subviews>
+                                            <button opaque="NO"
+                                                contentMode="scaleToFill"
+                                                contentVerticalAlignment="center"
+                                                buttonType="system"
+                                                contentHorizontalAlignment="center"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="ORD-selector-button">
+
+                                                <rect key="frame"
+                                                    x="0" y="0"
+                                                    width="353" height="48"/>
+
+                                                <constraints>
+                                                    <constraint firstAttribute="height"
+                                                        relation="greaterThanOrEqual"
+                                                        constant="48"
+                                                        id="ORD-selector-height"/>
+                                                </constraints>
+
+                                                <buttonConfiguration
+                                                    key="configuration"
+                                                    style="tinted"
+                                                    title="Cambiar servicio"
+                                                    cornerStyle="fixed">
+
+                                                    <backgroundConfiguration
+                                                        key="background"
+                                                        cornerRadius="12"/>
+
+                                                    <fontDescription
+                                                        key="titleFontDescription"
+                                                        type="system"
+                                                        weight="semibold"
+                                                        pointSize="14"/>
+
+                                                    <color key="baseForegroundColor"
+                                                        red="0.192156863"
+                                                        green="0.364705882"
+                                                        blue="0.533333333"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                    <color key="baseBackgroundColor"
+                                                        red="0.894117647"
+                                                        green="0.929411765"
+                                                        blue="0.968627451"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                </buttonConfiguration>
+
+                                            </button>
                                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hv8-qQ-EYB">
                                                 <rect key="frame" x="0" y="0" width="353" height="156"/>
                                                 <subviews>
@@ -2028,7 +2082,7 @@
                                                             <progressView clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="XKB-Hy-GuO">
                                                                 <rect key="frame" x="0" y="90" width="321" height="6"/>
                                                                 <constraints>
-                                                                    <constraint firstAttribute="height" constant="6" id="SvC-02-007"/>
+                                                                    <constraint firstAttribute="height" priority="999" constant="6" id="SvC-02-007"/>
                                                                 </constraints>
                                                                 <color key="progressTintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                 <color key="trackTintColor" red="0.796078431" green="0.850980392" blue="0.91372549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -2042,6 +2096,29 @@
                                                                 <rect key="frame" x="0" y="108" width="321" height="16"/>
                                                                 <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                                 <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                            </label>
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Última actualización"
+                                                                textAlignment="left"
+                                                                lineBreakMode="wordWrap"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="ORD-updated-label">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    pointSize="12"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.392156863"
+                                                                    green="0.454901961"
+                                                                    blue="0.545098039"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
                                                             </label>
                                                         </subviews>
                                                     </stackView>
@@ -2237,6 +2314,17 @@
                             destination="Stl-21-msg"
                             id="ORD-SEG-EMPTY-MESSAGE"/>
                         <outlet property="tblEtapas" destination="oj4-7g-Da7" id="cFz-Gs-rox"/>
+                        <outlet property="btnSeleccionarOrden"
+                            destination="ORD-selector-button"
+                            id="ORD-out-selector"/>
+
+                        <outlet property="lblActualizacionServicio"
+                            destination="ORD-updated-label"
+                            id="ORD-out-updated"/>
+
+                        <outlet property="btnCalificar"
+                            destination="ccf157ea"
+                            id="ORD-out-rating"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="JgV-3B-KDc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2362,7 +2450,7 @@
                                                                             <progressView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K35-lK-API">
                                                                                 <rect key="frame" x="0" y="90" width="321" height="6"/>
                                                                                 <constraints>
-                                                                                    <constraint firstAttribute="height" constant="6" id="HmV-02-007"/>
+                                                                                    <constraint firstAttribute="height" priority="999" constant="6" id="HmV-02-007"/>
                                                                                 </constraints>
                                                                                 <color key="progressTintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                                 <color key="trackTintColor" red="0.796078431" green="0.850980392" blue="0.91372549" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

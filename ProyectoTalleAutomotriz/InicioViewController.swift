@@ -10,6 +10,8 @@ class InicioViewController: UIViewController {
     @IBOutlet weak var lblActualizacion: UILabel!
     @IBOutlet weak var lblSaludo: UILabel!
 
+    private var cargandoOrden = false
+
     override func viewDidLoad() {
         super.viewDidLoad()
         configurarInterfaz()
@@ -96,23 +98,87 @@ class InicioViewController: UIViewController {
 
     private func mostrarOrdenActual() {
 
-        lblVehiculo.text = "Servicio actual"
+        if cargandoOrden {
+            return
+        }
 
-        lblEstado.text =
-            "Consulta temporalmente no disponible"
+        cargandoOrden = true
+
+        lblVehiculo.text = "Servicio actual"
+        lblEstado.text = "Consultando..."
+        lblEstado.textColor = .systemGray
+
+        lblPlaca.isHidden = true
+        lblActualizacion.isHidden = true
+
+        lblProgreso.isHidden = true
+        prgProgreso.isHidden = true
+
+        OrdenService.shared.obtenerActivas {
+            [weak self] resultado in
+
+            guard let self else {
+                return
+            }
+
+            self.cargandoOrden = false
+
+            switch resultado {
+
+            case .success(let ordenes):
+
+                if let orden = ordenes.first {
+
+                    self.mostrarOrden(orden)
+
+                } else {
+
+                    self.mostrarSinServicio()
+                }
+
+            case .failure:
+
+                self.lblVehiculo.text =
+                    "Servicio actual"
+
+                self.lblEstado.text =
+                    "Consulta no disponible"
+
+                self.lblEstado.textColor =
+                    .systemGray
+            }
+        }
+    }
+
+    private func mostrarOrden(_ orden: Orden) {
+
+        lblVehiculo.text = orden.nombreVehiculo
+
+        lblPlaca.isHidden = false
+
+        lblPlaca.text =
+            "\(orden.vehiculo.placa) · \(orden.codigo_ods)"
+
+        lblEstado.text = orden.estado_actual.nombre
+
+        lblEstado.textColor = orden.estado_actual.color
+
+        lblActualizacion.isHidden = false
+
+        lblActualizacion.text =
+            "Actualizado: \(FechaAPI.mostrar(orden.updated_at))"
+    }
+
+    private func mostrarSinServicio() {
+
+        lblVehiculo.text = "Sin servicio activo"
+
+        lblEstado.text = "No tienes órdenes activas"
 
         lblEstado.textColor = .systemGray
 
-        lblPlaca.text = nil
         lblPlaca.isHidden = true
 
-        lblProgreso.text = nil
-        lblProgreso.isHidden = true
-
-        prgProgreso.progress = 0
-        prgProgreso.isHidden = true
-
-        lblActualizacion.text = nil
         lblActualizacion.isHidden = true
     }
 }
