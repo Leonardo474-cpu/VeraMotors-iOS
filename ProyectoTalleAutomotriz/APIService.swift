@@ -324,6 +324,13 @@ final class APIService {
 
         case 404:
 
+            if ruta.hasPrefix(
+                "/calificaciones/mis-calificaciones/"
+            ), mensaje == "Calificación no encontrada" {
+
+                return .calificacionNoEncontrada
+            }
+
             return .mensajeServidor(
                 mensaje ?? "No se encontró la información solicitada."
             )
@@ -382,6 +389,7 @@ enum APIError: LocalizedError {
 
     case errorServidor(Int)
     case mensajeServidor(String)
+    case calificacionNoEncontrada
 
     var errorDescription: String? {
 
@@ -423,6 +431,10 @@ enum APIError: LocalizedError {
 
         case .errorServidor(let codigo):
             return "No se pudo completar la solicitud (\(codigo))."
+
+        case .calificacionNoEncontrada:
+
+            return "Calificación no encontrada."
 
         case .mensajeServidor(let mensaje):
             return mensaje
