@@ -374,6 +374,14 @@
                         <outlet property="lblResumen" destination="TfY-ti-NMf" id="6R0-0P-shS"/>
                         <outlet property="tblReclamos" destination="7aM-nc-aez" id="vJL-lD-B2K"/>
                         <outlet property="vistaVacia" destination="Rcs-02-emp" id="Rco-02-emp"/>
+
+                        <outlet property="lblTituloVacio"
+                            destination="Rcl-02-ttl"
+                            id="REC-out-empty-title"/>
+
+                        <outlet property="lblMensajeVacio"
+                            destination="Rcl-02-tip"
+                            id="REC-out-empty-message"/>
                         <segue destination="9FB-mO-jHK" kind="show" identifier="mostrarDetalleReclamo" id="f5y-vw-Wn8"/>
                     </connections>
                 </viewController>
@@ -532,6 +540,29 @@
                                                 </subviews>
 
                                             </stackView>
+
+                                            <label opaque="NO"
+                                                userInteractionEnabled="NO"
+                                                contentMode="left"
+                                                text="Actualizando información..."
+                                                textAlignment="center"
+                                                numberOfLines="0"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="REC-detail-loading">
+
+                                                <fontDescription key="fontDescription"
+                                                    type="system"
+                                                    pointSize="13"/>
+
+                                                <color key="textColor"
+                                                    red="0.392156863"
+                                                    green="0.454901961"
+                                                    blue="0.545098039"
+                                                    alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                            </label>
 
                                             <!-- TARJETA DE INFORMACION -->
 
@@ -740,6 +771,73 @@
                                                                 </subviews>
 
                                                             </stackView>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Código del reclamo"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="REC-detail-code">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    pointSize="12"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.392156863"
+                                                                    green="0.454901961"
+                                                                    blue="0.545098039"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Sin orden asociada"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="REC-detail-order">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    weight="medium"
+                                                                    pointSize="13"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.192156863"
+                                                                    green="0.364705882"
+                                                                    blue="0.533333333"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Última actualización"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="REC-detail-updated">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    pointSize="12"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.392156863"
+                                                                    green="0.454901961"
+                                                                    blue="0.545098039"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
 
                                                             <!-- FECHA DE REGISTRO -->
 
@@ -1100,6 +1198,22 @@
                             destination="h66-1G-EJt" id="WMB-uV-roO"/>
                         <outlet property="lblFecha"
                             destination="DR2-date-01" id="DR2-outlet-01"/>
+
+                        <outlet property="lblCodigo"
+                            destination="REC-detail-code"
+                            id="REC-out-code"/>
+
+                        <outlet property="lblOrdenAsociada"
+                            destination="REC-detail-order"
+                            id="REC-out-detail-order"/>
+
+                        <outlet property="lblActualizacion"
+                            destination="REC-detail-updated"
+                            id="REC-out-updated"/>
+
+                        <outlet property="lblEstadoConsulta"
+                            destination="REC-detail-loading"
+                            id="REC-out-loading"/>
                     </connections>
 
                 </viewController>
@@ -1561,6 +1675,114 @@
 
                                                             </stackView>
 
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                axis="vertical"
+                                                                spacing="8"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="REC-order-stack">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Orden de servicio (opcional)"
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="REC-order-caption">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="semibold"
+                                                                            pointSize="14"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.098039216"
+                                                                            green="0.180392157"
+                                                                            blue="0.262745098"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                    <button opaque="NO"
+                                                                        contentMode="scaleToFill"
+                                                                        contentHorizontalAlignment="center"
+                                                                        contentVerticalAlignment="center"
+                                                                        buttonType="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="REC-order-button">
+
+                                                                        <constraints>
+
+                                                                            <constraint firstAttribute="height"
+                                                                                relation="greaterThanOrEqual"
+                                                                                priority="999"
+                                                                                constant="48"
+                                                                                id="REC-order-height"/>
+
+                                                                        </constraints>
+
+                                                                        <buttonConfiguration
+                                                                            key="configuration"
+                                                                            style="tinted"
+                                                                            title="Sin orden asociada"
+                                                                            cornerStyle="large">
+
+                                                                            <fontDescription
+                                                                                key="titleFontDescription"
+                                                                                type="system"
+                                                                                weight="medium"
+                                                                                pointSize="14"/>
+
+                                                                            <color key="baseForegroundColor"
+                                                                                red="0.192156863"
+                                                                                green="0.364705882"
+                                                                                blue="0.533333333"
+                                                                                alpha="1"
+                                                                                colorSpace="custom"
+                                                                                customColorSpace="sRGB"/>
+
+                                                                            <color key="baseBackgroundColor"
+                                                                                red="0.894117647"
+                                                                                green="0.929411765"
+                                                                                blue="0.968627451"
+                                                                                alpha="1"
+                                                                                colorSpace="custom"
+                                                                                customColorSpace="sRGB"/>
+
+                                                                        </buttonConfiguration>
+
+                                                                    </button>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Puedes asociar una orden si corresponde."
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="REC-order-hint">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            pointSize="12"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.392156863"
+                                                                            green="0.454901961"
+                                                                            blue="0.545098039"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
                                                         </subviews>
 
                                                     </stackView>
@@ -1914,6 +2136,18 @@
                         <outlet property="txtTitulo"
                             destination="a0b95ba2"
                             id="eQK-4f-uOL"/>
+
+                        <outlet property="btnSeleccionarOrden"
+                            destination="REC-order-button"
+                            id="REC-out-order"/>
+
+                        <outlet property="lblEstadoOrdenes"
+                            destination="REC-order-hint"
+                            id="REC-out-order-hint"/>
+
+                        <outlet property="btnEnviar"
+                            destination="bKM-Nc-mhr"
+                            id="REC-out-submit"/>
 
                     </connections>
 
