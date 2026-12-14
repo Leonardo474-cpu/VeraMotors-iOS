@@ -62,10 +62,39 @@ final class APIService {
         )
     }
 
+    func cambiarContrasena(
+        datos: SolicitudCambioContrasena,
+        completion: @escaping (
+            Result<RespuestaCambioContrasena, Error>
+        ) -> Void
+    ) {
+
+        do {
+
+            let body = try JSONEncoder().encode(datos)
+
+            solicitar(
+                ruta: "/auth/cambiar-contrasena",
+                metodo: "POST",
+                body: body,
+                invalidarEn401: false,
+                completion: completion
+            )
+
+        } catch {
+
+            DispatchQueue.main.async {
+
+                completion(.failure(error))
+            }
+        }
+    }
+
     private func solicitar<T: Decodable>(
         ruta: String,
         metodo: String,
         body: Data? = nil,
+        invalidarEn401: Bool = true,
         completion: @escaping (Result<T, Error>) -> Void
     ) {
 
@@ -92,7 +121,8 @@ final class APIService {
                         return
                     }
 
-                    if case .failure(let error) = resultado,
+                    if invalidarEn401,
+                       case .failure(let error) = resultado,
                        let errorAPI = error as? APIError,
                        case .sesionInvalida = errorAPI {
 
