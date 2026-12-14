@@ -381,63 +381,736 @@
         <!--Detalle Reclamo View Controller-->
         <scene sceneID="O45-wG-d2q">
             <objects>
-                <viewController id="9FB-mO-jHK" customClass="DetalleReclamoViewController" customModule="ProyectoTalleAutomotriz" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="9FB-mO-jHK"
+                    customClass="DetalleReclamoViewController"
+                    customModule="ProyectoTalleAutomotriz"
+                    customModuleProvider="target"
+                    sceneMemberID="viewController">
+
                     <view key="view" contentMode="scaleToFill" id="XMl-3S-cpv">
+
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Título del reclamo" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h66-1G-EJt">
-                                <rect key="frame" x="97" y="143" width="199" height="29"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="24"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Detalle del reclamo" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="grL-wS-USK">
-                                <rect key="frame" x="30" y="202" width="333" height="20.333333333333343"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Estado: En revisión" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="sBI-yM-kEn">
-                                <rect key="frame" x="24" y="272.33333333333331" width="345" height="21"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <color key="textColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="PGt-sC-yrQ">
-                                <rect key="frame" x="76.666666666666686" y="343.33333333333331" width="240" height="128"/>
+
+                            <!-- SCROLL PRINCIPAL -->
+
+                            <scrollView clipsSubviews="YES"
+                                multipleTouchEnabled="YES"
+                                contentMode="scaleToFill"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="DR2-scroll-01">
+
+                                <rect key="frame" x="0" y="103" width="393" height="715"/>
+
+                                <subviews>
+
+                                    <stackView opaque="NO"
+                                        contentMode="scaleToFill"
+                                        axis="vertical"
+                                        spacing="24"
+                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                        id="DR2-main-01">
+
+                                        <rect key="frame" x="20" y="24" width="353" height="550"/>
+
+                                        <subviews>
+
+                                            <!-- ENCABEZADO -->
+
+                                            <stackView opaque="NO"
+                                                contentMode="scaleToFill"
+                                                alignment="center"
+                                                spacing="14"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="DR2-header-01">
+
+                                                <subviews>
+
+                                                    <view contentMode="scaleToFill"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="DR2-headericon-01">
+
+                                                        <subviews>
+
+                                                            <imageView clipsSubviews="YES"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="scaleAspectFit"
+                                                                image="doc.text.fill"
+                                                                catalog="system"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-headerimage-01">
+
+                                                                <color key="tintColor"
+                                                                    red="0.141" green="0.365" blue="0.882"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="26" id="DR2-c-001"/>
+                                                                    <constraint firstAttribute="height" constant="26" id="DR2-c-002"/>
+                                                                </constraints>
+
+                                                            </imageView>
+
+                                                        </subviews>
+
+                                                        <color key="backgroundColor"
+                                                            red="0.886" green="0.922" blue="1"
+                                                            alpha="1" colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                        <constraints>
+                                                            <constraint firstAttribute="width" constant="56" id="DR2-c-003"/>
+                                                            <constraint firstAttribute="height" constant="56" id="DR2-c-004"/>
+                                                            <constraint firstItem="DR2-headerimage-01" firstAttribute="centerX"
+                                                                secondItem="DR2-headericon-01" secondAttribute="centerX" id="DR2-c-005"/>
+                                                            <constraint firstItem="DR2-headerimage-01" firstAttribute="centerY"
+                                                                secondItem="DR2-headericon-01" secondAttribute="centerY" id="DR2-c-006"/>
+                                                        </constraints>
+
+                                                        <userDefinedRuntimeAttributes>
+                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                <real key="value" value="16"/>
+                                                            </userDefinedRuntimeAttribute>
+                                                        </userDefinedRuntimeAttributes>
+
+                                                    </view>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="4"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="DR2-headertext-01">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Detalle del reclamo"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-title-01">
+
+                                                                <fontDescription key="fontDescription" type="system"
+                                                                    weight="bold" pointSize="25"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Consulta toda la información."
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-subtitle-01">
+
+                                                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                            </stackView>
+
+                                            <!-- TARJETA DE INFORMACION -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="DR2-card-01">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="16"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="DR2-cardstack-01">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="ESTADO ACTUAL"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-statuscaption-01">
+
+                                                                <fontDescription key="fontDescription" type="system"
+                                                                    weight="semibold" pointSize="12"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <!-- ESTADO DINAMICO -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                alignment="center"
+                                                                spacing="12"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-statusrow-01">
+
+                                                                <subviews>
+
+                                                                    <view contentMode="scaleToFill"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-statusbox-01">
+
+                                                                        <subviews>
+
+                                                                            <imageView clipsSubviews="YES"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="scaleAspectFit"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PGt-sC-yrQ">
+
+                                                                                <constraints>
+                                                                                    <constraint firstAttribute="width" constant="26" id="DR2-c-007"/>
+                                                                                    <constraint firstAttribute="height" constant="26" id="DR2-c-008"/>
+                                                                                </constraints>
+
+                                                                            </imageView>
+
+                                                                        </subviews>
+
+                                                                        <color key="backgroundColor"
+                                                                            red="0.949" green="0.957" blue="0.973"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="48" id="DR2-c-009"/>
+                                                                            <constraint firstAttribute="height" constant="48" id="DR2-c-010"/>
+                                                                            <constraint firstItem="PGt-sC-yrQ" firstAttribute="centerX"
+                                                                                secondItem="DR2-statusbox-01" secondAttribute="centerX" id="DR2-c-011"/>
+                                                                            <constraint firstItem="PGt-sC-yrQ" firstAttribute="centerY"
+                                                                                secondItem="DR2-statusbox-01" secondAttribute="centerY" id="DR2-c-012"/>
+                                                                        </constraints>
+
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                                                <real key="value" value="12"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
+
+                                                                    </view>
+
+                                                                    <stackView opaque="NO"
+                                                                        contentMode="scaleToFill"
+                                                                        axis="vertical"
+                                                                        spacing="4"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-statustext-01">
+
+                                                                        <subviews>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="Pendiente"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="sBI-yM-kEn">
+
+                                                                                <fontDescription key="fontDescription" type="system"
+                                                                                    weight="semibold" pointSize="18"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.773" green="0.506" blue="0.078"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="Estado de tu solicitud"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="DR2-statushint-01">
+
+                                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                        </subviews>
+
+                                                                    </stackView>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                            <!-- SEPARADOR -->
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-divider-01">
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.902" green="0.918" blue="0.941"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="1" id="DR2-c-013"/>
+                                                                </constraints>
+
+                                                            </view>
+
+                                                            <!-- TITULO DEL RECLAMO -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                axis="vertical"
+                                                                spacing="8"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-titlegroup-01">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="TÍTULO DEL RECLAMO"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-titlecaption-01">
+
+                                                                        <fontDescription key="fontDescription" type="system"
+                                                                            weight="semibold" pointSize="12"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.408" green="0.463" blue="0.545"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Título del reclamo"
+                                                                        numberOfLines="0"
+                                                                        lineBreakMode="wordWrap"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="h66-1G-EJt">
+
+                                                                        <fontDescription key="fontDescription" type="system"
+                                                                            weight="bold" pointSize="22"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.078" green="0.125" blue="0.200"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                            <!-- FECHA DE REGISTRO -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                alignment="center"
+                                                                spacing="8"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-daterow-01">
+
+                                                                <subviews>
+
+                                                                    <imageView clipsSubviews="YES"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="scaleAspectFit"
+                                                                        image="calendar"
+                                                                        catalog="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-dateicon-01">
+
+                                                                        <color key="tintColor"
+                                                                            red="0.408" green="0.463" blue="0.545"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="18" id="DR2-c-014"/>
+                                                                            <constraint firstAttribute="height" constant="18" id="DR2-c-015"/>
+                                                                        </constraints>
+
+                                                                    </imageView>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Fecha de registro"
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-date-01">
+
+                                                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.408" green="0.463" blue="0.545"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1" alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="DR2-cardstack-01" firstAttribute="top"
+                                                        secondItem="DR2-card-01" secondAttribute="top" constant="20" id="DR2-c-016"/>
+                                                    <constraint firstItem="DR2-cardstack-01" firstAttribute="leading"
+                                                        secondItem="DR2-card-01" secondAttribute="leading" constant="20" id="DR2-c-017"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="DR2-cardstack-01" secondAttribute="trailing" constant="20" id="DR2-c-018"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="DR2-cardstack-01" secondAttribute="bottom" constant="20" id="DR2-c-019"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- TARJETA DESCRIPCION -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="DR2-descard-01">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="16"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="DR2-descstack-01">
+
+                                                        <subviews>
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                alignment="center"
+                                                                spacing="10"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-descrow-01">
+
+                                                                <subviews>
+
+                                                                    <imageView clipsSubviews="YES"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="scaleAspectFit"
+                                                                        image="text.alignleft"
+                                                                        catalog="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-descicon-01">
+
+                                                                        <color key="tintColor"
+                                                                            red="0.141" green="0.365" blue="0.882"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width" constant="20" id="DR2-c-020"/>
+                                                                            <constraint firstAttribute="height" constant="20" id="DR2-c-021"/>
+                                                                        </constraints>
+
+                                                                    </imageView>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Descripción"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="DR2-desctitle-01">
+
+                                                                        <fontDescription key="fontDescription" type="system"
+                                                                            weight="semibold" pointSize="18"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.078" green="0.125" blue="0.200"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-divider-02">
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.902" green="0.918" blue="0.941"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height" constant="1" id="DR2-c-022"/>
+                                                                </constraints>
+
+                                                            </view>
+
+                                                            <!-- DESCRIPCION DINAMICA -->
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Descripción del reclamo"
+                                                                numberOfLines="0"
+                                                                lineBreakMode="wordWrap"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="grL-wS-USK">
+
+                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.278" green="0.333" blue="0.412"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1" alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="DR2-descstack-01" firstAttribute="top"
+                                                        secondItem="DR2-descard-01" secondAttribute="top" constant="20" id="DR2-c-023"/>
+                                                    <constraint firstItem="DR2-descstack-01" firstAttribute="leading"
+                                                        secondItem="DR2-descard-01" secondAttribute="leading" constant="20" id="DR2-c-024"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="DR2-descstack-01" secondAttribute="trailing" constant="20" id="DR2-c-025"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="DR2-descstack-01" secondAttribute="bottom" constant="20" id="DR2-c-026"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- MENSAJE INFORMATIVO -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="DR2-info-01">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        alignment="top"
+                                                        spacing="12"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="DR2-infostack-01">
+
+                                                        <subviews>
+
+                                                            <imageView clipsSubviews="YES"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="scaleAspectFit"
+                                                                image="info.circle.fill"
+                                                                catalog="system"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-infoicon-01">
+
+                                                                <color key="tintColor"
+                                                                    red="0.141" green="0.365" blue="0.882"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width" constant="20" id="DR2-c-027"/>
+                                                                    <constraint firstAttribute="height" constant="20" id="DR2-c-028"/>
+                                                                </constraints>
+
+                                                            </imageView>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Aquí podrás consultar el estado actual de tu reclamo."
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="DR2-infotext-01">
+
+                                                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.212" green="0.333" blue="0.541"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    red="0.910" green="0.937" blue="1"
+                                                    alpha="1" colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="DR2-infostack-01" firstAttribute="top"
+                                                        secondItem="DR2-info-01" secondAttribute="top" constant="16" id="DR2-c-029"/>
+                                                    <constraint firstItem="DR2-infostack-01" firstAttribute="leading"
+                                                        secondItem="DR2-info-01" secondAttribute="leading" constant="16" id="DR2-c-030"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="DR2-infostack-01" secondAttribute="trailing" constant="16" id="DR2-c-031"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="DR2-infostack-01" secondAttribute="bottom" constant="16" id="DR2-c-032"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                        </subviews>
+
+                                    </stackView>
+
+                                </subviews>
+
+                                <!-- RESTRICCIONES DEL SCROLL -->
+
                                 <constraints>
-                                    <constraint firstAttribute="width" constant="240" id="08g-Zq-r1R"/>
-                                    <constraint firstAttribute="height" constant="128" id="WlY-Aa-JMf"/>
+                                    <constraint firstItem="DR2-main-01" firstAttribute="top"
+                                        secondItem="DR2-content-01" secondAttribute="top" constant="24" id="DR2-c-033"/>
+                                    <constraint firstItem="DR2-main-01" firstAttribute="leading"
+                                        secondItem="DR2-content-01" secondAttribute="leading" constant="20" id="DR2-c-034"/>
+                                    <constraint firstItem="DR2-content-01" firstAttribute="trailing"
+                                        secondItem="DR2-main-01" secondAttribute="trailing" constant="20" id="DR2-c-035"/>
+                                    <constraint firstItem="DR2-content-01" firstAttribute="bottom"
+                                        secondItem="DR2-main-01" secondAttribute="bottom" constant="24" id="DR2-c-036"/>
+                                    <constraint firstItem="DR2-content-01" firstAttribute="width"
+                                        secondItem="DR2-frame-01" secondAttribute="width" id="DR2-c-037"/>
                                 </constraints>
-                            </imageView>
+
+                                <viewLayoutGuide key="contentLayoutGuide" id="DR2-content-01"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="DR2-frame-01"/>
+
+                            </scrollView>
+
                         </subviews>
+
                         <viewLayoutGuide key="safeArea" id="xEH-g2-SSc"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+
+                        <color key="backgroundColor"
+                            red="0.961" green="0.969" blue="0.980"
+                            alpha="1" colorSpace="custom"
+                            customColorSpace="sRGB"/>
+
                         <constraints>
-                            <constraint firstItem="h66-1G-EJt" firstAttribute="top" secondItem="xEH-g2-SSc" secondAttribute="top" constant="30" id="60t-Aa-lF4"/>
-                            <constraint firstItem="h66-1G-EJt" firstAttribute="centerX" secondItem="XMl-3S-cpv" secondAttribute="centerX" id="81I-BR-yS8"/>
-                            <constraint firstItem="grL-wS-USK" firstAttribute="top" secondItem="h66-1G-EJt" secondAttribute="bottom" constant="30" id="LTi-yl-Bok"/>
-                            <constraint firstItem="sBI-yM-kEn" firstAttribute="leading" secondItem="xEH-g2-SSc" secondAttribute="leading" constant="24" id="MdA-xV-aiA"/>
-                            <constraint firstItem="sBI-yM-kEn" firstAttribute="top" secondItem="grL-wS-USK" secondAttribute="bottom" constant="50" id="Oea-Fm-TUo"/>
-                            <constraint firstItem="xEH-g2-SSc" firstAttribute="trailing" secondItem="sBI-yM-kEn" secondAttribute="trailing" constant="24" id="ZZl-0f-B7u"/>
-                            <constraint firstItem="xEH-g2-SSc" firstAttribute="trailing" secondItem="grL-wS-USK" secondAttribute="trailing" constant="30" id="cKH-Hz-mqy"/>
-                            <constraint firstItem="PGt-sC-yrQ" firstAttribute="top" secondItem="sBI-yM-kEn" secondAttribute="bottom" constant="50" id="iuY-tt-9Tr"/>
-                            <constraint firstItem="PGt-sC-yrQ" firstAttribute="centerX" secondItem="XMl-3S-cpv" secondAttribute="centerX" id="khZ-b2-fyI"/>
-                            <constraint firstItem="grL-wS-USK" firstAttribute="leading" secondItem="xEH-g2-SSc" secondAttribute="leading" constant="30" id="uEA-7e-xeo"/>
+                            <constraint firstItem="DR2-scroll-01" firstAttribute="top"
+                                secondItem="xEH-g2-SSc" secondAttribute="top" id="DR2-c-038"/>
+                            <constraint firstItem="DR2-scroll-01" firstAttribute="leading"
+                                secondItem="xEH-g2-SSc" secondAttribute="leading" id="DR2-c-039"/>
+                            <constraint firstItem="DR2-scroll-01" firstAttribute="trailing"
+                                secondItem="xEH-g2-SSc" secondAttribute="trailing" id="DR2-c-040"/>
+                            <constraint firstItem="DR2-scroll-01" firstAttribute="bottom"
+                                secondItem="xEH-g2-SSc" secondAttribute="bottom" id="DR2-c-041"/>
                         </constraints>
+
                     </view>
+
                     <navigationItem key="navigationItem" id="o5n-lG-1kA"/>
+
                     <connections>
-                        <outlet property="imgEstado" destination="PGt-sC-yrQ" id="Sxg-yw-3Et"/>
-                        <outlet property="lblDescripcion" destination="grL-wS-USK" id="RrJ-8A-snt"/>
-                        <outlet property="lblEstado" destination="sBI-yM-kEn" id="Tij-er-Zyu"/>
-                        <outlet property="lblTitulo" destination="h66-1G-EJt" id="WMB-uV-roO"/>
+                        <outlet property="imgEstado"
+                            destination="PGt-sC-yrQ" id="Sxg-yw-3Et"/>
+                        <outlet property="lblDescripcion"
+                            destination="grL-wS-USK" id="RrJ-8A-snt"/>
+                        <outlet property="lblEstado"
+                            destination="sBI-yM-kEn" id="Tij-er-Zyu"/>
+                        <outlet property="lblTitulo"
+                            destination="h66-1G-EJt" id="WMB-uV-roO"/>
+                        <outlet property="lblFecha"
+                            destination="DR2-date-01" id="DR2-outlet-01"/>
                     </connections>
+
                 </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="hsS-xz-kUn" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+
+                <placeholder placeholderIdentifier="IBFirstResponder"
+                    id="hsS-xz-kUn"
+                    userLabel="First Responder"
+                    customClass="UIResponder"
+                    sceneMemberID="firstResponder"/>
+
             </objects>
+
             <point key="canvasLocation" x="4004" y="25"/>
+
         </scene>
         <!--Agregar Reclamo View Controller-->
         <scene sceneID="gdR-g9-YYO">
@@ -2982,6 +3655,8 @@
         <segue reference="gSM-yr-PCJ"/>
     </inferredMetricsTieBreakers>
     <resources>
+        <image name="doc.text.fill" catalog="system" width="115" height="128"/>
+        <image name="text.alignleft" catalog="system" width="128" height="100"/>
         <image name="bell" catalog="system" width="121" height="128"/>
         <image name="bell.badge.fill" catalog="system" width="116" height="128"/>
         <image name="bubble.left" catalog="system" width="128" height="118"/>
