@@ -4591,10 +4591,78 @@
                                             <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-fld">
                                                 <rect key="frame" x="0" y="122" width="345" height="174"/>
                                                 <subviews>
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="8"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="ACV-vehicle-stack">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Vehículo"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="ACV-vehicle-label">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    weight="medium"
+                                                                    pointSize="14"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.098039216"
+                                                                    green="0.180392157"
+                                                                    blue="0.262745098"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <pickerView
+                                                                contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="ACV-vehicle-picker">
+
+                                                                <rect key="frame"
+                                                                    x="0" y="25"
+                                                                    width="345" height="120"/>
+
+                                                                <color key="backgroundColor"
+                                                                    red="1" green="1" blue="1"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint
+                                                                        firstAttribute="height"
+                                                                        constant="120"
+                                                                        id="ACV-picker-height"/>
+                                                                </constraints>
+
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute
+                                                                        type="number"
+                                                                        keyPath="layer.cornerRadius">
+
+                                                                        <real key="value" value="12"/>
+
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+
+                                                            </pickerView>
+
+                                                        </subviews>
+
+                                                    </stackView>
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-dat">
                                                         <rect key="frame" x="0" y="0" width="345" height="81"/>
                                                         <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Fecha y hora" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="JUN-Eg-rsJ">
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Fecha y hora de inicio" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="JUN-Eg-rsJ">
                                                                 <rect key="frame" x="0" y="0" width="345" height="17"/>
                                                                 <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
                                                                 <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -4613,6 +4681,88 @@
                                                                 </userDefinedRuntimeAttributes>
                                                             </datePicker>
                                                         </subviews>
+                                                    </stackView>
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="8"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="ACV-end-stack">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Fecha y hora de fin"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="ACV-end-label">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    weight="medium"
+                                                                    pointSize="14"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.098039216"
+                                                                    green="0.180392157"
+                                                                    blue="0.262745098"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <datePicker clipsSubviews="YES"
+                                                                contentMode="scaleToFill"
+                                                                contentHorizontalAlignment="center"
+                                                                contentVerticalAlignment="center"
+                                                                datePickerMode="dateAndTime"
+                                                                minuteInterval="1"
+                                                                style="compact"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="ACV-end-picker">
+
+                                                                <rect key="frame"
+                                                                    x="0" y="25"
+                                                                    width="345" height="56"/>
+
+                                                                <color key="backgroundColor"
+                                                                    red="1" green="1" blue="1"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <color key="tintColor"
+                                                                    red="0.192156863"
+                                                                    green="0.364705882"
+                                                                    blue="0.533333333"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint
+                                                                        firstAttribute="height"
+                                                                        relation="greaterThanOrEqual"
+                                                                        constant="56"
+                                                                        id="ACV-end-height"/>
+                                                                </constraints>
+
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute
+                                                                        type="number"
+                                                                        keyPath="layer.cornerRadius">
+
+                                                                        <real key="value" value="10"/>
+
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+
+                                                            </datePicker>
+
+                                                        </subviews>
+
                                                     </stackView>
                                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-why">
                                                         <rect key="frame" x="0" y="97" width="345" height="77"/>
@@ -4640,7 +4790,7 @@
                                             <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-tip">
                                                 <rect key="frame" x="0" y="320" width="345" height="40"/>
                                                 <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tu solicitud quedará pendiente de confirmación." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Afl-02-tip">
+                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tu solicitud quedará pendiente de atención." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Afl-02-tip">
                                                         <rect key="frame" x="12" y="12" width="321" height="16"/>
                                                         <fontDescription key="fontDescription" type="system" pointSize="13"/>
                                                         <color key="textColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -4722,6 +4872,17 @@
                     <connections>
                         <outlet property="dpFecha" destination="Byl-h4-L8V" id="6mt-cm-lVm"/>
                         <outlet property="txtMotivo" destination="3xy-lf-8vT" id="fiS-c8-qLT"/>
+                        <outlet property="pkVehiculo"
+                            destination="ACV-vehicle-picker"
+                            id="ACV-out-vehicle"/>
+
+                        <outlet property="dpFechaFin"
+                            destination="ACV-end-picker"
+                            id="ACV-out-end"/>
+
+                        <outlet property="btnSolicitar"
+                            destination="Y9i-dS-bSH"
+                            id="ACV-out-submit"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dTU-bZ-O8K" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
