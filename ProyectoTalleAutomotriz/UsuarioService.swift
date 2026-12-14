@@ -9,8 +9,21 @@ final class UsuarioService {
     func obtenerPerfil(
         completion: @escaping (Result<Usuario, Error>) -> Void
     ) {
+
         APIService.shared.obtener(
             ruta: "/auth/me",
+            completion: completion
+        )
+    }
+
+    func obtenerPerfilCliente(
+        completion: @escaping (
+            Result<PerfilCliente, Error>
+        ) -> Void
+    ) {
+
+        APIService.shared.obtener(
+            ruta: "/clientes/mi-perfil",
             completion: completion
         )
     }
