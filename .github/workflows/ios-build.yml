@@ -1,0 +1,43 @@
+
+name: Compilar VeraMotors iOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compilar con Xcode
+    runs-on: macos-26
+    timeout-minutes: 20
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Seleccionar Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+          xcodebuild -version
+
+      - name: Compilar aplicación
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ProyectoTalleAutomotriz.xcodeproj \
+            -scheme ProyectoTalleAutomotriz \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee build.log
+
+      - name: Guardar registro de compilación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registro-compilacion
+          path: build.log
+          retention-days: 3
