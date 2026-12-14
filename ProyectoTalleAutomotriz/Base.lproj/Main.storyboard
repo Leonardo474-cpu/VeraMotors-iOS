@@ -448,7 +448,7 @@
                                                             <imageView clipsSubviews="YES"
                                                                 userInteractionEnabled="NO"
                                                                 contentMode="scaleAspectFit"
-                                                                image="doc.text.fill"
+                                                                image="text.document.fill"
                                                                 catalog="system"
                                                                 translatesAutoresizingMaskIntoConstraints="NO"
                                                                 id="DR2-headerimage-01">
@@ -2114,7 +2114,7 @@
 
                         <barButtonItem key="leftBarButtonItem"
                             title="Cancelar"
-                            style="plain"
+                            style="done"
                             id="v76-KU-9v9">
 
                             <connections>
@@ -2439,7 +2439,7 @@
                                                     <view clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Stb-21-ico">
                                                         <rect key="frame" x="140.5" y="0" width="72" height="72"/>
                                                         <subviews>
-                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="wrench" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Sti-21-ico">
+                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="wrench.adjustable" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Sti-21-ico">
                                                                 <rect key="frame" x="19" y="19" width="34" height="34"/>
                                                                 <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                                 <constraints>
@@ -5237,31 +5237,13 @@
                                                 <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="28"/>
                                                 <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             </label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Organiza tus visitas al taller." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Apl-02-sub">
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Consulta las citas programadas por tu taller." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Apl-02-sub">
                                                 <rect key="frame" x="0" y="42" width="353" height="18"/>
                                                 <fontDescription key="fontDescription" type="system" pointSize="15"/>
                                                 <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                             </label>
                                         </subviews>
                                     </stackView>
-                                    <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="9c8ca3c8">
-                                        <rect key="frame" x="0" y="84" width="353" height="48"/>
-                                        <constraints>
-                                            <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="Apc-02-001"/>
-                                        </constraints>
-                                        <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <buttonConfiguration key="configuration" style="filled" image="calendar.badge.plus" catalog="system" imagePlacement="leading" imagePadding="8" title="Solicitar cita" cornerStyle="fixed">
-                                            <backgroundConfiguration key="background" cornerRadius="12">
-                                                <color key="backgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            </backgroundConfiguration>
-                                            <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
-                                            <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                            <color key="baseBackgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        </buttonConfiguration>
-                                        <connections>
-                                            <segue destination="Rm5-i1-iGd" kind="show" identifier="mostrarAgregarCita" id="yw3-5H-e6M"/>
-                                        </connections>
-                                    </button>
                                     <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="80" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Kjr-Pu-gD9">
                                         <rect key="frame" x="0" y="156" width="353" height="464"/>
                                         <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -5319,356 +5301,6 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fe6e1ce3" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3194.6564885496182" y="736.61971830985919"/>
-        </scene>
-        <!--Agregar Cita View Controller-->
-        <scene sceneID="4Vz-1k-Mcg">
-            <objects>
-                <viewController id="Rm5-i1-iGd" customClass="AgregarCitaViewController" customModule="ProyectoTalleAutomotriz" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="a5l-oy-uGq">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" contentInsetAdjustmentBehavior="never" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-scr">
-                                <rect key="frame" x="0" y="103" width="393" height="660"/>
-                                <subviews>
-                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="24" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-all">
-                                        <rect key="frame" x="24" y="24" width="345" height="436"/>
-                                        <subviews>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-top">
-                                                <rect key="frame" x="0" y="0" width="345" height="98"/>
-                                                <subviews>
-                                                    <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-ico">
-                                                        <rect key="frame" x="138.5" y="0" width="68" height="68"/>
-                                                        <subviews>
-                                                            <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" image="calendar.badge.plus" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="Afi-02-cal">
-                                                                <rect key="frame" x="16" y="16" width="36" height="36"/>
-                                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="width" constant="36" id="Afc-02-001"/>
-                                                                    <constraint firstAttribute="height" constant="36" id="Afc-02-002"/>
-                                                                </constraints>
-                                                            </imageView>
-                                                        </subviews>
-                                                        <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                        <constraints>
-                                                            <constraint firstAttribute="width" constant="68" id="Afc-02-003"/>
-                                                            <constraint firstAttribute="height" constant="68" id="Afc-02-004"/>
-                                                            <constraint firstItem="Afi-02-cal" firstAttribute="centerX" secondItem="Afv-02-ico" secondAttribute="centerX" id="Afc-02-005"/>
-                                                            <constraint firstItem="Afi-02-cal" firstAttribute="centerY" secondItem="Afv-02-ico" secondAttribute="centerY" id="Afc-02-006"/>
-                                                        </constraints>
-                                                        <userDefinedRuntimeAttributes>
-                                                            <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                                <real key="value" value="20"/>
-                                                            </userDefinedRuntimeAttribute>
-                                                        </userDefinedRuntimeAttributes>
-                                                    </view>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Programa tu próxima visita al taller." textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Lb3-H7-pLR">
-                                                        <rect key="frame" x="0" y="80" width="345" height="18"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                                        <color key="textColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </label>
-                                                </subviews>
-                                            </stackView>
-                                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-fld">
-                                                <rect key="frame" x="0" y="122" width="345" height="174"/>
-                                                <subviews>
-                                                    <stackView opaque="NO"
-                                                        contentMode="scaleToFill"
-                                                        axis="vertical"
-                                                        spacing="8"
-                                                        translatesAutoresizingMaskIntoConstraints="NO"
-                                                        id="ACV-vehicle-stack">
-
-                                                        <subviews>
-
-                                                            <label opaque="NO"
-                                                                userInteractionEnabled="NO"
-                                                                contentMode="left"
-                                                                text="Vehículo"
-                                                                translatesAutoresizingMaskIntoConstraints="NO"
-                                                                id="ACV-vehicle-label">
-
-                                                                <fontDescription key="fontDescription"
-                                                                    type="system"
-                                                                    weight="medium"
-                                                                    pointSize="14"/>
-
-                                                                <color key="textColor"
-                                                                    red="0.098039216"
-                                                                    green="0.180392157"
-                                                                    blue="0.262745098"
-                                                                    alpha="1"
-                                                                    colorSpace="custom"
-                                                                    customColorSpace="sRGB"/>
-
-                                                            </label>
-
-                                                            <pickerView
-                                                                contentMode="scaleToFill"
-                                                                translatesAutoresizingMaskIntoConstraints="NO"
-                                                                id="ACV-vehicle-picker">
-
-                                                                <rect key="frame"
-                                                                    x="0" y="25"
-                                                                    width="345" height="120"/>
-
-                                                                <color key="backgroundColor"
-                                                                    red="1" green="1" blue="1"
-                                                                    alpha="1"
-                                                                    colorSpace="custom"
-                                                                    customColorSpace="sRGB"/>
-
-                                                                <constraints>
-                                                                    <constraint
-                                                                        firstAttribute="height"
-                                                                        constant="120"
-                                                                        id="ACV-picker-height"/>
-                                                                </constraints>
-
-                                                                <userDefinedRuntimeAttributes>
-                                                                    <userDefinedRuntimeAttribute
-                                                                        type="number"
-                                                                        keyPath="layer.cornerRadius">
-
-                                                                        <real key="value" value="12"/>
-
-                                                                    </userDefinedRuntimeAttribute>
-                                                                </userDefinedRuntimeAttributes>
-
-                                                            </pickerView>
-
-                                                        </subviews>
-
-                                                    </stackView>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-dat">
-                                                        <rect key="frame" x="0" y="0" width="345" height="81"/>
-                                                        <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Fecha y hora de inicio" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="JUN-Eg-rsJ">
-                                                                <rect key="frame" x="0" y="0" width="345" height="17"/>
-                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
-                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                            </label>
-                                                            <datePicker clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" datePickerMode="dateAndTime" minuteInterval="1" style="compact" translatesAutoresizingMaskIntoConstraints="NO" id="Byl-h4-L8V">
-                                                                <rect key="frame" x="0" y="25" width="345" height="56"/>
-                                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="56" id="Afc-02-007"/>
-                                                                </constraints>
-                                                                <userDefinedRuntimeAttributes>
-                                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                                        <real key="value" value="10"/>
-                                                                    </userDefinedRuntimeAttribute>
-                                                                </userDefinedRuntimeAttributes>
-                                                            </datePicker>
-                                                        </subviews>
-                                                    </stackView>
-                                                    <stackView opaque="NO"
-                                                        contentMode="scaleToFill"
-                                                        axis="vertical"
-                                                        spacing="8"
-                                                        translatesAutoresizingMaskIntoConstraints="NO"
-                                                        id="ACV-end-stack">
-
-                                                        <subviews>
-
-                                                            <label opaque="NO"
-                                                                userInteractionEnabled="NO"
-                                                                contentMode="left"
-                                                                text="Fecha y hora de fin"
-                                                                translatesAutoresizingMaskIntoConstraints="NO"
-                                                                id="ACV-end-label">
-
-                                                                <fontDescription key="fontDescription"
-                                                                    type="system"
-                                                                    weight="medium"
-                                                                    pointSize="14"/>
-
-                                                                <color key="textColor"
-                                                                    red="0.098039216"
-                                                                    green="0.180392157"
-                                                                    blue="0.262745098"
-                                                                    alpha="1"
-                                                                    colorSpace="custom"
-                                                                    customColorSpace="sRGB"/>
-
-                                                            </label>
-
-                                                            <datePicker clipsSubviews="YES"
-                                                                contentMode="scaleToFill"
-                                                                contentHorizontalAlignment="center"
-                                                                contentVerticalAlignment="center"
-                                                                datePickerMode="dateAndTime"
-                                                                minuteInterval="1"
-                                                                style="compact"
-                                                                translatesAutoresizingMaskIntoConstraints="NO"
-                                                                id="ACV-end-picker">
-
-                                                                <rect key="frame"
-                                                                    x="0" y="25"
-                                                                    width="345" height="56"/>
-
-                                                                <color key="backgroundColor"
-                                                                    red="1" green="1" blue="1"
-                                                                    alpha="1"
-                                                                    colorSpace="custom"
-                                                                    customColorSpace="sRGB"/>
-
-                                                                <color key="tintColor"
-                                                                    red="0.192156863"
-                                                                    green="0.364705882"
-                                                                    blue="0.533333333"
-                                                                    alpha="1"
-                                                                    colorSpace="custom"
-                                                                    customColorSpace="sRGB"/>
-
-                                                                <constraints>
-                                                                    <constraint
-                                                                        firstAttribute="height"
-                                                                        relation="greaterThanOrEqual"
-                                                                        constant="56"
-                                                                        id="ACV-end-height"/>
-                                                                </constraints>
-
-                                                                <userDefinedRuntimeAttributes>
-                                                                    <userDefinedRuntimeAttribute
-                                                                        type="number"
-                                                                        keyPath="layer.cornerRadius">
-
-                                                                        <real key="value" value="10"/>
-
-                                                                    </userDefinedRuntimeAttribute>
-                                                                </userDefinedRuntimeAttributes>
-
-                                                            </datePicker>
-
-                                                        </subviews>
-
-                                                    </stackView>
-                                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Afs-02-why">
-                                                        <rect key="frame" x="0" y="97" width="345" height="77"/>
-                                                        <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Motivo de la cita" textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="hyQ-S3-lDV">
-                                                                <rect key="frame" x="0" y="0" width="345" height="17"/>
-                                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
-                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                            </label>
-                                                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Ej. Mantenimiento preventivo" textAlignment="left" translatesAutoresizingMaskIntoConstraints="NO" id="3xy-lf-8vT">
-                                                                <rect key="frame" x="0" y="25" width="345" height="52"/>
-                                                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Afc-02-008"/>
-                                                                </constraints>
-                                                                <color key="textColor" red="0.098039216" green="0.180392157" blue="0.262745098" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                                                <textInputTraits key="textInputTraits"/>
-                                                                <accessibility key="accessibilityConfiguration" label="Motivo de la cita"/>
-                                                            </textField>
-                                                        </subviews>
-                                                    </stackView>
-                                                </subviews>
-                                            </stackView>
-                                            <view clipsSubviews="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Afv-02-tip">
-                                                <rect key="frame" x="0" y="320" width="345" height="40"/>
-                                                <subviews>
-                                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tu solicitud quedará pendiente de atención." textAlignment="left" lineBreakMode="wordWrap" numberOfLines="0" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Afl-02-tip">
-                                                        <rect key="frame" x="12" y="12" width="321" height="16"/>
-                                                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                                        <color key="textColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </label>
-                                                </subviews>
-                                                <color key="backgroundColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <constraints>
-                                                    <constraint firstItem="Afl-02-tip" firstAttribute="leading" secondItem="Afv-02-tip" secondAttribute="leading" constant="12" id="Afc-02-009"/>
-                                                    <constraint firstItem="Afv-02-tip" firstAttribute="trailing" secondItem="Afl-02-tip" secondAttribute="trailing" constant="12" id="Afc-02-010"/>
-                                                    <constraint firstItem="Afl-02-tip" firstAttribute="top" secondItem="Afv-02-tip" secondAttribute="top" constant="12" id="Afc-02-011"/>
-                                                    <constraint firstItem="Afv-02-tip" firstAttribute="bottom" secondItem="Afl-02-tip" secondAttribute="bottom" constant="12" id="Afc-02-012"/>
-                                                </constraints>
-                                                <userDefinedRuntimeAttributes>
-                                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
-                                                        <real key="value" value="12"/>
-                                                    </userDefinedRuntimeAttribute>
-                                                </userDefinedRuntimeAttributes>
-                                            </view>
-                                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Y9i-dS-bSH">
-                                                <rect key="frame" x="0" y="384" width="345" height="52"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="Afc-02-013"/>
-                                                </constraints>
-                                                <color key="tintColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <buttonConfiguration key="configuration" style="filled" title="Solicitar cita" cornerStyle="fixed">
-                                                    <backgroundConfiguration key="background" cornerRadius="12">
-                                                        <color key="backgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </backgroundConfiguration>
-                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
-                                                    <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    <color key="baseBackgroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <action selector="btnGuardar:" destination="Rm5-i1-iGd" eventType="touchUpInside" id="qwj-eI-Dbp"/>
-                                                </connections>
-                                            </button>
-                                        </subviews>
-                                    </stackView>
-                                </subviews>
-                                <constraints>
-                                    <constraint firstItem="Afs-02-all" firstAttribute="leading" secondItem="Afg-02-cnt" secondAttribute="leading" constant="24" id="Afc-02-014"/>
-                                    <constraint firstItem="Afg-02-cnt" firstAttribute="trailing" secondItem="Afs-02-all" secondAttribute="trailing" constant="24" id="Afc-02-015"/>
-                                    <constraint firstItem="Afs-02-all" firstAttribute="top" secondItem="Afg-02-cnt" secondAttribute="top" constant="24" id="Afc-02-016"/>
-                                    <constraint firstItem="Afg-02-cnt" firstAttribute="bottom" secondItem="Afs-02-all" secondAttribute="bottom" constant="24" id="Afc-02-017"/>
-                                    <constraint firstItem="Afs-02-all" firstAttribute="width" secondItem="Afg-02-frm" secondAttribute="width" constant="-48" id="Afc-02-018"/>
-                                </constraints>
-                                <viewLayoutGuide key="contentLayoutGuide" id="Afg-02-cnt"/>
-                                <viewLayoutGuide key="frameLayoutGuide" id="Afg-02-frm"/>
-                            </scrollView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="I9n-pR-IOU"/>
-                        <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                        <constraints>
-                            <constraint firstItem="Afv-02-scr" firstAttribute="leading" secondItem="I9n-pR-IOU" secondAttribute="leading" id="Afc-02-020"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="trailing" secondItem="Afv-02-scr" secondAttribute="trailing" id="Afc-02-021"/>
-                            <constraint firstItem="Afv-02-scr" firstAttribute="top" secondItem="I9n-pR-IOU" secondAttribute="top" id="Afc-02-022"/>
-                            <constraint firstItem="I9n-pR-IOU" firstAttribute="bottom" secondItem="Afv-02-scr" secondAttribute="bottom" id="Afc-02-023"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" id="PVI-P7-9AO">
-                        <barButtonItem key="leftBarButtonItem" style="plain" id="2j0-iq-IdX">
-                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" key="customView" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Afb-02-can">
-                                <rect key="frame" x="0" y="0" width="72" height="44"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="44" id="Afc-02-019"/>
-                                </constraints>
-                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
-                                <color key="tintColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <state key="normal" title="Cancelar">
-                                    <color key="titleColor" red="0.392156863" green="0.454901961" blue="0.545098039" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                </state>
-                                <connections>
-                                    <action selector="btnCancelar:" destination="Rm5-i1-iGd" eventType="touchUpInside" id="ona-sc-As6"/>
-                                </connections>
-                            </button>
-                        </barButtonItem>
-                    </navigationItem>
-                    <connections>
-                        <outlet property="dpFecha" destination="Byl-h4-L8V" id="6mt-cm-lVm"/>
-                        <outlet property="txtMotivo" destination="3xy-lf-8vT" id="fiS-c8-qLT"/>
-                        <outlet property="pkVehiculo"
-                            destination="ACV-vehicle-picker"
-                            id="ACV-out-vehicle"/>
-
-                        <outlet property="dpFechaFin"
-                            destination="ACV-end-picker"
-                            id="ACV-out-end"/>
-
-                        <outlet property="btnSolicitar"
-                            destination="Y9i-dS-bSH"
-                            id="ACV-out-submit"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dTU-bZ-O8K" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="4004" y="737"/>
         </scene>
         <!--Calificar View Controller-->
         <scene sceneID="4320247e">
@@ -6629,7 +6261,7 @@
         <image name="envelope" catalog="system" width="128" height="96"/>
         <image name="phone" catalog="system" width="128" height="128"/>
         <image name="rectangle.portrait.and.arrow.right" catalog="system" width="128" height="128"/>
-        <image name="doc.text.fill" catalog="system" width="115" height="128"/>
+        <image name="text.document.fill" catalog="system" width="115" height="128"/>
         <image name="text.alignleft" catalog="system" width="128" height="100"/>
         <image name="bell" catalog="system" width="121" height="128"/>
         <image name="bell.badge" catalog="system" width="128" height="128"/>
@@ -6651,7 +6283,7 @@
         <image name="plus" catalog="system" width="128" height="128"/>
         <image name="star" catalog="system" width="128" height="120"/>
         <image name="star.fill" catalog="system" width="128" height="121"/>
-        <image name="wrench" catalog="system" width="128" height="128"/>
+        <image name="wrench.adjustable" catalog="system" width="128" height="128"/>
         <image name="wrench.and.screwdriver.fill" catalog="system" width="128" height="122"/>
         <namedColor name="AccentColor">
             <color red="0.0" green="0.46000000000000002" blue="0.89000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>

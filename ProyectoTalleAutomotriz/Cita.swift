@@ -70,11 +70,3 @@ struct Cita: Decodable {
         }
     }
 }
-
-struct SolicitudCita: Encodable {
-
-    let vehiculo_id: String
-    let fecha_hora_inicio: String
-    let fecha_hora_fin: String
-    let observaciones: String?
-}
