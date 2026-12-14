@@ -4226,6 +4226,74 @@
                                                 contentVerticalAlignment="center"
                                                 buttonType="system"
                                                 translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF3-change-password">
+
+                                                <rect key="frame"
+                                                    x="0" y="0"
+                                                    width="353" height="54"/>
+
+                                                <constraints>
+
+                                                    <constraint firstAttribute="height"
+                                                        constant="54"
+                                                        id="PF3-password-height"/>
+
+                                                </constraints>
+
+                                                <state key="normal"
+                                                    title="Cambiar contraseña"/>
+
+                                                <buttonConfiguration
+                                                    key="configuration"
+                                                    style="tinted"
+                                                    title="Cambiar contraseña"
+                                                    image="lock.fill"
+                                                    catalog="system"
+                                                    imagePadding="10"
+                                                    cornerStyle="large">
+
+                                                    <fontDescription
+                                                        key="titleFontDescription"
+                                                        type="system"
+                                                        weight="semibold"
+                                                        pointSize="16"/>
+
+                                                    <color key="baseForegroundColor"
+                                                        red="0.192156863"
+                                                        green="0.364705882"
+                                                        blue="0.533333333"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                    <color key="baseBackgroundColor"
+                                                        red="0.894117647"
+                                                        green="0.929411765"
+                                                        blue="0.968627451"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                </buttonConfiguration>
+
+                                                <connections>
+
+                                                    <action
+                                                        selector="btnCambiarContrasena:"
+                                                        destination="14eb1bb2"
+                                                        eventType="touchUpInside"
+                                                        id="PF3-password-action"/>
+
+                                                </connections>
+
+                                            </button>
+
+                                            <button opaque="NO"
+                                                contentMode="scaleToFill"
+                                                contentHorizontalAlignment="center"
+                                                contentVerticalAlignment="center"
+                                                buttonType="system"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
                                                 id="f035c8f6">
 
                                                 <constraints>
@@ -5816,6 +5884,10 @@
         <segue reference="gSM-yr-PCJ"/>
     </inferredMetricsTieBreakers>
     <resources>
+        <image name="lock.fill"
+            catalog="system"
+            width="128"
+            height="128"/>
         <image name="person.fill" catalog="system" width="128" height="128"/>
         <image name="person" catalog="system" width="128" height="128"/>
         <image name="envelope" catalog="system" width="128" height="96"/>
