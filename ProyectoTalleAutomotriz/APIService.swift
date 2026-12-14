@@ -7,12 +7,17 @@ final class APIService {
     private let baseURL =
         "https://veramotors-backend.vercel.app/api/v1"
 
+    private let session = URLSession(
+        configuration: .ephemeral
+    )
+
     private init() {}
 
     func obtener<T: Decodable>(
         ruta: String,
         completion: @escaping (Result<T, Error>) -> Void
     ) {
+
         solicitar(
             ruta: ruta,
             metodo: "GET",
@@ -25,7 +30,9 @@ final class APIService {
         datos: B,
         completion: @escaping (Result<T, Error>) -> Void
     ) {
+
         do {
+
             let body = try JSONEncoder().encode(datos)
 
             solicitar(
@@ -36,7 +43,10 @@ final class APIService {
             )
 
         } catch {
-            completion(.failure(error))
+
+            DispatchQueue.main.async {
+                completion(.failure(error))
+            }
         }
     }
 
@@ -44,6 +54,7 @@ final class APIService {
         ruta: String,
         completion: @escaping (Result<T, Error>) -> Void
     ) {
+
         solicitar(
             ruta: ruta,
             metodo: "PATCH",
@@ -58,6 +69,49 @@ final class APIService {
         completion: @escaping (Result<T, Error>) -> Void
     ) {
 
+        DispatchQueue.main.async {
+
+            let identificador =
+                Sesion.shared.identificador
+
+            self.ejecutar(
+                ruta: ruta,
+                metodo: metodo,
+                body: body
+            ) { (resultado: Result<T, Error>) in
+
+                DispatchQueue.main.async {
+
+                    guard identificador ==
+                        Sesion.shared.identificador else {
+
+                        completion(.failure(
+                            APIError.sesionInvalida
+                        ))
+
+                        return
+                    }
+
+                    if case .failure(let error) = resultado,
+                       let errorAPI = error as? APIError,
+                       case .sesionInvalida = errorAPI {
+
+                        Sesion.shared.invalidar()
+                    }
+
+                    completion(resultado)
+                }
+            }
+        }
+    }
+
+    private func ejecutar<T: Decodable>(
+        ruta: String,
+        metodo: String,
+        body: Data?,
+        completion: @escaping (Result<T, Error>) -> Void
+    ) {
+
         AuthService.shared.obtenerToken { resultado in
 
             switch resultado {
@@ -67,7 +121,11 @@ final class APIService {
                 guard let url = URL(
                     string: self.baseURL + ruta
                 ) else {
-                    completion(.failure(APIError.urlInvalida))
+
+                    completion(.failure(
+                        APIError.urlInvalida
+                    ))
+
                     return
                 }
 
@@ -76,6 +134,9 @@ final class APIService {
                 request.httpMethod = metodo
                 request.httpBody = body
                 request.timeoutInterval = 30
+
+                request.cachePolicy =
+                    .reloadIgnoringLocalCacheData
 
                 request.setValue(
                     "Bearer \(token)",
@@ -87,18 +148,28 @@ final class APIService {
                     forHTTPHeaderField: "Accept"
                 )
 
+                request.setValue(
+                    "no-store",
+                    forHTTPHeaderField: "Cache-Control"
+                )
+
                 if body != nil {
+
                     request.setValue(
                         "application/json",
                         forHTTPHeaderField: "Content-Type"
                     )
                 }
 
-                URLSession.shared.dataTask(with: request) {
+                self.session.dataTask(with: request) {
                     data, response, error in
 
                     if let error {
-                        completion(.failure(error))
+
+                        completion(.failure(
+                            self.errorConexion(error)
+                        ))
+
                         return
                     }
 
@@ -108,61 +179,35 @@ final class APIService {
                         completion(.failure(
                             APIError.respuestaInvalida
                         ))
+
                         return
                     }
 
-                    switch response.statusCode {
+                    guard (200...299).contains(
+                        response.statusCode
+                    ) else {
 
-                    case 200...299:
-                        break
-
-                    case 401:
                         completion(.failure(
-                            APIError.sesionInvalida
+                            self.errorHTTP(
+                                codigo: response.statusCode,
+                                data: data
+                            )
                         ))
-                        return
-
-                    case 403:
-                        completion(.failure(
-                            APIError.accesoDenegado
-                        ))
-                        return
-
-                    default:
-
-                        var mensaje: String?
-
-                        if let data {
-                            mensaje = try? JSONDecoder()
-                                .decode(
-                                    RespuestaError.self,
-                                    from: data
-                                ).detail
-                        }
-
-                        if let mensaje {
-                            completion(.failure(
-                                APIError.mensajeServidor(mensaje)
-                            ))
-                        } else {
-                            completion(.failure(
-                                APIError.errorServidor(
-                                    response.statusCode
-                                )
-                            ))
-                        }
 
                         return
                     }
 
                     guard let data else {
+
                         completion(.failure(
                             APIError.respuestaInvalida
                         ))
+
                         return
                     }
 
                     do {
+
                         let objeto = try JSONDecoder().decode(
                             T.self,
                             from: data
@@ -171,15 +216,104 @@ final class APIService {
                         completion(.success(objeto))
 
                     } catch {
-                        completion(.failure(error))
+
+                        completion(.failure(
+                            APIError.respuestaInvalida
+                        ))
                     }
 
                 }.resume()
 
             case .failure(let error):
 
-                completion(.failure(error))
+                completion(.failure(
+                    self.errorConexion(error)
+                ))
             }
+        }
+    }
+
+    private func errorConexion(
+        _ error: Error
+    ) -> Error {
+
+        guard let error = error as? URLError else {
+            return error
+        }
+
+        switch error.code {
+
+        case .notConnectedToInternet,
+             .networkConnectionLost,
+             .cannotConnectToHost,
+             .cannotFindHost,
+             .dnsLookupFailed:
+
+            return APIError.sinConexion
+
+        case .timedOut:
+
+            return APIError.tiempoAgotado
+
+        default:
+
+            return APIError.errorComunicacion
+        }
+    }
+
+    private func errorHTTP(
+        codigo: Int,
+        data: Data?
+    ) -> APIError {
+
+        var mensaje: String?
+
+        if let data {
+
+            mensaje = try? JSONDecoder()
+                .decode(
+                    RespuestaError.self,
+                    from: data
+                ).detail
+        }
+
+        switch codigo {
+
+        case 401:
+
+            return .sesionInvalida
+
+        case 403:
+
+            return .accesoDenegado
+
+        case 404:
+
+            return .mensajeServidor(
+                mensaje ?? "No se encontró la información solicitada."
+            )
+
+        case 409:
+
+            return .mensajeServidor(
+                mensaje ?? "No se pudo completar la operación."
+            )
+
+        case 422:
+
+            return .datosInvalidos
+
+        case 429:
+
+            return .demasiadasSolicitudes
+
+        case 500...599:
+
+            return .servidorNoDisponible
+
+        default:
+
+            return .errorServidor(codigo)
         }
     }
 }
@@ -195,6 +329,15 @@ enum APIError: LocalizedError {
     case respuestaInvalida
     case sesionInvalida
     case accesoDenegado
+
+    case sinConexion
+    case tiempoAgotado
+    case errorComunicacion
+
+    case datosInvalidos
+    case demasiadasSolicitudes
+    case servidorNoDisponible
+
     case errorServidor(Int)
     case mensajeServidor(String)
 
@@ -206,16 +349,34 @@ enum APIError: LocalizedError {
             return "La dirección del servidor no es válida."
 
         case .respuestaInvalida:
-            return "No se recibió una respuesta válida."
+            return "No se pudo procesar la respuesta del servidor."
 
         case .sesionInvalida:
-            return "Tu sesión no es válida."
+            return "Tu sesión ha expirado. Inicia sesión nuevamente."
 
         case .accesoDenegado:
             return "No tienes permiso para acceder."
 
+        case .sinConexion:
+            return "No se pudo conectar. Revisa tu conexión a internet."
+
+        case .tiempoAgotado:
+            return "El servidor está tardando demasiado. Inténtalo nuevamente."
+
+        case .errorComunicacion:
+            return "No se pudo establecer comunicación con el servidor."
+
+        case .datosInvalidos:
+            return "Revisa los datos ingresados."
+
+        case .demasiadasSolicitudes:
+            return "Demasiados intentos. Inténtalo más tarde."
+
+        case .servidorNoDisponible:
+            return "El servicio no está disponible temporalmente."
+
         case .errorServidor(let codigo):
-            return "Error del servidor (\(codigo))."
+            return "No se pudo completar la solicitud (\(codigo))."
 
         case .mensajeServidor(let mensaje):
             return mensaje

@@ -205,6 +205,9 @@
                     <connections>
                         <outlet property="txtContrasena" destination="6Mo-CR-3sN" id="IZD-aA-VVP"/>
                         <outlet property="txtCorreo" destination="02a-ds-y6R" id="Y97-fh-Rx1"/>
+                        <outlet property="btnAcceder"
+                            destination="F5u-4v-H2H"
+                            id="VM-AUTH-LOGIN-BUTTON"/>
                         <segue destination="oyf-zz-6iS" kind="presentation" identifier="irAPrincipal" modalPresentationStyle="fullScreen" id="St5-8P-Cmp"/>
                     </connections>
                 </viewController>

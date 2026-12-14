@@ -4,10 +4,12 @@ class LoginViewController: UIViewController {
 
     @IBOutlet weak var txtCorreo: UITextField!
     @IBOutlet weak var txtContrasena: UITextField!
+    @IBOutlet weak var btnAcceder: UIButton!
 
     private var cargando = false
 
     override func viewDidLoad() {
+
         super.viewDidLoad()
 
         txtCorreo.delegate = self
@@ -28,19 +30,53 @@ class LoginViewController: UIViewController {
 
         tap.cancelsTouchesInView = false
         view.addGestureRecognizer(tap)
+
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(sesionExpirada),
+            name: .sesionExpirada,
+            object: nil
+        )
+    }
+
+    deinit {
+
+        NotificationCenter.default.removeObserver(self)
     }
 
     override func viewWillAppear(_ animated: Bool) {
+
         super.viewWillAppear(animated)
+
         txtContrasena.text = ""
+
+        cambiarCarga(false)
     }
 
     @IBAction func btnIngresar(_ sender: UIButton) {
+
         intentarIngresar()
     }
 
     @objc private func cerrarTeclado() {
+
         view.endEditing(true)
+    }
+
+    private func cambiarCarga(_ estado: Bool) {
+
+        cargando = estado
+
+        btnAcceder.isEnabled = !estado
+
+        txtCorreo.isEnabled = !estado
+        txtContrasena.isEnabled = !estado
+
+        btnAcceder.configuration?.showsActivityIndicator =
+            estado
+
+        btnAcceder.configuration?.title =
+            estado ? "Ingresando..." : "Iniciar sesión"
     }
 
     private func intentarIngresar() {
@@ -50,37 +86,47 @@ class LoginViewController: UIViewController {
         }
 
         let correo = txtCorreo.text?
-            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            .trimmingCharacters(
+                in: .whitespacesAndNewlines
+            ) ?? ""
 
         let clave = txtContrasena.text ?? ""
 
         if correo.isEmpty || clave.isEmpty {
+
             mostrarAlerta(
                 titulo: "Campos incompletos",
                 mensaje: "Ingresa tu correo y contraseña."
             )
+
             return
         }
 
         if !correo.contains("@") || !correo.contains(".") {
+
             mostrarAlerta(
                 titulo: "Correo inválido",
                 mensaje: "Revisa tu correo electrónico."
             )
+
             return
         }
 
         if !AuthService.shared.authDisponible {
+
             mostrarAlerta(
                 titulo: "Error de configuración",
                 mensaje: "Firebase no está configurado."
             )
+
             return
         }
 
         view.endEditing(true)
+
         Sesion.shared.usuario = nil
-        cargando = true
+
+        cambiarCarga(true)
 
         AuthService.shared.iniciarSesion(
             email: correo,
@@ -88,15 +134,20 @@ class LoginViewController: UIViewController {
         ) { [weak self] resultado in
 
             DispatchQueue.main.async {
+
                 guard let self else { return }
 
                 switch resultado {
 
                 case .success:
+
                     self.validarCliente()
 
                 case .failure:
-                    self.cargando = false
+
+                    self.cambiarCarga(false)
+
+                    self.txtContrasena.text = ""
 
                     self.mostrarAlerta(
                         titulo: "No se pudo ingresar",
@@ -113,6 +164,7 @@ class LoginViewController: UIViewController {
             [weak self] resultado in
 
             DispatchQueue.main.async {
+
                 guard let self else { return }
 
                 switch resultado {
@@ -120,16 +172,19 @@ class LoginViewController: UIViewController {
                 case .success(let usuario):
 
                     if usuario.rol_id != "cliente" {
+
                         self.rechazarAcceso(
                             mensaje: "Esta aplicación es exclusiva para clientes."
                         )
+
                         return
                     }
 
                     Sesion.shared.usuario = usuario
 
-                    self.cargando = false
                     self.txtContrasena.text = ""
+
+                    self.cambiarCarga(false)
 
                     self.performSegue(
                         withIdentifier: "irAPrincipal",
@@ -146,7 +201,9 @@ class LoginViewController: UIViewController {
         }
     }
 
-    private func rechazarAcceso(mensaje: String) {
+    private func rechazarAcceso(
+        mensaje: String
+    ) {
 
         Sesion.shared.usuario = nil
 
@@ -154,26 +211,56 @@ class LoginViewController: UIViewController {
             [weak self] resultado in
 
             DispatchQueue.main.async {
+
                 guard let self else { return }
 
-                self.cargando = false
+                self.cambiarCarga(false)
                 self.txtContrasena.text = ""
 
                 switch resultado {
 
                 case .success:
+
                     self.mostrarAlerta(
-                        titulo: "Acceso denegado",
+                        titulo: "No se pudo ingresar",
                         mensaje: mensaje
                     )
 
                 case .failure:
+
                     self.mostrarAlerta(
                         titulo: "Error de sesión",
                         mensaje: "No se pudo cerrar la sesión. Inténtalo nuevamente."
                     )
                 }
             }
+        }
+    }
+
+    @objc private func sesionExpirada() {
+
+        txtContrasena.text = ""
+
+        cambiarCarga(false)
+
+        let mostrarAviso = { [weak self] in
+
+            self?.mostrarAlerta(
+                titulo: "Sesión expirada",
+                mensaje: "Por seguridad, debes iniciar sesión nuevamente."
+            )
+        }
+
+        if presentedViewController != nil {
+
+            dismiss(animated: false) {
+
+                mostrarAviso()
+            }
+
+        } else {
+
+            mostrarAviso()
         }
     }
 }
@@ -184,9 +271,16 @@ extension LoginViewController: UITextFieldDelegate {
         _ textField: UITextField
     ) -> Bool {
 
+        if cargando {
+            return false
+        }
+
         if textField == txtCorreo {
+
             txtContrasena.becomeFirstResponder()
+
         } else {
+
             intentarIngresar()
         }
 
