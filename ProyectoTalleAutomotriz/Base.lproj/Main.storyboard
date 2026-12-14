@@ -2226,6 +2226,13 @@
                         <outlet property="prgProgreso" destination="XKB-Hy-GuO" id="lUV-QP-4IU"/>
                         <outlet property="vistaVacia" destination="Stv-21-nil" id="Sto-21-emp"/>
                         <outlet property="vistaServicio" destination="VMs-00-scr" id="Sto-21-srv"/>
+                        <outlet property="lblTituloVacio"
+                            destination="Stl-21-ttl"
+                            id="ORD-SEG-EMPTY-TITLE"/>
+
+                        <outlet property="lblMensajeVacio"
+                            destination="Stl-21-msg"
+                            id="ORD-SEG-EMPTY-MESSAGE"/>
                         <outlet property="tblEtapas" destination="oj4-7g-Da7" id="cFz-Gs-rox"/>
                     </connections>
                 </viewController>
@@ -4431,6 +4438,13 @@
                         <outlet property="lblResumen" destination="Hsl-02-num" id="Hso-02-num"/>
                         <outlet property="vistaVacia" destination="Hss-02-emp" id="Hso-02-emp"/>
                         <outlet property="tblHistorial" destination="vV9-gO-862" id="y39-92-X5z"/>
+                        <outlet property="lblTituloVacio"
+                            destination="Hsl-02-ttl"
+                            id="ORD-HIS-EMPTY-TITLE"/>
+
+                        <outlet property="lblMensajeVacio"
+                            destination="Hsl-02-tip"
+                            id="ORD-HIS-EMPTY-MESSAGE"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5e420377" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
