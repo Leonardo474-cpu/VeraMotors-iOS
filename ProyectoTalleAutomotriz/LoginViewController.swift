@@ -143,15 +143,23 @@ class LoginViewController: UIViewController {
 
                     self.validarCliente()
 
-                case .failure:
+                case .failure(let error):
 
                     self.cambiarCarga(false)
 
                     self.txtContrasena.text = ""
 
+                    let errorFirebase = error as NSError
+
                     self.mostrarAlerta(
-                        titulo: "No se pudo ingresar",
-                        mensaje: "Verifica tus credenciales o tu conexión a internet."
+                        titulo: "Error de Firebase",
+                        mensaje: """
+                        Código: \(errorFirebase.code)
+
+                        Dominio: \(errorFirebase.domain)
+
+                        \(errorFirebase.localizedDescription)
+                        """
                     )
                 }
             }
