@@ -1,5 +1,4 @@
 import UIKit
-import CoreData
 
 class HistorialViewController: UIViewController,
     UITableViewDelegate,
@@ -9,36 +8,29 @@ class HistorialViewController: UIViewController,
     @IBOutlet weak var lblResumen: UILabel!
     @IBOutlet weak var vistaVacia: UIView!
 
-    private var ordenes: [OrdenServicioEntity] = []
+    @IBOutlet weak var lblTituloVacio: UILabel!
+    @IBOutlet weak var lblMensajeVacio: UILabel!
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
         tblHistorial.delegate = self
         tblHistorial.dataSource = self
+
+        mostrarConsultaNoDisponible()
     }
 
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
+    private func mostrarConsultaNoDisponible() {
 
-        cargarHistorial()
-    }
+        tblHistorial.isHidden = true
+        lblResumen.isHidden = true
+        vistaVacia.isHidden = false
 
-    private func cargarHistorial() {
-        ordenes = OrdenServicioEntity.buscar(
-            en: contexto,
-            terminadas: true
-        )
+        lblTituloVacio.text =
+            "Historial no disponible"
 
-        vistaVacia.isHidden = !ordenes.isEmpty
-        tblHistorial.isHidden = ordenes.isEmpty
-        lblResumen.isHidden = ordenes.isEmpty
-
-        if ordenes.count == 1 {
-            lblResumen.text = "1 servicio realizado"
-        } else {
-            lblResumen.text = "\(ordenes.count) servicios realizados"
-        }
+        lblMensajeVacio.text =
+            "Por el momento no podemos consultar tus servicios anteriores."
 
         tblHistorial.reloadData()
     }
@@ -47,7 +39,8 @@ class HistorialViewController: UIViewController,
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-        return ordenes.count
+
+        return 0
     }
 
     func tableView(
@@ -55,24 +48,9 @@ class HistorialViewController: UIViewController,
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
 
-        let cell = tableView.dequeueReusableCell(
+        return tableView.dequeueReusableCell(
             withIdentifier: "HistorialCell",
             for: indexPath
         )
-
-        let orden = ordenes[indexPath.row]
-
-        cell.textLabel?.text = orden.descripcion
-
-        cell.detailTextLabel?.text =
-            "\(orden.nombreVehiculo) · \(orden.ultimaActualizacion.textoCorto)"
-
-        cell.imageView?.image = UIImage(
-            systemName: "checkmark.seal.fill"
-        )
-
-        cell.imageView?.tintColor = orden.colorEstado
-
-        return cell
     }
 }

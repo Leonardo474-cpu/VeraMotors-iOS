@@ -1,5 +1,4 @@
 import UIKit
-import CoreData
 
 class InicioViewController: UIViewController {
 
@@ -96,33 +95,24 @@ class InicioViewController: UIViewController {
     }
 
     private func mostrarOrdenActual() {
-        guard let orden = OrdenServicioEntity.actual(
-            en: contexto
-        ) else {
-            lblVehiculo.text = "Sin servicio activo"
-            lblPlaca.text = nil
-            lblEstado.text = "Sin órdenes"
-            lblEstado.textColor = .systemGray
-            lblProgreso.text = "0%"
-            prgProgreso.progress = 0
-            lblActualizacion.text = nil
-            lblPlaca.isHidden = true
-            lblActualizacion.isHidden = true
-            return
-        }
 
-        lblPlaca.isHidden = false
-        lblActualizacion.isHidden = false
+        lblVehiculo.text = "Servicio actual"
 
-        lblVehiculo.text = orden.nombreVehiculo
-        lblPlaca.text = orden.placaVehiculo
-        lblEstado.text = orden.estadoTexto
-        lblEstado.textColor = orden.colorEstado
-        lblProgreso.text = "\(orden.progreso)%"
+        lblEstado.text =
+            "Consulta temporalmente no disponible"
 
-        prgProgreso.progress = Float(orden.progreso) / 100
+        lblEstado.textColor = .systemGray
 
-        lblActualizacion.text =
-            "Actualizado: \(orden.ultimaActualizacion.textoCorto)"
+        lblPlaca.text = nil
+        lblPlaca.isHidden = true
+
+        lblProgreso.text = nil
+        lblProgreso.isHidden = true
+
+        prgProgreso.progress = 0
+        prgProgreso.isHidden = true
+
+        lblActualizacion.text = nil
+        lblActualizacion.isHidden = true
     }
 }
