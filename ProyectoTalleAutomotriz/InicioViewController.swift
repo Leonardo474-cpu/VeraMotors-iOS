@@ -9,10 +9,27 @@ class InicioViewController: UIViewController {
     @IBOutlet weak var lblProgreso: UILabel!
     @IBOutlet weak var prgProgreso: UIProgressView!
     @IBOutlet weak var lblActualizacion: UILabel!
+    @IBOutlet weak var lblSaludo: UILabel!
 
     override func viewDidLoad() {
         super.viewDidLoad()
         configurarInterfaz()
+        mostrarSaludo()
+    }
+
+    private func mostrarSaludo() {
+
+        guard let usuario = Sesion.shared.usuario else {
+            lblSaludo.text = "¡Hola!"
+            return
+        }
+
+        let nombre = usuario.nombre
+            .split(separator: " ")
+            .first
+            .map(String.init) ?? usuario.nombre
+
+        lblSaludo.text = "¡Hola, \(nombre)!"
     }
 
     override func viewWillAppear(_ animated: Bool) {

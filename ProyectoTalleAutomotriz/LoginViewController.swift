@@ -44,6 +44,7 @@ class LoginViewController: UIViewController {
     }
 
     private func intentarIngresar() {
+
         if cargando {
             return
         }
@@ -78,6 +79,7 @@ class LoginViewController: UIViewController {
         }
 
         view.endEditing(true)
+        Sesion.shared.usuario = nil
         cargando = true
 
         AuthService.shared.iniciarSesion(
@@ -88,10 +90,45 @@ class LoginViewController: UIViewController {
             DispatchQueue.main.async {
                 guard let self else { return }
 
-                self.cargando = false
+                switch resultado {
+
+                case .success:
+                    self.validarCliente()
+
+                case .failure:
+                    self.cargando = false
+
+                    self.mostrarAlerta(
+                        titulo: "No se pudo ingresar",
+                        mensaje: "Verifica tus credenciales o tu conexión a internet."
+                    )
+                }
+            }
+        }
+    }
+
+    private func validarCliente() {
+
+        UsuarioService.shared.obtenerPerfil {
+            [weak self] resultado in
+
+            DispatchQueue.main.async {
+                guard let self else { return }
 
                 switch resultado {
-                case .success:
+
+                case .success(let usuario):
+
+                    if usuario.rol_id != "cliente" {
+                        self.rechazarAcceso(
+                            mensaje: "Esta aplicación es exclusiva para clientes."
+                        )
+                        return
+                    }
+
+                    Sesion.shared.usuario = usuario
+
+                    self.cargando = false
                     self.txtContrasena.text = ""
 
                     self.performSegue(
@@ -99,10 +136,41 @@ class LoginViewController: UIViewController {
                         sender: nil
                     )
 
+                case .failure(let error):
+
+                    self.rechazarAcceso(
+                        mensaje: error.localizedDescription
+                    )
+                }
+            }
+        }
+    }
+
+    private func rechazarAcceso(mensaje: String) {
+
+        Sesion.shared.usuario = nil
+
+        AuthService.shared.cerrarSesion {
+            [weak self] resultado in
+
+            DispatchQueue.main.async {
+                guard let self else { return }
+
+                self.cargando = false
+                self.txtContrasena.text = ""
+
+                switch resultado {
+
+                case .success:
+                    self.mostrarAlerta(
+                        titulo: "Acceso denegado",
+                        mensaje: mensaje
+                    )
+
                 case .failure:
                     self.mostrarAlerta(
-                        titulo: "No se pudo ingresar",
-                        mensaje: "Verifica tus credenciales o tu conexión a internet."
+                        titulo: "Error de sesión",
+                        mensaje: "No se pudo cerrar la sesión. Inténtalo nuevamente."
                     )
                 }
             }
