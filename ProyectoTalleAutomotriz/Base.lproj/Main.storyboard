@@ -2414,24 +2414,6 @@
                                                     </tableView>
                                                 </subviews>
                                             </stackView>
-                                            <button opaque="NO" contentMode="scaleToFill" contentVerticalAlignment="center" buttonType="system" contentHorizontalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="ccf157ea">
-                                                <rect key="frame" x="0" y="570" width="353" height="48"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="48" id="SvC-02-014"/>
-                                                </constraints>
-                                                <color key="tintColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                <buttonConfiguration key="configuration" style="plain" image="star" catalog="system" imagePlacement="leading" imagePadding="8" title="Calificar atención" cornerStyle="fixed">
-                                                    <backgroundConfiguration key="background" cornerRadius="12" strokeWidth="1">
-                                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                                        <color key="strokeColor" red="0.8" green="0.847058824" blue="0.898039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                    </backgroundConfiguration>
-                                                    <fontDescription key="titleFontDescription" type="system" weight="semibold" pointSize="16"/>
-                                                    <color key="baseForegroundColor" red="0.192156863" green="0.364705882" blue="0.533333333" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                                </buttonConfiguration>
-                                                <connections>
-                                                    <segue destination="41f2835f" kind="show" identifier="mostrarCalificarAtencion" id="4ccafdf0"/>
-                                                </connections>
-                                            </button>
                                         </subviews>
                                     </stackView>
                                 </subviews>
@@ -2555,10 +2537,6 @@
                         <outlet property="lblActualizacionServicio"
                             destination="ORD-updated-label"
                             id="ORD-out-updated"/>
-
-                        <outlet property="btnCalificar"
-                            destination="ccf157ea"
-                            id="ORD-out-rating"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="JgV-3B-KDc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -5122,13 +5100,13 @@
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Hsv-02-lst">
                                                 <rect key="frame" x="0" y="29" width="353" height="519"/>
                                                 <subviews>
-                                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="default" allowsSelection="NO" rowHeight="-1" estimatedRowHeight="80" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="vV9-gO-862">
+                                                    <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" contentInsetAdjustmentBehavior="never" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="80" sectionHeaderHeight="-1" sectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="vV9-gO-862">
                                                         <rect key="frame" x="0" y="0" width="353" height="519"/>
                                                         <color key="backgroundColor" red="0.960784314" green="0.968627451" blue="0.980392157" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                         <color key="separatorColor" red="0.894117647" green="0.929411765" blue="0.968627451" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                                         <inset key="separatorInset" minX="16" minY="0.0" maxX="16" maxY="0.0"/>
                                                         <prototypes>
-                                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="none" indentationWidth="10" reuseIdentifier="HistorialCell" textLabel="vvQ-ZK-83C" detailTextLabel="mnZ-fw-BEa" style="IBUITableViewCellStyleSubtitle" id="mJM-Gu-fVv">
+                                                            <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" reuseIdentifier="HistorialCell" textLabel="vvQ-ZK-83C" detailTextLabel="mnZ-fw-BEa" style="IBUITableViewCellStyleSubtitle" id="mJM-Gu-fVv">
                                                                 <rect key="frame" x="0.0" y="0" width="353" height="80"/>
                                                                 <autoresizingMask key="autoresizingMask"/>
                                                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="mJM-Gu-fVv" id="zce-58-fgz">
@@ -5696,6 +5674,7 @@
         <scene sceneID="4320247e">
             <objects>
                 <viewController id="41f2835f"
+                    storyboardIdentifier="CalificarViewController"
                     customClass="CalificarViewController"
                     customModule="ProyectoTalleAutomotriz"
                     customModuleProvider="target"
@@ -5776,6 +5755,89 @@
                                                 </subviews>
 
                                             </stackView>
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="CAL-service-card">
+
+                                                <subviews>
+
+                                                    <label opaque="NO"
+                                                        userInteractionEnabled="NO"
+                                                        contentMode="left"
+                                                        text="Vehículo y orden de servicio"
+                                                        numberOfLines="0"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="CAL-service-label">
+
+                                                        <fontDescription key="fontDescription"
+                                                            type="system"
+                                                            weight="semibold"
+                                                            pointSize="15"/>
+
+                                                        <color key="textColor"
+                                                            red="0.192156863"
+                                                            green="0.364705882"
+                                                            blue="0.533333333"
+                                                            alpha="1"
+                                                            colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                    </label>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    red="0.894117647"
+                                                    green="0.929411765"
+                                                    blue="0.968627451"
+                                                    alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                                <constraints>
+
+                                                    <constraint firstItem="CAL-service-label"
+                                                        firstAttribute="top"
+                                                        secondItem="CAL-service-card"
+                                                        secondAttribute="top"
+                                                        constant="16"
+                                                        id="CAL-service-c01"/>
+
+                                                    <constraint firstItem="CAL-service-label"
+                                                        firstAttribute="leading"
+                                                        secondItem="CAL-service-card"
+                                                        secondAttribute="leading"
+                                                        constant="16"
+                                                        id="CAL-service-c02"/>
+
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="CAL-service-label"
+                                                        secondAttribute="trailing"
+                                                        constant="16"
+                                                        id="CAL-service-c03"/>
+
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="CAL-service-label"
+                                                        secondAttribute="bottom"
+                                                        constant="16"
+                                                        id="CAL-service-c04"/>
+
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number"
+                                                        keyPath="layer.cornerRadius">
+
+                                                        <real key="value" value="14"/>
+
+                                                    </userDefinedRuntimeAttribute>
+
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
 
                                             <!-- TARJETA DE CALIFICACION -->
 
@@ -6094,6 +6156,30 @@
 
                                                             </label>
 
+                                                            <label hidden="YES"
+                                                                opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Fecha de calificación"
+                                                                textAlignment="center"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="CAL-date-label">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system"
+                                                                    pointSize="12"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.392156863"
+                                                                    green="0.454901961"
+                                                                    blue="0.545098039"
+                                                                    alpha="1"
+                                                                    colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
                                                         </subviews>
 
                                                     </stackView>
@@ -6174,7 +6260,7 @@
                                                             <label opaque="NO"
                                                                 userInteractionEnabled="NO"
                                                                 contentMode="left"
-                                                                text="Opcional · Cuéntanos cómo fue tu experiencia."
+                                                                text="Opcional · Máximo 2000 caracteres."
                                                                 numberOfLines="0"
                                                                 translatesAutoresizingMaskIntoConstraints="NO"
                                                                 id="CF2-commenthint">
@@ -6415,6 +6501,22 @@
 
                         <outlet property="lblCalificacion"
                             destination="CF2-ratinglabel" id="CF2-outlet01"/>
+
+                        <outlet property="lblServicio"
+                            destination="CAL-service-label"
+                            id="CAL-out-service"/>
+
+                        <outlet property="lblFechaCalificacion"
+                            destination="CAL-date-label"
+                            id="CAL-out-date"/>
+
+                        <outlet property="lblIndicacion"
+                            destination="CF2-commenthint"
+                            id="CAL-out-hint"/>
+
+                        <outlet property="btnEnviarCalificacion"
+                            destination="60e95813"
+                            id="CAL-out-submit"/>
 
                         <outletCollection property="btnEstrellas"
                             destination="msX-cH-484"

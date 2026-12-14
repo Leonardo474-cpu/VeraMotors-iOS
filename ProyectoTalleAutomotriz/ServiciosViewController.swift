@@ -20,7 +20,6 @@ class ServiciosViewController: UIViewController,
     @IBOutlet weak var lblMensajeVacio: UILabel!
 
     @IBOutlet weak var btnSeleccionarOrden: UIButton!
-    @IBOutlet weak var btnCalificar: UIButton!
     @IBOutlet weak var lblActualizacionServicio: UILabel!
 
     private var ordenes: [Orden] = []
@@ -45,8 +44,6 @@ class ServiciosViewController: UIViewController,
 
         lblProgreso.isHidden = true
         prgProgreso.isHidden = true
-
-        btnCalificar.isHidden = true
 
         btnSeleccionarOrden.showsMenuAsPrimaryAction =
             true
@@ -342,21 +339,5 @@ class ServiciosViewController: UIViewController,
         }
 
         return cell
-    }
-
-    override func shouldPerformSegue(
-        withIdentifier identifier: String,
-        sender: Any?
-    ) -> Bool {
-
-        if identifier == "mostrarCalificarAtencion" {
-
-            return false
-        }
-
-        return super.shouldPerformSegue(
-            withIdentifier: identifier,
-            sender: sender
-        )
     }
 }
