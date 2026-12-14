@@ -2670,6 +2670,9 @@
                         <outlet property="lblEstado" destination="1Z3-or-dXn" id="h6K-VW-wKv"/>
                         <outlet property="lblPlaca" destination="XLS-AM-3xx" id="gFy-qC-5jV"/>
                         <outlet property="lblProgreso" destination="q9O-h0-lfd" id="UMq-Ez-U1p"/>
+                        <outlet property="lblSaludo"
+                            destination="eU5-sK-T34"
+                            id="VM2-IN-SALUDO"/>
                         <outlet property="lblVehiculo" destination="n4j-Ze-PFr" id="HnR-uk-Xr6"/>
                         <outlet property="prgProgreso" destination="K35-lK-API" id="njd-NI-v9k"/>
                     </connections>
@@ -4258,6 +4261,20 @@
                         image="person.crop.circle.fill"
                         catalog="system"
                         id="b1ff3897"/>
+
+                    <connections>
+                        <outlet property="lblCuenta"
+                            destination="PF2-accountname"
+                            id="VM2-PF-CUENTA"/>
+
+                        <outlet property="lblNombre"
+                            destination="PF2-namevalue"
+                            id="VM2-PF-NOMBRE"/>
+
+                        <outlet property="lblCorreo"
+                            destination="PF2-emailvalue"
+                            id="VM2-PF-CORREO"/>
+                    </connections>
 
                 </viewController>
 
