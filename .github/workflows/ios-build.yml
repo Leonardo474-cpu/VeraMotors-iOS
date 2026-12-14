@@ -39,8 +39,24 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
             ARCHS=arm64 \
-            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_ALLOWED=YES \
+            CODE_SIGNING_REQUIRED=YES \
+            CODE_SIGN_IDENTITY="-" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES \
             build | tee build.log
+
+      - name: Verificar firma y entitlements
+        run: |
+          APP="build/Build/Products/Debug-iphonesimulator/ProyectoTalleAutomotriz.app"
+
+          test -d "$APP"
+
+          codesign --verify --verbose=2 "$APP"
+
+          codesign -d --entitlements :- "$APP"
+
+          xcrun otool -l "$APP/ProyectoTalleAutomotriz" \
+            | grep -A 8 -E 'sectname __entitlements|sectname __ents_der' || true
 
       - name: Comprimir aplicación
         run: |
