@@ -4968,14 +4968,7 @@
                                                                         <buttonConfiguration key="configuration"
                                                                             style="plain"
                                                                             image="star"
-                                                                            catalog="system">
-
-                                                                            <preferredSymbolConfigurationForImage
-                                                                                key="preferredSymbolConfigurationForImage"
-                                                                                configurationType="pointSize"
-                                                                                pointSize="26"/>
-
-                                                                        </buttonConfiguration>
+                                                                            catalog="system"/>
 
                                                                         <connections>
                                                                             <action selector="btnEstella:"
@@ -5001,14 +4994,7 @@
                                                                         <buttonConfiguration key="configuration"
                                                                             style="plain"
                                                                             image="star"
-                                                                            catalog="system">
-
-                                                                            <preferredSymbolConfigurationForImage
-                                                                                key="preferredSymbolConfigurationForImage"
-                                                                                configurationType="pointSize"
-                                                                                pointSize="26"/>
-
-                                                                        </buttonConfiguration>
+                                                                            catalog="system"/>
 
                                                                         <connections>
                                                                             <action selector="btnEstella:"
@@ -5034,14 +5020,7 @@
                                                                         <buttonConfiguration key="configuration"
                                                                             style="plain"
                                                                             image="star"
-                                                                            catalog="system">
-
-                                                                            <preferredSymbolConfigurationForImage
-                                                                                key="preferredSymbolConfigurationForImage"
-                                                                                configurationType="pointSize"
-                                                                                pointSize="26"/>
-
-                                                                        </buttonConfiguration>
+                                                                            catalog="system"/>
 
                                                                         <connections>
                                                                             <action selector="btnEstella:"
@@ -5067,14 +5046,7 @@
                                                                         <buttonConfiguration key="configuration"
                                                                             style="plain"
                                                                             image="star"
-                                                                            catalog="system">
-
-                                                                            <preferredSymbolConfigurationForImage
-                                                                                key="preferredSymbolConfigurationForImage"
-                                                                                configurationType="pointSize"
-                                                                                pointSize="26"/>
-
-                                                                        </buttonConfiguration>
+                                                                            catalog="system"/>
 
                                                                         <connections>
                                                                             <action selector="btnEstella:"
@@ -5100,14 +5072,7 @@
                                                                         <buttonConfiguration key="configuration"
                                                                             style="plain"
                                                                             image="star"
-                                                                            catalog="system">
-
-                                                                            <preferredSymbolConfigurationForImage
-                                                                                key="preferredSymbolConfigurationForImage"
-                                                                                configurationType="pointSize"
-                                                                                pointSize="26"/>
-
-                                                                        </buttonConfiguration>
+                                                                            catalog="system"/>
 
                                                                         <connections>
                                                                             <action selector="btnEstella:"

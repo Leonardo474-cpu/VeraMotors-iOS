@@ -66,6 +66,9 @@ class CalificarViewController: UIViewController {
                 systemName: seleccionada ? "star.fill" : "star"
             )
 
+            boton.configuration?.preferredSymbolConfigurationForImage =
+                UIImage.SymbolConfiguration(pointSize: 26)
+
             boton.configuration?.baseForegroundColor = .systemOrange
         }
 
