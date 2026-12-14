@@ -10,3 +10,4 @@ xcuserdata/
 *.p12
 *.mobileprovision
 *.pem
+GoogleService-Info.plist

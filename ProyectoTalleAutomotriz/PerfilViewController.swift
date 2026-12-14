@@ -18,13 +18,40 @@ class PerfilViewController: UIViewController {
             title: "Cerrar sesión",
             style: .destructive
         ) { [weak self] _ in
-            self?.volverAlLogin()
+            self?.cerrarSesion()
         })
 
         present(alerta, animated: true)
     }
 
+    private func cerrarSesion() {
+        guard AuthService.shared.authDisponible else {
+            volverAlLogin()
+            return
+        }
+
+        AuthService.shared.cerrarSesion { [weak self] resultado in
+
+            DispatchQueue.main.async {
+                guard let self else { return }
+
+                switch resultado {
+                case .success:
+                    self.volverAlLogin()
+
+                case .failure:
+                    self.mostrarAlerta(
+                        titulo: "Error",
+                        mensaje: "No se pudo cerrar la sesión."
+                    )
+                }
+            }
+        }
+    }
+
     private func volverAlLogin() {
-        view.window?.rootViewController?.dismiss(animated: true)
+        view.window?.rootViewController?.dismiss(
+            animated: true
+        )
     }
 }
