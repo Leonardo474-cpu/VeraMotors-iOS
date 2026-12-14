@@ -151,6 +151,17 @@ class LoginViewController: UIViewController {
 
                     let errorFirebase = error as NSError
 
+                    let motivo = errorFirebase.localizedFailureReason
+                        ?? "Motivo no disponible"
+
+                    let errorInterno = errorFirebase.userInfo[
+                        NSUnderlyingErrorKey
+                    ] as? NSError
+
+                    let detalleInterno = errorInterno.map {
+                        "\($0.domain) - \($0.code)"
+                    } ?? "No disponible"
+
                     self.mostrarAlerta(
                         titulo: "Error de Firebase",
                         mensaje: """
@@ -158,7 +169,9 @@ class LoginViewController: UIViewController {
 
                         Dominio: \(errorFirebase.domain)
 
-                        \(errorFirebase.localizedDescription)
+                        Motivo: \(motivo)
+
+                        Error interno: \(detalleInterno)
                         """
                     )
                 }
