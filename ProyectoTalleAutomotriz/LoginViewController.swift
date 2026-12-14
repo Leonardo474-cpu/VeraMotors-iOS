@@ -23,6 +23,8 @@ class LoginViewController: UIViewController {
         txtContrasena.isSecureTextEntry = true
         txtContrasena.textContentType = .password
 
+        configurarVisibilidadContrasena()
+
         let tap = UITapGestureRecognizer(
             target: self,
             action: #selector(cerrarTeclado)
@@ -50,7 +52,78 @@ class LoginViewController: UIViewController {
 
         txtContrasena.text = ""
 
+        txtContrasena.isSecureTextEntry = true
+
+        if let boton = txtContrasena.rightView as? UIButton {
+
+            boton.setImage(
+                UIImage(systemName: "eye"),
+                for: .normal
+            )
+
+            boton.accessibilityLabel =
+                "Mostrar contraseña"
+        }
+
         cambiarCarga(false)
+    }
+
+    private func configurarVisibilidadContrasena() {
+
+        let boton = UIButton(type: .system)
+
+        boton.frame = CGRect(
+            x: 0,
+            y: 0,
+            width: 44,
+            height: 44
+        )
+
+        boton.tintColor = .systemGray
+
+        boton.setImage(
+            UIImage(systemName: "eye"),
+            for: .normal
+        )
+
+        boton.accessibilityLabel =
+            "Mostrar contraseña"
+
+        boton.addTarget(
+            self,
+            action: #selector(alternarContrasena(_:)),
+            for: .touchUpInside
+        )
+
+        txtContrasena.rightView = boton
+
+        txtContrasena.rightViewMode = .always
+    }
+
+    @objc private func alternarContrasena(
+        _ sender: UIButton
+    ) {
+
+        let texto = txtContrasena.text
+
+        txtContrasena.isSecureTextEntry.toggle()
+
+        txtContrasena.text = nil
+
+        txtContrasena.text = texto
+
+        let oculta = txtContrasena.isSecureTextEntry
+
+        sender.setImage(
+            UIImage(
+                systemName: oculta ? "eye" : "eye.slash"
+            ),
+            for: .normal
+        )
+
+        sender.accessibilityLabel = oculta
+            ? "Mostrar contraseña"
+            : "Ocultar contraseña"
     }
 
     @IBAction func btnIngresar(_ sender: UIButton) {
@@ -71,6 +144,7 @@ class LoginViewController: UIViewController {
 
         txtCorreo.isEnabled = !estado
         txtContrasena.isEnabled = !estado
+        txtContrasena.rightView?.isUserInteractionEnabled = !estado
 
         btnAcceder.configuration?.showsActivityIndicator =
             estado
