@@ -20,17 +20,8 @@ jobs:
       - name: Descargar proyecto
         uses: actions/checkout@v4
 
-      - name: Configurar Firebase
-        env:
-          FIREBASE_CONFIG: ${{ secrets.FIREBASE_CONFIG }}
+      - name: Verificar configuración de Firebase
         run: |
-          if [ -z "$FIREBASE_CONFIG" ]; then
-            echo "No se ha configurado FIREBASE_CONFIG"
-            exit 1
-          fi
-
-          printf '%s' "$FIREBASE_CONFIG" > ProyectoTalleAutomotriz/GoogleService-Info.plist
-
           plutil -lint ProyectoTalleAutomotriz/GoogleService-Info.plist
 
       - name: Seleccionar Xcode
