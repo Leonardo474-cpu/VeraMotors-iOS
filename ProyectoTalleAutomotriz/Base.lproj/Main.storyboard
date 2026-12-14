@@ -3583,6 +3583,111 @@
 
                             </view>
 
+                            <button opaque="NO"
+                                contentMode="scaleToFill"
+                                contentHorizontalAlignment="center"
+                                contentVerticalAlignment="center"
+                                buttonType="system"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="AV3-refresh-button">
+
+                                <rect key="frame"
+                                    x="329" y="24"
+                                    width="44" height="44"/>
+
+                                <constraints>
+
+                                    <constraint firstAttribute="width"
+                                        constant="44"
+                                        id="AV3-refresh-width"/>
+
+                                    <constraint firstAttribute="height"
+                                        constant="44"
+                                        id="AV3-refresh-height"/>
+
+                                </constraints>
+
+                                <buttonConfiguration
+                                    key="configuration"
+                                    style="tinted"
+                                    image="arrow.clockwise"
+                                    catalog="system"
+                                    cornerStyle="large">
+
+                                    <color key="baseForegroundColor"
+                                        red="0.192156863"
+                                        green="0.364705882"
+                                        blue="0.533333333"
+                                        alpha="1"
+                                        colorSpace="custom"
+                                        customColorSpace="sRGB"/>
+
+                                    <color key="baseBackgroundColor"
+                                        red="0.894117647"
+                                        green="0.929411765"
+                                        blue="0.968627451"
+                                        alpha="1"
+                                        colorSpace="custom"
+                                        customColorSpace="sRGB"/>
+
+                                </buttonConfiguration>
+
+                                <accessibility key="accessibilityConfiguration"
+                                    label="Actualizar notificaciones"/>
+
+                                <connections>
+
+                                    <action
+                                        selector="btnActualizarAvisos:"
+                                        destination="0fc99928"
+                                        eventType="touchUpInside"
+                                        id="AV3-refresh-action"/>
+
+                                </connections>
+
+                            </button>
+
+                            <segmentedControl opaque="NO"
+                                contentMode="scaleToFill"
+                                contentHorizontalAlignment="left"
+                                contentVerticalAlignment="top"
+                                segmentControlStyle="plain"
+                                selectedSegmentIndex="0"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="AV3-filter">
+
+                                <rect key="frame"
+                                    x="20" y="140"
+                                    width="353" height="36"/>
+
+                                <constraints>
+
+                                    <constraint firstAttribute="height"
+                                        constant="36"
+                                        id="AV3-filter-height"/>
+
+                                </constraints>
+
+                                <segments>
+
+                                    <segment title="Todas"/>
+
+                                    <segment title="Sin leer"/>
+
+                                </segments>
+
+                                <connections>
+
+                                    <action
+                                        selector="cambiarFiltro:"
+                                        destination="0fc99928"
+                                        eventType="valueChanged"
+                                        id="AV3-filter-action"/>
+
+                                </connections>
+
+                            </segmentedControl>
+
                         </subviews>
 
                         <viewLayoutGuide key="safeArea" id="8c728d18"/>
@@ -3606,10 +3711,25 @@
                                 secondItem="8c728d18" secondAttribute="leading"
                                 constant="20" id="AV2-c17"/>
 
+                            <constraint firstItem="AV3-refresh-button"
+                                firstAttribute="leading"
+                                secondItem="AV2-header"
+                                secondAttribute="trailing"
+                                constant="12"
+                                id="AV2-c18"/>
+
                             <constraint firstItem="8c728d18"
                                 firstAttribute="trailing"
-                                secondItem="AV2-header" secondAttribute="trailing"
-                                constant="20" id="AV2-c18"/>
+                                secondItem="AV3-refresh-button"
+                                secondAttribute="trailing"
+                                constant="20"
+                                id="AV3-c01"/>
+
+                            <constraint firstItem="AV3-refresh-button"
+                                firstAttribute="centerY"
+                                secondItem="AV2-header"
+                                secondAttribute="centerY"
+                                id="AV3-c02"/>
 
                             <constraint firstItem="AV2-summary"
                                 firstAttribute="top"
@@ -3621,15 +3741,40 @@
                                 secondItem="AV2-header" secondAttribute="leading"
                                 id="AV2-c20"/>
 
-                            <constraint firstItem="AV2-summary"
+                            <constraint firstItem="8c728d18"
                                 firstAttribute="trailing"
-                                secondItem="AV2-header" secondAttribute="trailing"
+                                secondItem="AV2-summary"
+                                secondAttribute="trailing"
+                                constant="20"
                                 id="AV2-c21"/>
+
+                            <constraint firstItem="AV3-filter"
+                                firstAttribute="top"
+                                secondItem="AV2-summary"
+                                secondAttribute="bottom"
+                                constant="12"
+                                id="AV3-c03"/>
+
+                            <constraint firstItem="AV3-filter"
+                                firstAttribute="leading"
+                                secondItem="8c728d18"
+                                secondAttribute="leading"
+                                constant="20"
+                                id="AV3-c04"/>
+
+                            <constraint firstItem="8c728d18"
+                                firstAttribute="trailing"
+                                secondItem="AV3-filter"
+                                secondAttribute="trailing"
+                                constant="20"
+                                id="AV3-c05"/>
 
                             <constraint firstItem="gnD-0z-utT"
                                 firstAttribute="top"
-                                secondItem="AV2-summary" secondAttribute="bottom"
-                                constant="12" id="AV2-c22"/>
+                                secondItem="AV3-filter"
+                                secondAttribute="bottom"
+                                constant="12"
+                                id="AV2-c22"/>
 
                             <constraint firstItem="gnD-0z-utT"
                                 firstAttribute="leading"
@@ -3648,8 +3793,10 @@
 
                             <constraint firstItem="AV2-empty"
                                 firstAttribute="top"
-                                secondItem="AV2-header" secondAttribute="bottom"
-                                constant="24" id="AV2-c26"/>
+                                secondItem="AV3-filter"
+                                secondAttribute="bottom"
+                                constant="12"
+                                id="AV2-c26"/>
 
                             <constraint firstItem="AV2-empty"
                                 firstAttribute="leading"
@@ -3683,6 +3830,22 @@
                             destination="AV2-summary" id="AV2-outlet01"/>
                         <outlet property="vistaVacia"
                             destination="AV2-empty" id="AV2-outlet02"/>
+
+                        <outlet property="lblTituloVacio"
+                            destination="AV2-emptytitle"
+                            id="AV3-out-empty-title"/>
+
+                        <outlet property="lblMensajeVacio"
+                            destination="AV2-emptydescription"
+                            id="AV3-out-empty-description"/>
+
+                        <outlet property="filtroAvisos"
+                            destination="AV3-filter"
+                            id="AV3-out-filter"/>
+
+                        <outlet property="btnActualizar"
+                            destination="AV3-refresh-button"
+                            id="AV3-out-refresh"/>
                     </connections>
 
                 </viewController>
