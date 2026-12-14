@@ -151,7 +151,9 @@ class CitasViewController: UIViewController,
 
         if citas.isEmpty {
 
-            mostrarMensaje("No tienes citas registradas.")
+            mostrarMensaje(
+                "No tienes citas programadas.\nContacta con tu taller para coordinar una visita."
+            )
 
         } else {
 

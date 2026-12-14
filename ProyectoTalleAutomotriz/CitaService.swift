@@ -38,18 +38,6 @@ final class CitaService {
         )
     }
 
-    func registrarCita(
-        solicitud: SolicitudCita,
-        completion: @escaping (Result<Cita, Error>) -> Void
-    ) {
-
-        APIService.shared.enviar(
-            ruta: "/citas",
-            datos: solicitud,
-            completion: completion
-        )
-    }
-
     func cancelarCita(
         id: String,
         completion: @escaping (Result<Cita, Error>) -> Void
