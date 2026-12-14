@@ -3367,106 +3367,910 @@
         <!--Perfil-->
         <scene sceneID="ce740d93">
             <objects>
-                <viewController id="14eb1bb2" customClass="PerfilViewController" customModule="ProyectoTalleAutomotriz" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="14eb1bb2"
+                    customClass="PerfilViewController"
+                    customModule="ProyectoTalleAutomotriz"
+                    customModuleProvider="target"
+                    sceneMemberID="viewController">
+
                     <view key="view" contentMode="scaleToFill" id="9cd75a3a">
+
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <autoresizingMask key="autoresizingMask"
+                            widthSizable="YES" heightSizable="YES"/>
+
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Mi perfil" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="356d1e78">
-                                <rect key="frame" x="147.33333333333334" y="70" width="98.333333333333343" height="31.333333333333329"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="26"/>
-                                <color key="textColor" red="0.080000000000000002" green="0.12" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Administra tu cuenta y tus preferencias" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8da4cad6">
-                                <rect key="frame" x="25" y="119" width="343" height="15.666666666666657"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                <color key="textColor" red="0.40000000000000002" green="0.45000000000000001" blue="0.53000000000000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="137aa7b5">
-                                <rect key="frame" x="26.666666666666657" y="294.66666666666669" width="340" height="80"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+
+                            <scrollView clipsSubviews="YES"
+                                multipleTouchEnabled="YES"
+                                contentMode="scaleToFill"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="PF2-scroll">
+
+                                <rect key="frame" x="0" y="59" width="393" height="710"/>
+
+                                <subviews>
+
+                                    <stackView opaque="NO"
+                                        contentMode="scaleToFill"
+                                        axis="vertical"
+                                        spacing="20"
+                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                        id="PF2-main">
+
+                                        <subviews>
+
+                                            <!-- ENCABEZADO -->
+
+                                            <stackView opaque="NO"
+                                                contentMode="scaleToFill"
+                                                axis="vertical"
+                                                spacing="5"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF2-header">
+
+                                                <subviews>
+
+                                                    <label opaque="NO"
+                                                        userInteractionEnabled="NO"
+                                                        contentMode="left"
+                                                        text="Mi perfil"
+                                                        numberOfLines="0"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="356d1e78">
+
+                                                        <fontDescription key="fontDescription"
+                                                            type="system" weight="bold" pointSize="28"/>
+
+                                                        <color key="textColor"
+                                                            red="0.078" green="0.125" blue="0.200"
+                                                            alpha="1" colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                    </label>
+
+                                                    <label opaque="NO"
+                                                        userInteractionEnabled="NO"
+                                                        contentMode="left"
+                                                        text="Consulta la información de tu cuenta."
+                                                        numberOfLines="0"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="8da4cad6">
+
+                                                        <fontDescription key="fontDescription"
+                                                            type="system" pointSize="14"/>
+
+                                                        <color key="textColor"
+                                                            red="0.408" green="0.463" blue="0.545"
+                                                            alpha="1" colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                    </label>
+
+                                                </subviews>
+
+                                            </stackView>
+
+                                            <!-- TARJETA PRINCIPAL -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="4dc2489a">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        alignment="center"
+                                                        spacing="10"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="PF2-accountstack">
+
+                                                        <subviews>
+
+                                                            <!-- AVATAR -->
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-avatar">
+
+                                                                <subviews>
+
+                                                                    <imageView clipsSubviews="YES"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="scaleAspectFit"
+                                                                        image="person.fill"
+                                                                        catalog="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-avataricon">
+
+                                                                        <color key="tintColor"
+                                                                            red="0.141" green="0.365" blue="0.882"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width"
+                                                                                constant="38" id="PF2-c01"/>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="38" id="PF2-c02"/>
+                                                                        </constraints>
+
+                                                                    </imageView>
+
+                                                                </subviews>
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.886" green="0.922" blue="1"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width"
+                                                                        constant="88" id="PF2-c03"/>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="88" id="PF2-c04"/>
+                                                                    <constraint firstItem="PF2-avataricon"
+                                                                        firstAttribute="centerX"
+                                                                        secondItem="PF2-avatar"
+                                                                        secondAttribute="centerX" id="PF2-c05"/>
+                                                                    <constraint firstItem="PF2-avataricon"
+                                                                        firstAttribute="centerY"
+                                                                        secondItem="PF2-avatar"
+                                                                        secondAttribute="centerY" id="PF2-c06"/>
+                                                                </constraints>
+
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute
+                                                                        type="number" keyPath="layer.cornerRadius">
+                                                                        <real key="value" value="44"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+
+                                                            </view>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Mi cuenta"
+                                                                textAlignment="center"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-accountname">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" weight="bold" pointSize="23"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Cliente VeraMotors"
+                                                                textAlignment="center"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-accountrole">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" pointSize="14"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-badge">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Cuenta de cliente"
+                                                                        textAlignment="center"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-badgetext">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system" weight="medium" pointSize="12"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.141" green="0.365" blue="0.882"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.910" green="0.937" blue="1"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstItem="PF2-badgetext"
+                                                                        firstAttribute="top"
+                                                                        secondItem="PF2-badge" secondAttribute="top"
+                                                                        constant="7" id="PF2-c07"/>
+                                                                    <constraint firstItem="PF2-badgetext"
+                                                                        firstAttribute="leading"
+                                                                        secondItem="PF2-badge" secondAttribute="leading"
+                                                                        constant="14" id="PF2-c08"/>
+                                                                    <constraint firstAttribute="trailing"
+                                                                        secondItem="PF2-badgetext" secondAttribute="trailing"
+                                                                        constant="14" id="PF2-c09"/>
+                                                                    <constraint firstAttribute="bottom"
+                                                                        secondItem="PF2-badgetext" secondAttribute="bottom"
+                                                                        constant="7" id="PF2-c10"/>
+                                                                </constraints>
+
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute
+                                                                        type="number" keyPath="layer.cornerRadius">
+                                                                        <real key="value" value="15"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+
+                                                            </view>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1" alpha="1" colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="PF2-accountstack"
+                                                        firstAttribute="top"
+                                                        secondItem="4dc2489a" secondAttribute="top"
+                                                        constant="24" id="PF2-c11"/>
+                                                    <constraint firstItem="PF2-accountstack"
+                                                        firstAttribute="leading"
+                                                        secondItem="4dc2489a" secondAttribute="leading"
+                                                        constant="20" id="PF2-c12"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="PF2-accountstack" secondAttribute="trailing"
+                                                        constant="20" id="PF2-c13"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="PF2-accountstack" secondAttribute="bottom"
+                                                        constant="24" id="PF2-c14"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- INFORMACION PERSONAL -->
+
+                                            <label opaque="NO"
+                                                userInteractionEnabled="NO"
+                                                contentMode="left"
+                                                text="Información de la cuenta"
+                                                numberOfLines="0"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF2-infotitle">
+
+                                                <fontDescription key="fontDescription"
+                                                    type="system" weight="semibold" pointSize="18"/>
+
+                                                <color key="textColor"
+                                                    red="0.078" green="0.125" blue="0.200"
+                                                    alpha="1" colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                            </label>
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF2-infocard">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="16"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="PF2-infostack">
+
+                                                        <subviews>
+
+                                                            <!-- NOMBRE -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                alignment="center"
+                                                                spacing="14"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-namerow">
+
+                                                                <subviews>
+
+                                                                    <imageView clipsSubviews="YES"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="scaleAspectFit"
+                                                                        image="person"
+                                                                        catalog="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-nameicon">
+
+                                                                        <color key="tintColor"
+                                                                            red="0.141" green="0.365" blue="0.882"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width"
+                                                                                constant="24" id="PF2-c15"/>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="24" id="PF2-c16"/>
+                                                                        </constraints>
+
+                                                                    </imageView>
+
+                                                                    <stackView opaque="NO"
+                                                                        contentMode="scaleToFill"
+                                                                        axis="vertical"
+                                                                        spacing="5"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-nametext">
+
+                                                                        <subviews>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="Nombre completo"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PF2-namecaption">
+
+                                                                                <fontDescription key="fontDescription"
+                                                                                    type="system" pointSize="13"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="No disponible"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PF2-namevalue">
+
+                                                                                <fontDescription key="fontDescription"
+                                                                                    type="system" weight="medium" pointSize="16"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                        </subviews>
+
+                                                                    </stackView>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-divider1">
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.902" green="0.918" blue="0.941"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="1" id="PF2-c17"/>
+                                                                </constraints>
+
+                                                            </view>
+
+                                                            <!-- CORREO -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                alignment="center"
+                                                                spacing="14"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-emailrow">
+
+                                                                <subviews>
+
+                                                                    <imageView clipsSubviews="YES"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="scaleAspectFit"
+                                                                        image="envelope"
+                                                                        catalog="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-emailicon">
+
+                                                                        <color key="tintColor"
+                                                                            red="0.141" green="0.365" blue="0.882"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width"
+                                                                                constant="24" id="PF2-c18"/>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="24" id="PF2-c19"/>
+                                                                        </constraints>
+
+                                                                    </imageView>
+
+                                                                    <stackView opaque="NO"
+                                                                        contentMode="scaleToFill"
+                                                                        axis="vertical"
+                                                                        spacing="5"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-emailtext">
+
+                                                                        <subviews>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="Correo electrónico"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PF2-emailcaption">
+
+                                                                                <fontDescription key="fontDescription"
+                                                                                    type="system" pointSize="13"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="No disponible"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PF2-emailvalue">
+
+                                                                                <fontDescription key="fontDescription"
+                                                                                    type="system" weight="medium" pointSize="16"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                        </subviews>
+
+                                                                    </stackView>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-divider2">
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.902" green="0.918" blue="0.941"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="1" id="PF2-c20"/>
+                                                                </constraints>
+
+                                                            </view>
+
+                                                            <!-- TELEFONO -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                alignment="center"
+                                                                spacing="14"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-phonerow">
+
+                                                                <subviews>
+
+                                                                    <imageView clipsSubviews="YES"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="scaleAspectFit"
+                                                                        image="phone"
+                                                                        catalog="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-phoneicon">
+
+                                                                        <color key="tintColor"
+                                                                            red="0.141" green="0.365" blue="0.882"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width"
+                                                                                constant="24" id="PF2-c21"/>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="24" id="PF2-c22"/>
+                                                                        </constraints>
+
+                                                                    </imageView>
+
+                                                                    <stackView opaque="NO"
+                                                                        contentMode="scaleToFill"
+                                                                        axis="vertical"
+                                                                        spacing="5"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF2-phonetext">
+
+                                                                        <subviews>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="Teléfono"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PF2-phonecaption">
+
+                                                                                <fontDescription key="fontDescription"
+                                                                                    type="system" pointSize="13"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                            <label opaque="NO"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="left"
+                                                                                text="No disponible"
+                                                                                numberOfLines="0"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="PF2-phonevalue">
+
+                                                                                <fontDescription key="fontDescription"
+                                                                                    type="system" weight="medium" pointSize="16"/>
+
+                                                                                <color key="textColor"
+                                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                            </label>
+
+                                                                        </subviews>
+
+                                                                    </stackView>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1" alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="PF2-infostack"
+                                                        firstAttribute="top"
+                                                        secondItem="PF2-infocard" secondAttribute="top"
+                                                        constant="20" id="PF2-c23"/>
+                                                    <constraint firstItem="PF2-infostack"
+                                                        firstAttribute="leading"
+                                                        secondItem="PF2-infocard" secondAttribute="leading"
+                                                        constant="20" id="PF2-c24"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="PF2-infostack" secondAttribute="trailing"
+                                                        constant="20" id="PF2-c25"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="PF2-infostack" secondAttribute="bottom"
+                                                        constant="20" id="PF2-c26"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- AVISO INFORMATIVO -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF2-notice">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        alignment="top"
+                                                        spacing="12"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="PF2-noticestack">
+
+                                                        <subviews>
+
+                                                            <imageView clipsSubviews="YES"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="scaleAspectFit"
+                                                                image="info.circle.fill"
+                                                                catalog="system"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-noticeicon">
+
+                                                                <color key="tintColor"
+                                                                    red="0.141" green="0.365" blue="0.882"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="width"
+                                                                        constant="20" id="PF2-c27"/>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="20" id="PF2-c28"/>
+                                                                </constraints>
+
+                                                            </imageView>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Contacta con tu taller para actualizar tus datos personales."
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF2-noticetext">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" pointSize="13"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.212" green="0.333" blue="0.541"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    red="0.910" green="0.937" blue="1"
+                                                    alpha="1" colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="PF2-noticestack"
+                                                        firstAttribute="top"
+                                                        secondItem="PF2-notice" secondAttribute="top"
+                                                        constant="16" id="PF2-c29"/>
+                                                    <constraint firstItem="PF2-noticestack"
+                                                        firstAttribute="leading"
+                                                        secondItem="PF2-notice" secondAttribute="leading"
+                                                        constant="16" id="PF2-c30"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="PF2-noticestack" secondAttribute="trailing"
+                                                        constant="16" id="PF2-c31"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="PF2-noticestack" secondAttribute="bottom"
+                                                        constant="16" id="PF2-c32"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number" keyPath="layer.cornerRadius">
+                                                        <real key="value" value="14"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- CERRAR SESION -->
+
+                                            <button opaque="NO"
+                                                contentMode="scaleToFill"
+                                                contentHorizontalAlignment="center"
+                                                contentVerticalAlignment="center"
+                                                buttonType="system"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="f035c8f6">
+
+                                                <constraints>
+                                                    <constraint firstAttribute="height"
+                                                        constant="54" id="PF2-c33"/>
+                                                </constraints>
+
+                                                <state key="normal" title="Cerrar sesión"/>
+
+                                                <buttonConfiguration key="configuration"
+                                                    style="tinted"
+                                                    image="rectangle.portrait.and.arrow.right"
+                                                    catalog="system"
+                                                    title="Cerrar sesión"
+                                                    imagePadding="10"
+                                                    cornerStyle="large">
+
+                                                    <fontDescription key="titleFontDescription"
+                                                        type="system" weight="semibold" pointSize="16"/>
+
+                                                    <color key="baseForegroundColor"
+                                                        red="0.776" green="0.157" blue="0.157"
+                                                        alpha="1" colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                    <color key="baseBackgroundColor"
+                                                        red="0.776" green="0.157" blue="0.157"
+                                                        alpha="1" colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                </buttonConfiguration>
+
+                                                <connections>
+                                                    <action selector="btnCerrarSesion:"
+                                                        destination="14eb1bb2"
+                                                        eventType="touchUpInside"
+                                                        id="cNk-XZ-xb6"/>
+                                                </connections>
+
+                                            </button>
+
+                                            <!-- VERSION -->
+
+                                            <label opaque="NO"
+                                                userInteractionEnabled="NO"
+                                                contentMode="left"
+                                                text="VeraMotors · Versión 1.0"
+                                                textAlignment="center"
+                                                numberOfLines="0"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF2-version">
+
+                                                <fontDescription key="fontDescription"
+                                                    type="system" pointSize="12"/>
+
+                                                <color key="textColor"
+                                                    red="0.518" green="0.569" blue="0.643"
+                                                    alpha="1" colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                            </label>
+
+                                        </subviews>
+
+                                    </stackView>
+
+                                </subviews>
+
+                                <!-- SCROLL AUTO LAYOUT -->
+
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="80" id="AmW-FS-SLA"/>
-                                    <constraint firstAttribute="width" constant="340" id="eHg-yK-LIG"/>
+                                    <constraint firstItem="PF2-main"
+                                        firstAttribute="top"
+                                        secondItem="PF2-content" secondAttribute="top"
+                                        constant="24" id="PF2-c34"/>
+                                    <constraint firstItem="PF2-main"
+                                        firstAttribute="leading"
+                                        secondItem="PF2-content" secondAttribute="leading"
+                                        constant="20" id="PF2-c35"/>
+                                    <constraint firstItem="PF2-content"
+                                        firstAttribute="trailing"
+                                        secondItem="PF2-main" secondAttribute="trailing"
+                                        constant="20" id="PF2-c36"/>
+                                    <constraint firstItem="PF2-content"
+                                        firstAttribute="bottom"
+                                        secondItem="PF2-main" secondAttribute="bottom"
+                                        constant="24" id="PF2-c37"/>
+                                    <constraint firstItem="PF2-content"
+                                        firstAttribute="width"
+                                        secondItem="PF2-frame" secondAttribute="width"
+                                        id="PF2-c38"/>
                                 </constraints>
-                            </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="6eff4d7b">
-                                <rect key="frame" x="26.666666666666657" y="394.66666666666669" width="340" height="80"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="340" id="EUJ-f7-UKV"/>
-                                    <constraint firstAttribute="height" constant="80" id="WsY-EU-jJ1"/>
-                                </constraints>
-                            </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5f2a5d10">
-                                <rect key="frame" x="26.666666666666657" y="494.66666666666674" width="340" height="80"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="80" id="Eni-Zd-Bxx"/>
-                                    <constraint firstAttribute="width" constant="340" id="s1s-Me-6cB"/>
-                                </constraints>
-                            </view>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5171a0f6">
-                                <rect key="frame" x="26.666666666666657" y="594.66666666666663" width="340" height="80"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" constant="80" id="GEC-UF-GNv"/>
-                                    <constraint firstAttribute="width" constant="340" id="kDy-zM-jgk"/>
-                                </constraints>
-                            </view>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="f035c8f6">
-                                <rect key="frame" x="24" y="704.66666666666663" width="345" height="34.333333333333371"/>
-                                <state key="normal" title="Cerrar sesión"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Cerrar sesión">
-                                    <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                    <color key="baseBackgroundColor" red="0.02" green="0.32000000000000001" blue="0.91000000000000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="btnCerrarSesion:" destination="14eb1bb2" eventType="touchUpInside" id="cNk-XZ-xb6"/>
-                                </connections>
-                            </button>
-                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="4dc2489a">
-                                <rect key="frame" x="26.666666666666657" y="154.66666666666666" width="340" height="119.99999999999997"/>
-                                <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="340" id="ZIt-EH-IX5"/>
-                                    <constraint firstAttribute="height" constant="120" id="gck-Ex-j9n"/>
-                                </constraints>
-                            </view>
+
+                                <viewLayoutGuide key="contentLayoutGuide" id="PF2-content"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="PF2-frame"/>
+
+                            </scrollView>
+
                         </subviews>
+
                         <viewLayoutGuide key="safeArea" id="9eaccd52"/>
-                        <color key="backgroundColor" red="0.94999999999999996" green="0.96999999999999997" blue="0.98999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+
+                        <color key="backgroundColor"
+                            red="0.961" green="0.969" blue="0.980"
+                            alpha="1" colorSpace="custom"
+                            customColorSpace="sRGB"/>
+
                         <constraints>
-                            <constraint firstItem="4dc2489a" firstAttribute="centerX" secondItem="9cd75a3a" secondAttribute="centerX" id="5B1-9Q-4Lp"/>
-                            <constraint firstItem="5171a0f6" firstAttribute="centerX" secondItem="9cd75a3a" secondAttribute="centerX" id="90f-nA-qwy"/>
-                            <constraint firstItem="5f2a5d10" firstAttribute="centerX" secondItem="9cd75a3a" secondAttribute="centerX" id="A09-sI-kS9"/>
-                            <constraint firstItem="8da4cad6" firstAttribute="leading" secondItem="9eaccd52" secondAttribute="leading" constant="25" id="AJa-GR-Xmo"/>
-                            <constraint firstItem="137aa7b5" firstAttribute="centerX" secondItem="9cd75a3a" secondAttribute="centerX" id="GZc-Mg-lX7"/>
-                            <constraint firstItem="137aa7b5" firstAttribute="top" secondItem="4dc2489a" secondAttribute="bottom" constant="20" id="HNE-5e-pxH"/>
-                            <constraint firstItem="6eff4d7b" firstAttribute="top" secondItem="137aa7b5" secondAttribute="bottom" constant="20" id="HTT-NZ-3lq"/>
-                            <constraint firstItem="5f2a5d10" firstAttribute="top" secondItem="6eff4d7b" secondAttribute="bottom" constant="20" id="Hmz-nl-P3T"/>
-                            <constraint firstItem="4dc2489a" firstAttribute="top" secondItem="8da4cad6" secondAttribute="bottom" constant="20" id="J1K-bc-UJ4"/>
-                            <constraint firstItem="356d1e78" firstAttribute="centerX" secondItem="9cd75a3a" secondAttribute="centerX" id="J9b-97-L26"/>
-                            <constraint firstItem="f035c8f6" firstAttribute="leading" secondItem="9eaccd52" secondAttribute="leading" constant="24" id="JEs-nm-sXa"/>
-                            <constraint firstItem="5f2a5d10" firstAttribute="top" secondItem="6eff4d7b" secondAttribute="bottom" constant="20" id="MWq-1J-6LX"/>
-                            <constraint firstItem="9eaccd52" firstAttribute="trailing" secondItem="f035c8f6" secondAttribute="trailing" constant="24" id="OBe-2i-jpP"/>
-                            <constraint firstItem="9eaccd52" firstAttribute="trailing" secondItem="8da4cad6" secondAttribute="trailing" constant="25" id="Qhf-Te-XUI"/>
-                            <constraint firstItem="356d1e78" firstAttribute="top" secondItem="9cd75a3a" secondAttribute="top" constant="70" id="YIh-8u-bjf"/>
-                            <constraint firstItem="6eff4d7b" firstAttribute="centerX" secondItem="9cd75a3a" secondAttribute="centerX" id="Zhq-A1-6C5"/>
-                            <constraint firstItem="5171a0f6" firstAttribute="top" secondItem="5f2a5d10" secondAttribute="bottom" constant="20" id="dfC-5W-25j"/>
-                            <constraint firstItem="f035c8f6" firstAttribute="top" secondItem="5171a0f6" secondAttribute="bottom" constant="30" id="dlL-tb-sug"/>
-                            <constraint firstItem="f035c8f6" firstAttribute="top" secondItem="5171a0f6" secondAttribute="bottom" constant="30" id="e7x-RL-dOS"/>
-                            <constraint firstItem="137aa7b5" firstAttribute="top" secondItem="4dc2489a" secondAttribute="bottom" constant="20" id="fvd-4n-5fM"/>
-                            <constraint firstItem="5171a0f6" firstAttribute="top" secondItem="5f2a5d10" secondAttribute="bottom" constant="20" id="gGo-m6-o6g"/>
-                            <constraint firstItem="8da4cad6" firstAttribute="top" secondItem="9eaccd52" secondAttribute="top" constant="60" id="glD-6T-3g7"/>
-                            <constraint firstItem="6eff4d7b" firstAttribute="top" secondItem="137aa7b5" secondAttribute="bottom" constant="20" id="lGF-6P-LTk"/>
+                            <constraint firstItem="PF2-scroll"
+                                firstAttribute="top"
+                                secondItem="9eaccd52" secondAttribute="top"
+                                id="PF2-c39"/>
+                            <constraint firstItem="PF2-scroll"
+                                firstAttribute="leading"
+                                secondItem="9eaccd52" secondAttribute="leading"
+                                id="PF2-c40"/>
+                            <constraint firstItem="PF2-scroll"
+                                firstAttribute="trailing"
+                                secondItem="9eaccd52" secondAttribute="trailing"
+                                id="PF2-c41"/>
+                            <constraint firstItem="PF2-scroll"
+                                firstAttribute="bottom"
+                                secondItem="9eaccd52" secondAttribute="bottom"
+                                id="PF2-c42"/>
                         </constraints>
+
                     </view>
-                    <tabBarItem key="tabBarItem" title="Perfil" image="person.crop.circle.fill" catalog="system" id="b1ff3897"/>
+
+                    <tabBarItem key="tabBarItem"
+                        title="Perfil"
+                        image="person.crop.circle.fill"
+                        catalog="system"
+                        id="b1ff3897"/>
+
                 </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="5be6e589" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+
+                <placeholder placeholderIdentifier="IBFirstResponder"
+                    id="5be6e589"
+                    userLabel="First Responder"
+                    customClass="UIResponder"
+                    sceneMemberID="firstResponder"/>
+
             </objects>
+
             <point key="canvasLocation" x="-1" y="737"/>
+
         </scene>
         <!--Historial View Controller-->
         <scene sceneID="51c47fe8">
@@ -4114,6 +4918,11 @@
         <segue reference="gSM-yr-PCJ"/>
     </inferredMetricsTieBreakers>
     <resources>
+        <image name="person.fill" catalog="system" width="128" height="128"/>
+        <image name="person" catalog="system" width="128" height="128"/>
+        <image name="envelope" catalog="system" width="128" height="96"/>
+        <image name="phone" catalog="system" width="128" height="128"/>
+        <image name="rectangle.portrait.and.arrow.right" catalog="system" width="128" height="128"/>
         <image name="doc.text.fill" catalog="system" width="115" height="128"/>
         <image name="text.alignleft" catalog="system" width="128" height="100"/>
         <image name="bell" catalog="system" width="121" height="128"/>
