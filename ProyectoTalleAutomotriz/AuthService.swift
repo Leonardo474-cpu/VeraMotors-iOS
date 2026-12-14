@@ -45,19 +45,27 @@ final class AuthService {
     func obtenerToken(
         completion: @escaping (Result<String, Error>) -> Void
     ) {
-        guard authDisponible,
-              let usuario = Auth.auth().currentUser else {
+        guard authDisponible else {
 
             let error = NSError(
                 domain: "AuthService",
                 code: 1,
                 userInfo: [
                     NSLocalizedDescriptionKey:
-                        "No hay una sesión activa."
+                        "Firebase no está configurado."
                 ]
             )
 
             completion(.failure(error))
+            return
+        }
+
+        guard let usuario = Auth.auth().currentUser else {
+
+            completion(.failure(
+                APIError.sesionInvalida
+            ))
+
             return
         }
 
