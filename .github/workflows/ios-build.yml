@@ -34,8 +34,22 @@ jobs:
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
+            ARCHS=arm64 \
             CODE_SIGNING_ALLOWED=NO \
             build | tee build.log
+
+      - name: Comprimir aplicación
+        run: |
+          ditto -c -k --keepParent \
+            build/Build/Products/Debug-iphonesimulator/ProyectoTalleAutomotriz.app \
+            VeraMotors-iOS.zip
+
+      - name: Guardar aplicación
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeraMotors-iOS
+          path: VeraMotors-iOS.zip
+          retention-days: 3
 
       - name: Guardar registro de compilación
         if: always()
