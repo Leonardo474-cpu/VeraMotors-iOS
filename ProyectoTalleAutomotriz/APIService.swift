@@ -77,7 +77,6 @@ final class APIService {
                 ruta: "/auth/cambiar-contrasena",
                 metodo: "POST",
                 body: body,
-                invalidarEn401: false,
                 completion: completion
             )
 
@@ -94,7 +93,6 @@ final class APIService {
         ruta: String,
         metodo: String,
         body: Data? = nil,
-        invalidarEn401: Bool = true,
         completion: @escaping (Result<T, Error>) -> Void
     ) {
 
@@ -121,8 +119,7 @@ final class APIService {
                         return
                     }
 
-                    if invalidarEn401,
-                       case .failure(let error) = resultado,
+                    if case .failure(let error) = resultado,
                        let errorAPI = error as? APIError,
                        case .sesionInvalida = errorAPI {
 
@@ -220,7 +217,8 @@ final class APIService {
                         completion(.failure(
                             self.errorHTTP(
                                 codigo: response.statusCode,
-                                data: data
+                                data: data,
+                                ruta: ruta
                             )
                         ))
 
@@ -293,7 +291,8 @@ final class APIService {
 
     private func errorHTTP(
         codigo: Int,
-        data: Data?
+        data: Data?,
+        ruta: String
     ) -> APIError {
 
         var mensaje: String?
@@ -310,6 +309,12 @@ final class APIService {
         switch codigo {
 
         case 401:
+
+            if ruta == "/auth/cambiar-contrasena",
+               mensaje == "La contraseña actual es incorrecta" {
+
+                return .contrasenaActualIncorrecta
+            }
 
             return .sesionInvalida
 
@@ -330,6 +335,12 @@ final class APIService {
             )
 
         case 422:
+
+            if ruta == "/auth/cambiar-contrasena",
+               let mensaje {
+
+                return .mensajeServidor(mensaje)
+            }
 
             return .datosInvalidos
 
@@ -358,6 +369,7 @@ enum APIError: LocalizedError {
     case urlInvalida
     case respuestaInvalida
     case sesionInvalida
+    case contrasenaActualIncorrecta
     case accesoDenegado
 
     case sinConexion
@@ -380,6 +392,10 @@ enum APIError: LocalizedError {
 
         case .respuestaInvalida:
             return "No se pudo procesar la respuesta del servidor."
+
+        case .contrasenaActualIncorrecta:
+
+            return "La contraseña actual es incorrecta."
 
         case .sesionInvalida:
             return "Tu sesión ha expirado. Inicia sesión nuevamente."

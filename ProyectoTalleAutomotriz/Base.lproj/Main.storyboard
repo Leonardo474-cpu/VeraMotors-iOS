@@ -3552,6 +3552,29 @@
 
                                             </stackView>
 
+                                            <label opaque="NO"
+                                                userInteractionEnabled="NO"
+                                                contentMode="left"
+                                                text="Consultando información..."
+                                                textAlignment="center"
+                                                numberOfLines="0"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF3-status-label">
+
+                                                <fontDescription key="fontDescription"
+                                                    type="system"
+                                                    pointSize="13"/>
+
+                                                <color key="textColor"
+                                                    red="0.392156863"
+                                                    green="0.454901961"
+                                                    blue="0.545098039"
+                                                    alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                            </label>
+
                                             <!-- TARJETA PRINCIPAL -->
 
                                             <view contentMode="scaleToFill"
@@ -3883,6 +3906,65 @@
 
                                                             </stackView>
 
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                axis="vertical"
+                                                                spacing="5"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF3-document-stack">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Documento de identidad"
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF3-document-caption">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="medium"
+                                                                            pointSize="12"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.392156863"
+                                                                            green="0.454901961"
+                                                                            blue="0.545098039"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="No disponible"
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF3-document-value">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="medium"
+                                                                            pointSize="15"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.098039216"
+                                                                            green="0.180392157"
+                                                                            blue="0.262745098"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
                                                             <view contentMode="scaleToFill"
                                                                 translatesAutoresizingMaskIntoConstraints="NO"
                                                                 id="PF2-divider1">
@@ -4087,6 +4169,65 @@
 
                                                             </stackView>
 
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                axis="vertical"
+                                                                spacing="5"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="PF3-address-stack">
+
+                                                                <subviews>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="Dirección"
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF3-address-caption">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="medium"
+                                                                            pointSize="12"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.392156863"
+                                                                            green="0.454901961"
+                                                                            blue="0.545098039"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                    <label opaque="NO"
+                                                                        userInteractionEnabled="NO"
+                                                                        contentMode="left"
+                                                                        text="No disponible"
+                                                                        numberOfLines="0"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="PF3-address-value">
+
+                                                                        <fontDescription key="fontDescription"
+                                                                            type="system"
+                                                                            weight="medium"
+                                                                            pointSize="15"/>
+
+                                                                        <color key="textColor"
+                                                                            red="0.098039216"
+                                                                            green="0.180392157"
+                                                                            blue="0.262745098"
+                                                                            alpha="1"
+                                                                            colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                    </label>
+
+                                                                </subviews>
+
+                                                            </stackView>
+
                                                         </subviews>
 
                                                     </stackView>
@@ -4219,6 +4360,70 @@
                                             </view>
 
                                             <!-- CERRAR SESION -->
+
+                                            <button opaque="NO"
+                                                contentMode="scaleToFill"
+                                                contentHorizontalAlignment="center"
+                                                contentVerticalAlignment="center"
+                                                buttonType="system"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="PF3-refresh-button">
+
+                                                <constraints>
+
+                                                    <constraint firstAttribute="height"
+                                                        constant="48"
+                                                        id="PF3-refresh-height"/>
+
+                                                </constraints>
+
+                                                <state key="normal"
+                                                    title="Actualizar información"/>
+
+                                                <buttonConfiguration
+                                                    key="configuration"
+                                                    style="tinted"
+                                                    title="Actualizar información"
+                                                    image="arrow.clockwise"
+                                                    catalog="system"
+                                                    imagePadding="10"
+                                                    cornerStyle="large">
+
+                                                    <fontDescription
+                                                        key="titleFontDescription"
+                                                        type="system"
+                                                        weight="semibold"
+                                                        pointSize="14"/>
+
+                                                    <color key="baseForegroundColor"
+                                                        red="0.192156863"
+                                                        green="0.364705882"
+                                                        blue="0.533333333"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                    <color key="baseBackgroundColor"
+                                                        red="0.894117647"
+                                                        green="0.929411765"
+                                                        blue="0.968627451"
+                                                        alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                </buttonConfiguration>
+
+                                                <connections>
+
+                                                    <action
+                                                        selector="btnActualizarDatos:"
+                                                        destination="14eb1bb2"
+                                                        eventType="touchUpInside"
+                                                        id="PF3-refresh-action"/>
+
+                                                </connections>
+
+                                            </button>
 
                                             <button opaque="NO"
                                                 contentMode="scaleToFill"
@@ -4440,6 +4645,34 @@
                         <outlet property="lblCorreo"
                             destination="PF2-emailvalue"
                             id="VM2-PF-CORREO"/>
+
+                        <outlet property="lblTelefono"
+                            destination="PF2-phonevalue"
+                            id="PF3-out-phone"/>
+
+                        <outlet property="lblTipoPersona"
+                            destination="PF2-badgetext"
+                            id="PF3-out-person-type"/>
+
+                        <outlet property="lblDocumento"
+                            destination="PF3-document-value"
+                            id="PF3-out-document"/>
+
+                        <outlet property="lblDireccion"
+                            destination="PF3-address-value"
+                            id="PF3-out-address"/>
+
+                        <outlet property="lblNombreTitulo"
+                            destination="PF2-namecaption"
+                            id="PF3-out-name-caption"/>
+
+                        <outlet property="lblEstadoPerfil"
+                            destination="PF3-status-label"
+                            id="PF3-out-status"/>
+
+                        <outlet property="btnActualizarPerfil"
+                            destination="PF3-refresh-button"
+                            id="PF3-out-refresh"/>
                     </connections>
 
                 </viewController>
@@ -5884,6 +6117,10 @@
         <segue reference="gSM-yr-PCJ"/>
     </inferredMetricsTieBreakers>
     <resources>
+        <image name="arrow.clockwise"
+            catalog="system"
+            width="128"
+            height="128"/>
         <image name="lock.fill"
             catalog="system"
             width="128"

@@ -5,26 +5,167 @@ class PerfilViewController: UIViewController {
     @IBOutlet weak var lblCuenta: UILabel!
     @IBOutlet weak var lblNombre: UILabel!
     @IBOutlet weak var lblCorreo: UILabel!
+    @IBOutlet weak var lblTelefono: UILabel!
+    @IBOutlet weak var lblTipoPersona: UILabel!
+    @IBOutlet weak var lblDocumento: UILabel!
+    @IBOutlet weak var lblDireccion: UILabel!
+    @IBOutlet weak var lblNombreTitulo: UILabel!
+    @IBOutlet weak var lblEstadoPerfil: UILabel!
+    @IBOutlet weak var btnActualizarPerfil: UIButton!
 
     private var cambiandoContrasena = false
+    private var cargandoPerfil = false
 
     override func viewDidLoad() {
+
         super.viewDidLoad()
-        mostrarPerfil()
+
+        mostrarPerfilBasico()
     }
 
-    private func mostrarPerfil() {
+    override func viewWillAppear(_ animated: Bool) {
 
-        guard let usuario = Sesion.shared.usuario else {
-            lblCuenta.text = "Mi cuenta"
-            lblNombre.text = "No disponible"
-            lblCorreo.text = "No disponible"
+        super.viewWillAppear(animated)
+
+        cargarPerfil()
+    }
+
+    private func mostrarPerfilBasico() {
+
+        let usuario = Sesion.shared.usuario
+
+        lblCuenta.text =
+            usuario?.nombre ?? "Mi cuenta"
+
+        lblNombre.text =
+            usuario?.nombre ?? "No disponible"
+
+        lblCorreo.text =
+            usuario?.email ?? "No disponible"
+
+        lblNombreTitulo.text = "Nombre completo"
+
+        lblTipoPersona.text = "Cuenta de cliente"
+
+        lblDocumento.text = "No disponible"
+
+        lblTelefono.text = "No disponible"
+
+        lblDireccion.text = "No disponible"
+
+        lblEstadoPerfil.isHidden = true
+    }
+
+    @IBAction func btnActualizarDatos(
+        _ sender: UIButton
+    ) {
+
+        cargarPerfil()
+    }
+
+    private func cargarPerfil() {
+
+        if cargandoPerfil || cambiandoContrasena {
             return
         }
 
-        lblCuenta.text = usuario.nombre
-        lblNombre.text = usuario.nombre
-        lblCorreo.text = usuario.email
+        guard Sesion.shared.usuario != nil else {
+            return
+        }
+
+        cargandoPerfil = true
+
+        btnActualizarPerfil.isEnabled = false
+
+        btnActualizarPerfil.configuration?
+            .showsActivityIndicator = true
+
+        lblEstadoPerfil.isHidden = false
+
+        lblEstadoPerfil.text =
+            "Consultando información de tu cuenta..."
+
+        lblEstadoPerfil.textColor = .systemGray
+
+        let identificador =
+            Sesion.shared.identificador
+
+        UsuarioService.shared.obtenerPerfilCliente {
+            [weak self] resultado in
+
+            guard let self else {
+                return
+            }
+
+            self.cargandoPerfil = false
+
+            self.btnActualizarPerfil.isEnabled = true
+
+            self.btnActualizarPerfil.configuration?
+                .showsActivityIndicator = false
+
+            guard identificador ==
+                Sesion.shared.identificador else {
+
+                return
+            }
+
+            switch resultado {
+
+            case .success(let perfil):
+
+                self.mostrarPerfilCliente(perfil)
+
+            case .failure(let error):
+
+                self.mostrarPerfilBasico()
+
+                self.lblEstadoPerfil.isHidden = false
+
+                self.lblEstadoPerfil.text =
+                    error.localizedDescription
+
+                self.lblEstadoPerfil.textColor =
+                    .systemRed
+            }
+        }
+    }
+
+    private func mostrarPerfilCliente(
+        _ perfil: PerfilCliente
+    ) {
+
+        lblCuenta.text =
+            perfil.nombre_razon_social
+
+        lblNombre.text =
+            perfil.nombre_razon_social
+
+        lblTipoPersona.text =
+            perfil.tipoPersonaTexto
+
+        lblDocumento.text =
+            perfil.documento_identidad
+
+        lblCorreo.text =
+            perfil.email ?? "No registrado"
+
+        lblTelefono.text =
+            perfil.telefono ?? "No registrado"
+
+        lblDireccion.text =
+            perfil.direccion_ubigeo ?? "No registrada"
+
+        if perfil.tipo_persona == "JURIDICA" {
+
+            lblNombreTitulo.text = "Razón social"
+
+        } else {
+
+            lblNombreTitulo.text = "Nombre completo"
+        }
+
+        lblEstadoPerfil.isHidden = true
     }
 
     @IBAction func btnCerrarSesion(_ sender: UIButton) {
@@ -182,9 +323,27 @@ class PerfilViewController: UIViewController {
         confirmacion: String
     ) {
 
-        if actual.isEmpty ||
-           nueva.isEmpty ||
-           confirmacion.isEmpty {
+        if actual.trimmingCharacters(
+            in: .whitespacesAndNewlines
+        ).isEmpty {
+
+            mostrarErrorContrasena(
+                "Ingresa tu contraseña actual."
+            )
+
+            return
+        }
+
+        if actual.unicodeScalars.count > 4096 {
+
+            mostrarErrorContrasena(
+                "La contraseña actual no puede superar los 4096 caracteres."
+            )
+
+            return
+        }
+
+        if nueva.isEmpty || confirmacion.isEmpty {
 
             mostrarErrorContrasena(
                 "Completa todos los campos."
@@ -214,7 +373,7 @@ class PerfilViewController: UIViewController {
             return
         }
 
-        if nueva == actual {
+        if nueva.utf8.elementsEqual(actual.utf8) {
 
             mostrarErrorContrasena(
                 "La nueva contraseña debe ser diferente de la actual."
@@ -223,7 +382,7 @@ class PerfilViewController: UIViewController {
             return
         }
 
-        if nueva != confirmacion {
+        if !nueva.utf8.elementsEqual(confirmacion.utf8) {
 
             mostrarErrorContrasena(
                 "Las contraseñas nuevas no coinciden."
@@ -341,62 +500,33 @@ class PerfilViewController: UIViewController {
         _ error: Error
     ) {
 
-        guard let errorAPI = error as? APIError,
-              case .sesionInvalida = errorAPI else {
-
-            mostrarErrorContrasena(
-                error.localizedDescription
-            )
+        if let errorAPI = error as? APIError,
+           case .sesionInvalida = errorAPI {
 
             return
         }
 
-        let identificador =
-            Sesion.shared.identificador
-
-        UsuarioService.shared.obtenerPerfil {
-            [weak self] resultado in
-
-            guard let self,
-                  identificador ==
-                    Sesion.shared.identificador,
-                  self.viewIfLoaded?.window != nil else {
-
-                return
-            }
-
-            switch resultado {
-
-            case .success(let usuario):
-
-                if usuario.rol_id != "cliente" {
-
-                    Sesion.shared.invalidar()
-
-                    return
-                }
-
-                self.mostrarErrorContrasena(
-                    "No se pudo verificar tu contraseña actual. Revisa los datos ingresados."
-                )
-
-            case .failure(let error):
-
-                self.mostrarAlerta(
-                    titulo: "No se pudo verificar",
-                    mensaje: error.localizedDescription
-                )
-            }
-        }
+        mostrarErrorContrasena(
+            error.localizedDescription
+        )
     }
 
     private func mostrarCambioExitoso(
         _ respuesta: RespuestaCambioContrasena
     ) {
 
-        let mensaje = respuesta.requiere_nuevo_login
-            ? "Tu contraseña fue actualizada. Inicia sesión nuevamente con tu nueva contraseña."
-            : respuesta.mensaje
+        let identificador =
+            Sesion.shared.identificador
+
+        var mensaje = respuesta.mensaje
+
+        if respuesta.requiere_nuevo_login {
+
+            mensaje +=
+                "\n\nInicia sesión nuevamente con tu nueva contraseña."
+
+            cambiandoContrasena = true
+        }
 
         let alerta = UIAlertController(
             title: "Contraseña actualizada",
@@ -410,7 +540,10 @@ class PerfilViewController: UIViewController {
                 style: .default
             ) { [weak self] _ in
 
-                guard let self else {
+                guard let self,
+                      identificador ==
+                        Sesion.shared.identificador else {
+
                     return
                 }
 
