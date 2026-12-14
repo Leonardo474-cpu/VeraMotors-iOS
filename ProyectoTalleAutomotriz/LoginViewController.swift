@@ -5,11 +5,21 @@ class LoginViewController: UIViewController {
     @IBOutlet weak var txtCorreo: UITextField!
     @IBOutlet weak var txtContrasena: UITextField!
 
+    private var cargando = false
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         txtCorreo.delegate = self
         txtContrasena.delegate = self
+
+        txtCorreo.keyboardType = .emailAddress
+        txtCorreo.autocapitalizationType = .none
+        txtCorreo.autocorrectionType = .no
+        txtCorreo.textContentType = .username
+
+        txtContrasena.isSecureTextEntry = true
+        txtContrasena.textContentType = .password
 
         let tap = UITapGestureRecognizer(
             target: self,
@@ -22,7 +32,6 @@ class LoginViewController: UIViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-
         txtContrasena.text = ""
     }
 
@@ -34,35 +43,70 @@ class LoginViewController: UIViewController {
         view.endEditing(true)
     }
 
-    // Validación local temporal
     private func intentarIngresar() {
-        let correo = (txtCorreo.text ?? "")
-            .trimmingCharacters(in: .whitespaces)
+        if cargando {
+            return
+        }
+
+        let correo = txtCorreo.text?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 
         let clave = txtContrasena.text ?? ""
 
-        guard !correo.isEmpty, !clave.isEmpty else {
+        if correo.isEmpty || clave.isEmpty {
             mostrarAlerta(
                 titulo: "Campos incompletos",
-                mensaje: "Ingresa tu correo electrónico y tu contraseña."
+                mensaje: "Ingresa tu correo y contraseña."
             )
             return
         }
 
-        guard correo.contains("@"), correo.contains(".") else {
+        if !correo.contains("@") || !correo.contains(".") {
             mostrarAlerta(
                 titulo: "Correo inválido",
-                mensaje: "Revisa el formato de tu correo electrónico."
+                mensaje: "Revisa tu correo electrónico."
+            )
+            return
+        }
+
+        if !AuthService.shared.authDisponible {
+            mostrarAlerta(
+                titulo: "Error de configuración",
+                mensaje: "Firebase no está configurado."
             )
             return
         }
 
         view.endEditing(true)
+        cargando = true
 
-        performSegue(
-            withIdentifier: "irAPrincipal",
-            sender: nil
-        )
+        AuthService.shared.iniciarSesion(
+            email: correo,
+            password: clave
+        ) { [weak self] resultado in
+
+            DispatchQueue.main.async {
+                guard let self else { return }
+
+                self.cargando = false
+
+                switch resultado {
+                case .success:
+                    self.txtContrasena.text = ""
+
+                    self.performSegue(
+                        withIdentifier: "irAPrincipal",
+                        sender: nil
+                    )
+
+                case .failure:
+                    self.mostrarAlerta(
+                        titulo: "No se pudo ingresar",
+                        mensaje: "Verifica tus credenciales o tu conexión a internet."
+                    )
+                }
+            }
+        }
     }
 }
 
