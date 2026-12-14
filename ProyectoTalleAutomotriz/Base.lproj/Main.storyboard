@@ -4714,147 +4714,797 @@
         <!--Calificar View Controller-->
         <scene sceneID="4320247e">
             <objects>
-                <viewController id="41f2835f" customClass="CalificarViewController" customModule="ProyectoTalleAutomotriz" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="41f2835f"
+                    customClass="CalificarViewController"
+                    customModule="ProyectoTalleAutomotriz"
+                    customModuleProvider="target"
+                    sceneMemberID="viewController">
+
                     <view key="view" contentMode="scaleToFill" id="2c828829">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <autoresizingMask key="autoresizingMask"
+                            widthSizable="YES" heightSizable="YES"/>
+
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Calificar atención" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="224f100f">
-                                <rect key="frame" x="94.333333333333329" y="128" width="204.33333333333337" height="30"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="25"/>
-                                <color key="textColor" red="0.080000000000000002" green="0.12" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Tu opinión nos ayuda a mejorar" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d3b54826">
-                                <rect key="frame" x="35" y="183" width="323" height="15.666666666666657"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="13"/>
-                                <color key="textColor" red="0.40000000000000002" green="0.45000000000000001" blue="0.53000000000000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="car.fill" catalog="system" translatesAutoresizingMaskIntoConstraints="NO" id="e8ca7c06">
-                                <rect key="frame" x="136.66666666666666" y="224.66666666666663" width="119.99999999999997" height="88"/>
-                                <constraints>
-                                    <constraint firstAttribute="width" constant="120" id="Njk-as-2TN"/>
-                                    <constraint firstAttribute="height" constant="90" id="fGh-o3-xS3"/>
-                                </constraints>
-                            </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="¡Gracias por tu preferencia!" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="7e24af2e">
-                                <rect key="frame" x="24" y="338.66666666666669" width="345" height="23"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="19"/>
-                                <color key="textColor" red="0.080000000000000002" green="0.12" blue="0.20000000000000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="¿Cómo calificarías nuestro servicio?" textAlignment="center" lineBreakMode="wordWrap" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d3874c4c">
-                                <rect key="frame" x="24" y="381.66666666666669" width="345" height="17"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <color key="textColor" red="0.40000000000000002" green="0.45000000000000001" blue="0.53000000000000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="60e95813">
-                                <rect key="frame" x="50" y="587" width="293" height="34.333333333333371"/>
-                                <state key="normal" title="Enviar calificación"/>
-                                <buttonConfiguration key="configuration" style="filled" title="Enviar calificación">
-                                    <color key="baseForegroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                    <color key="baseBackgroundColor" red="0.02" green="0.32000000000000001" blue="0.91000000000000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="btnEnviar:" destination="41f2835f" eventType="touchUpInside" id="AGh-7k-6i3"/>
-                                </connections>
-                            </button>
-                            <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="5" translatesAutoresizingMaskIntoConstraints="NO" id="7gT-5W-Nss">
-                                <rect key="frame" x="84" y="428.66666666666669" width="225" height="34.333333333333314"/>
+
+                            <scrollView clipsSubviews="YES"
+                                multipleTouchEnabled="YES"
+                                contentMode="scaleToFill"
+                                keyboardDismissMode="interactive"
+                                translatesAutoresizingMaskIntoConstraints="NO"
+                                id="CF2-scroll">
+
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="msX-cH-484">
-                                        <rect key="frame" x="0.0" y="0.0" width="41" height="34.333333333333336"/>
-                                        <color key="tintColor" systemColor="systemYellowColor"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="★"/>
-                                        <connections>
-                                            <action selector="btnEstella:" destination="41f2835f" eventType="touchUpInside" id="Hsw-4N-g8h"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="z1l-oq-Hbd">
-                                        <rect key="frame" x="46" y="0.0" width="41" height="34.333333333333336"/>
-                                        <color key="tintColor" systemColor="systemYellowColor"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="★"/>
-                                        <connections>
-                                            <action selector="btnEstella:" destination="41f2835f" eventType="touchUpInside" id="OLP-qf-zng"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="SUM-at-cTR">
-                                        <rect key="frame" x="92" y="0.0" width="41" height="34.333333333333336"/>
-                                        <color key="tintColor" systemColor="systemYellowColor"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="★"/>
-                                        <connections>
-                                            <action selector="btnEstella:" destination="41f2835f" eventType="touchUpInside" id="fb8-gT-mzN"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2x2-g8-CAB">
-                                        <rect key="frame" x="138" y="0.0" width="41" height="34.333333333333336"/>
-                                        <color key="tintColor" systemColor="systemYellowColor"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="★"/>
-                                        <connections>
-                                            <action selector="btnEstella:" destination="41f2835f" eventType="touchUpInside" id="8oj-pv-QQb"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Kbq-a2-FJs">
-                                        <rect key="frame" x="184" y="0.0" width="41" height="34.333333333333336"/>
-                                        <color key="tintColor" systemColor="systemYellowColor"/>
-                                        <state key="normal" title="Button"/>
-                                        <buttonConfiguration key="configuration" style="plain" title="☆"/>
-                                        <connections>
-                                            <action selector="btnEstella:" destination="41f2835f" eventType="touchUpInside" id="7bd-jg-gWz"/>
-                                        </connections>
-                                    </button>
+
+                                    <stackView opaque="NO"
+                                        contentMode="scaleToFill"
+                                        axis="vertical"
+                                        spacing="24"
+                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                        id="CF2-main">
+
+                                        <subviews>
+
+                                            <!-- ENCABEZADO -->
+
+                                            <stackView opaque="NO"
+                                                contentMode="scaleToFill"
+                                                axis="vertical"
+                                                spacing="6"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="CF2-header">
+
+                                                <subviews>
+
+                                                    <label opaque="NO"
+                                                        userInteractionEnabled="NO"
+                                                        contentMode="left"
+                                                        text="Calificar atención"
+                                                        numberOfLines="0"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="224f100f">
+
+                                                        <fontDescription key="fontDescription"
+                                                            type="system" weight="bold" pointSize="28"/>
+
+                                                        <color key="textColor"
+                                                            red="0.078" green="0.125" blue="0.200"
+                                                            alpha="1" colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                    </label>
+
+                                                    <label opaque="NO"
+                                                        userInteractionEnabled="NO"
+                                                        contentMode="left"
+                                                        text="Tu opinión nos ayuda a mejorar."
+                                                        numberOfLines="0"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="d3b54826">
+
+                                                        <fontDescription key="fontDescription"
+                                                            type="system" pointSize="14"/>
+
+                                                        <color key="textColor"
+                                                            red="0.408" green="0.463" blue="0.545"
+                                                            alpha="1" colorSpace="custom"
+                                                            customColorSpace="sRGB"/>
+
+                                                    </label>
+
+                                                </subviews>
+
+                                            </stackView>
+
+                                            <!-- TARJETA DE CALIFICACION -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="CF2-card">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="16"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="CF2-cardstack">
+
+                                                        <subviews>
+
+                                                            <!-- ICONO PRINCIPAL -->
+
+                                                            <view contentMode="scaleToFill"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="CF2-iconcontainer">
+
+                                                                <subviews>
+
+                                                                    <view contentMode="scaleToFill"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="CF2-iconbox">
+
+                                                                        <subviews>
+
+                                                                            <imageView clipsSubviews="YES"
+                                                                                userInteractionEnabled="NO"
+                                                                                contentMode="scaleAspectFit"
+                                                                                image="car.fill"
+                                                                                catalog="system"
+                                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                                id="e8ca7c06">
+
+                                                                                <color key="tintColor"
+                                                                                    red="0.141" green="0.365" blue="0.882"
+                                                                                    alpha="1" colorSpace="custom"
+                                                                                    customColorSpace="sRGB"/>
+
+                                                                                <constraints>
+                                                                                    <constraint firstAttribute="width"
+                                                                                        constant="42" id="CF2-c01"/>
+                                                                                    <constraint firstAttribute="height"
+                                                                                        constant="42" id="CF2-c02"/>
+                                                                                </constraints>
+
+                                                                            </imageView>
+
+                                                                        </subviews>
+
+                                                                        <color key="backgroundColor"
+                                                                            red="0.886" green="0.922" blue="1"
+                                                                            alpha="1" colorSpace="custom"
+                                                                            customColorSpace="sRGB"/>
+
+                                                                        <constraints>
+                                                                            <constraint firstAttribute="width"
+                                                                                constant="84" id="CF2-c03"/>
+                                                                            <constraint firstAttribute="height"
+                                                                                constant="84" id="CF2-c04"/>
+                                                                            <constraint firstItem="e8ca7c06"
+                                                                                firstAttribute="centerX"
+                                                                                secondItem="CF2-iconbox"
+                                                                                secondAttribute="centerX"
+                                                                                id="CF2-c05"/>
+                                                                            <constraint firstItem="e8ca7c06"
+                                                                                firstAttribute="centerY"
+                                                                                secondItem="CF2-iconbox"
+                                                                                secondAttribute="centerY"
+                                                                                id="CF2-c06"/>
+                                                                        </constraints>
+
+                                                                        <userDefinedRuntimeAttributes>
+                                                                            <userDefinedRuntimeAttribute
+                                                                                type="number"
+                                                                                keyPath="layer.cornerRadius">
+                                                                                <real key="value" value="24"/>
+                                                                            </userDefinedRuntimeAttribute>
+                                                                        </userDefinedRuntimeAttributes>
+
+                                                                    </view>
+
+                                                                </subviews>
+
+                                                                <constraints>
+                                                                    <constraint firstItem="CF2-iconbox"
+                                                                        firstAttribute="centerX"
+                                                                        secondItem="CF2-iconcontainer"
+                                                                        secondAttribute="centerX"
+                                                                        id="CF2-c07"/>
+                                                                    <constraint firstItem="CF2-iconbox"
+                                                                        firstAttribute="top"
+                                                                        secondItem="CF2-iconcontainer"
+                                                                        secondAttribute="top"
+                                                                        id="CF2-c08"/>
+                                                                    <constraint firstAttribute="bottom"
+                                                                        secondItem="CF2-iconbox"
+                                                                        secondAttribute="bottom"
+                                                                        id="CF2-c09"/>
+                                                                </constraints>
+
+                                                            </view>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="¡Gracias por tu preferencia!"
+                                                                textAlignment="center"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="7e24af2e">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" weight="bold" pointSize="20"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="¿Cómo calificarías nuestro servicio?"
+                                                                textAlignment="center"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="d3874c4c">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" pointSize="14"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <!-- CINCO ESTRELLAS -->
+
+                                                            <stackView opaque="NO"
+                                                                contentMode="scaleToFill"
+                                                                distribution="fillEqually"
+                                                                spacing="4"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="7gT-5W-Nss">
+
+                                                                <subviews>
+
+                                                                    <button opaque="NO"
+                                                                        tag="1"
+                                                                        contentMode="scaleToFill"
+                                                                        buttonType="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="msX-cH-484">
+
+                                                                        <accessibility key="accessibilityConfiguration"
+                                                                            label="1 estrella"/>
+
+                                                                        <state key="normal"/>
+
+                                                                        <buttonConfiguration key="configuration"
+                                                                            style="plain"
+                                                                            image="star"
+                                                                            catalog="system">
+
+                                                                            <preferredSymbolConfigurationForImage
+                                                                                key="preferredSymbolConfigurationForImage"
+                                                                                configurationType="pointSize"
+                                                                                pointSize="26"/>
+
+                                                                        </buttonConfiguration>
+
+                                                                        <connections>
+                                                                            <action selector="btnEstella:"
+                                                                                destination="41f2835f"
+                                                                                eventType="touchUpInside"
+                                                                                id="Hsw-4N-g8h"/>
+                                                                        </connections>
+
+                                                                    </button>
+
+                                                                    <button opaque="NO"
+                                                                        tag="2"
+                                                                        contentMode="scaleToFill"
+                                                                        buttonType="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="z1l-oq-Hbd">
+
+                                                                        <accessibility key="accessibilityConfiguration"
+                                                                            label="2 estrellas"/>
+
+                                                                        <state key="normal"/>
+
+                                                                        <buttonConfiguration key="configuration"
+                                                                            style="plain"
+                                                                            image="star"
+                                                                            catalog="system">
+
+                                                                            <preferredSymbolConfigurationForImage
+                                                                                key="preferredSymbolConfigurationForImage"
+                                                                                configurationType="pointSize"
+                                                                                pointSize="26"/>
+
+                                                                        </buttonConfiguration>
+
+                                                                        <connections>
+                                                                            <action selector="btnEstella:"
+                                                                                destination="41f2835f"
+                                                                                eventType="touchUpInside"
+                                                                                id="OLP-qf-zng"/>
+                                                                        </connections>
+
+                                                                    </button>
+
+                                                                    <button opaque="NO"
+                                                                        tag="3"
+                                                                        contentMode="scaleToFill"
+                                                                        buttonType="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="SUM-at-cTR">
+
+                                                                        <accessibility key="accessibilityConfiguration"
+                                                                            label="3 estrellas"/>
+
+                                                                        <state key="normal"/>
+
+                                                                        <buttonConfiguration key="configuration"
+                                                                            style="plain"
+                                                                            image="star"
+                                                                            catalog="system">
+
+                                                                            <preferredSymbolConfigurationForImage
+                                                                                key="preferredSymbolConfigurationForImage"
+                                                                                configurationType="pointSize"
+                                                                                pointSize="26"/>
+
+                                                                        </buttonConfiguration>
+
+                                                                        <connections>
+                                                                            <action selector="btnEstella:"
+                                                                                destination="41f2835f"
+                                                                                eventType="touchUpInside"
+                                                                                id="fb8-gT-mzN"/>
+                                                                        </connections>
+
+                                                                    </button>
+
+                                                                    <button opaque="NO"
+                                                                        tag="4"
+                                                                        contentMode="scaleToFill"
+                                                                        buttonType="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="2x2-g8-CAB">
+
+                                                                        <accessibility key="accessibilityConfiguration"
+                                                                            label="4 estrellas"/>
+
+                                                                        <state key="normal"/>
+
+                                                                        <buttonConfiguration key="configuration"
+                                                                            style="plain"
+                                                                            image="star"
+                                                                            catalog="system">
+
+                                                                            <preferredSymbolConfigurationForImage
+                                                                                key="preferredSymbolConfigurationForImage"
+                                                                                configurationType="pointSize"
+                                                                                pointSize="26"/>
+
+                                                                        </buttonConfiguration>
+
+                                                                        <connections>
+                                                                            <action selector="btnEstella:"
+                                                                                destination="41f2835f"
+                                                                                eventType="touchUpInside"
+                                                                                id="8oj-pv-QQb"/>
+                                                                        </connections>
+
+                                                                    </button>
+
+                                                                    <button opaque="NO"
+                                                                        tag="5"
+                                                                        contentMode="scaleToFill"
+                                                                        buttonType="system"
+                                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                                        id="Kbq-a2-FJs">
+
+                                                                        <accessibility key="accessibilityConfiguration"
+                                                                            label="5 estrellas"/>
+
+                                                                        <state key="normal"/>
+
+                                                                        <buttonConfiguration key="configuration"
+                                                                            style="plain"
+                                                                            image="star"
+                                                                            catalog="system">
+
+                                                                            <preferredSymbolConfigurationForImage
+                                                                                key="preferredSymbolConfigurationForImage"
+                                                                                configurationType="pointSize"
+                                                                                pointSize="26"/>
+
+                                                                        </buttonConfiguration>
+
+                                                                        <connections>
+                                                                            <action selector="btnEstella:"
+                                                                                destination="41f2835f"
+                                                                                eventType="touchUpInside"
+                                                                                id="7bd-jg-gWz"/>
+                                                                        </connections>
+
+                                                                    </button>
+
+                                                                </subviews>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="54" id="CF2-c10"/>
+                                                                </constraints>
+
+                                                            </stackView>
+
+                                                            <!-- CALIFICACION SELECCIONADA -->
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Selecciona una calificación"
+                                                                textAlignment="center"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="CF2-ratinglabel">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" weight="medium" pointSize="15"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1" alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="CF2-cardstack"
+                                                        firstAttribute="top"
+                                                        secondItem="CF2-card"
+                                                        secondAttribute="top"
+                                                        constant="24" id="CF2-c11"/>
+                                                    <constraint firstItem="CF2-cardstack"
+                                                        firstAttribute="leading"
+                                                        secondItem="CF2-card"
+                                                        secondAttribute="leading"
+                                                        constant="16" id="CF2-c12"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="CF2-cardstack"
+                                                        secondAttribute="trailing"
+                                                        constant="16" id="CF2-c13"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="CF2-cardstack"
+                                                        secondAttribute="bottom"
+                                                        constant="24" id="CF2-c14"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number"
+                                                        keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- TARJETA DE COMENTARIOS -->
+
+                                            <view contentMode="scaleToFill"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="CF2-commentcard">
+
+                                                <subviews>
+
+                                                    <stackView opaque="NO"
+                                                        contentMode="scaleToFill"
+                                                        axis="vertical"
+                                                        spacing="12"
+                                                        translatesAutoresizingMaskIntoConstraints="NO"
+                                                        id="CF2-commentstack">
+
+                                                        <subviews>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Comentarios"
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="CF2-commenttitle">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" weight="semibold" pointSize="18"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <label opaque="NO"
+                                                                userInteractionEnabled="NO"
+                                                                contentMode="left"
+                                                                text="Opcional · Cuéntanos cómo fue tu experiencia."
+                                                                numberOfLines="0"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="CF2-commenthint">
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" pointSize="13"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.408" green="0.463" blue="0.545"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                            </label>
+
+                                                            <textView clipsSubviews="YES"
+                                                                multipleTouchEnabled="YES"
+                                                                contentMode="scaleToFill"
+                                                                textAlignment="natural"
+                                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                                id="e1D-FF-tZz">
+
+                                                                <color key="backgroundColor"
+                                                                    red="0.961" green="0.969" blue="0.980"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <color key="textColor"
+                                                                    red="0.078" green="0.125" blue="0.200"
+                                                                    alpha="1" colorSpace="custom"
+                                                                    customColorSpace="sRGB"/>
+
+                                                                <fontDescription key="fontDescription"
+                                                                    type="system" pointSize="15"/>
+
+                                                                <textInputTraits key="textInputTraits"
+                                                                    autocapitalizationType="sentences"/>
+
+                                                                <constraints>
+                                                                    <constraint firstAttribute="height"
+                                                                        constant="120" id="CF2-c15"/>
+                                                                </constraints>
+
+                                                                <userDefinedRuntimeAttributes>
+                                                                    <userDefinedRuntimeAttribute
+                                                                        type="number"
+                                                                        keyPath="layer.cornerRadius">
+                                                                        <real key="value" value="12"/>
+                                                                    </userDefinedRuntimeAttribute>
+                                                                </userDefinedRuntimeAttributes>
+
+                                                            </textView>
+
+                                                        </subviews>
+
+                                                    </stackView>
+
+                                                </subviews>
+
+                                                <color key="backgroundColor"
+                                                    white="1" alpha="1"
+                                                    colorSpace="custom"
+                                                    customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                <constraints>
+                                                    <constraint firstItem="CF2-commentstack"
+                                                        firstAttribute="top"
+                                                        secondItem="CF2-commentcard"
+                                                        secondAttribute="top"
+                                                        constant="20" id="CF2-c16"/>
+                                                    <constraint firstItem="CF2-commentstack"
+                                                        firstAttribute="leading"
+                                                        secondItem="CF2-commentcard"
+                                                        secondAttribute="leading"
+                                                        constant="20" id="CF2-c17"/>
+                                                    <constraint firstAttribute="trailing"
+                                                        secondItem="CF2-commentstack"
+                                                        secondAttribute="trailing"
+                                                        constant="20" id="CF2-c18"/>
+                                                    <constraint firstAttribute="bottom"
+                                                        secondItem="CF2-commentstack"
+                                                        secondAttribute="bottom"
+                                                        constant="20" id="CF2-c19"/>
+                                                </constraints>
+
+                                                <userDefinedRuntimeAttributes>
+                                                    <userDefinedRuntimeAttribute
+                                                        type="number"
+                                                        keyPath="layer.cornerRadius">
+                                                        <real key="value" value="18"/>
+                                                    </userDefinedRuntimeAttribute>
+                                                </userDefinedRuntimeAttributes>
+
+                                            </view>
+
+                                            <!-- ENVIAR -->
+
+                                            <button opaque="NO"
+                                                contentMode="scaleToFill"
+                                                contentHorizontalAlignment="center"
+                                                contentVerticalAlignment="center"
+                                                buttonType="system"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="60e95813">
+
+                                                <constraints>
+                                                    <constraint firstAttribute="height"
+                                                        constant="54" id="CF2-c20"/>
+                                                </constraints>
+
+                                                <state key="normal" title="Enviar calificación"/>
+
+                                                <buttonConfiguration key="configuration"
+                                                    style="filled"
+                                                    image="paperplane.fill"
+                                                    catalog="system"
+                                                    title="Enviar calificación"
+                                                    imagePadding="10"
+                                                    cornerStyle="large">
+
+                                                    <fontDescription key="titleFontDescription"
+                                                        type="system" weight="semibold" pointSize="16"/>
+
+                                                    <color key="baseForegroundColor"
+                                                        white="1" alpha="1"
+                                                        colorSpace="custom"
+                                                        customColorSpace="genericGamma22GrayColorSpace"/>
+
+                                                    <color key="baseBackgroundColor"
+                                                        red="0.141" green="0.365" blue="0.882"
+                                                        alpha="1" colorSpace="custom"
+                                                        customColorSpace="sRGB"/>
+
+                                                </buttonConfiguration>
+
+                                                <connections>
+                                                    <action selector="btnEnviar:"
+                                                        destination="41f2835f"
+                                                        eventType="touchUpInside"
+                                                        id="AGh-7k-6i3"/>
+                                                </connections>
+
+                                            </button>
+
+                                            <label opaque="NO"
+                                                userInteractionEnabled="NO"
+                                                contentMode="left"
+                                                text="Gracias por ayudarnos a mejorar."
+                                                textAlignment="center"
+                                                numberOfLines="0"
+                                                translatesAutoresizingMaskIntoConstraints="NO"
+                                                id="CF2-footer">
+
+                                                <fontDescription key="fontDescription"
+                                                    type="system" pointSize="13"/>
+
+                                                <color key="textColor"
+                                                    red="0.408" green="0.463" blue="0.545"
+                                                    alpha="1" colorSpace="custom"
+                                                    customColorSpace="sRGB"/>
+
+                                            </label>
+
+                                        </subviews>
+
+                                    </stackView>
+
                                 </subviews>
-                            </stackView>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Dejanos tus comentarios - Opcional" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="e1D-FF-tZz">
-                                <rect key="frame" x="40" y="503" width="313" height="34"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </textField>
+
+                                <constraints>
+                                    <constraint firstItem="CF2-main"
+                                        firstAttribute="top"
+                                        secondItem="CF2-content"
+                                        secondAttribute="top"
+                                        constant="24" id="CF2-c21"/>
+                                    <constraint firstItem="CF2-main"
+                                        firstAttribute="leading"
+                                        secondItem="CF2-content"
+                                        secondAttribute="leading"
+                                        constant="20" id="CF2-c22"/>
+                                    <constraint firstItem="CF2-content"
+                                        firstAttribute="trailing"
+                                        secondItem="CF2-main"
+                                        secondAttribute="trailing"
+                                        constant="20" id="CF2-c23"/>
+                                    <constraint firstItem="CF2-content"
+                                        firstAttribute="bottom"
+                                        secondItem="CF2-main"
+                                        secondAttribute="bottom"
+                                        constant="24" id="CF2-c24"/>
+                                    <constraint firstItem="CF2-content"
+                                        firstAttribute="width"
+                                        secondItem="CF2-frame"
+                                        secondAttribute="width"
+                                        id="CF2-c25"/>
+                                </constraints>
+
+                                <viewLayoutGuide key="contentLayoutGuide" id="CF2-content"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="CF2-frame"/>
+
+                            </scrollView>
+
                         </subviews>
+
                         <viewLayoutGuide key="safeArea" id="533763f3"/>
-                        <color key="backgroundColor" red="0.94999999999999996" green="0.96999999999999997" blue="0.98999999999999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+
+                        <color key="backgroundColor"
+                            red="0.961" green="0.969" blue="0.980"
+                            alpha="1" colorSpace="custom"
+                            customColorSpace="sRGB"/>
+
                         <constraints>
-                            <constraint firstItem="60e95813" firstAttribute="leading" secondItem="533763f3" secondAttribute="leading" constant="50" id="1oI-LL-G63"/>
-                            <constraint firstItem="e1D-FF-tZz" firstAttribute="centerX" secondItem="2c828829" secondAttribute="centerX" id="2N6-aZ-8Uk"/>
-                            <constraint firstItem="533763f3" firstAttribute="trailing" secondItem="60e95813" secondAttribute="trailing" constant="50" id="64p-yH-t0s"/>
-                            <constraint firstItem="533763f3" firstAttribute="trailing" secondItem="7gT-5W-Nss" secondAttribute="trailing" constant="84" id="6I4-ew-ZbP"/>
-                            <constraint firstItem="d3b54826" firstAttribute="leading" secondItem="533763f3" secondAttribute="leading" constant="35" id="9H5-f8-3ox"/>
-                            <constraint firstItem="7e24af2e" firstAttribute="leading" secondItem="533763f3" secondAttribute="leading" constant="24" id="ASA-aC-eQ0"/>
-                            <constraint firstItem="533763f3" firstAttribute="trailing" secondItem="e1D-FF-tZz" secondAttribute="trailing" constant="40" id="GWZ-x5-neL"/>
-                            <constraint firstItem="7gT-5W-Nss" firstAttribute="leading" secondItem="533763f3" secondAttribute="leading" constant="84" id="ILy-tM-P2F"/>
-                            <constraint firstItem="d3874c4c" firstAttribute="leading" secondItem="533763f3" secondAttribute="leading" constant="24" id="IqL-Nn-sxR"/>
-                            <constraint firstItem="224f100f" firstAttribute="top" secondItem="533763f3" secondAttribute="top" constant="15" id="PCJ-Wq-eDM"/>
-                            <constraint firstItem="60e95813" firstAttribute="top" secondItem="e1D-FF-tZz" secondAttribute="bottom" constant="50" id="Qqw-fP-PCV"/>
-                            <constraint firstItem="7e24af2e" firstAttribute="top" secondItem="e8ca7c06" secondAttribute="bottom" constant="25" id="R2S-EY-3H4"/>
-                            <constraint firstItem="e1D-FF-tZz" firstAttribute="leading" secondItem="533763f3" secondAttribute="leading" constant="40" id="TLR-xS-FNO"/>
-                            <constraint firstItem="7gT-5W-Nss" firstAttribute="centerX" secondItem="2c828829" secondAttribute="centerX" id="VcE-ib-nwK"/>
-                            <constraint firstItem="533763f3" firstAttribute="trailing" secondItem="d3874c4c" secondAttribute="trailing" constant="24" id="Voi-NE-NZs"/>
-                            <constraint firstItem="7gT-5W-Nss" firstAttribute="top" secondItem="d3874c4c" secondAttribute="bottom" constant="30" id="Ws0-wM-Yze"/>
-                            <constraint firstItem="d3b54826" firstAttribute="top" secondItem="224f100f" secondAttribute="bottom" constant="25" id="bCN-2L-1ce"/>
-                            <constraint firstItem="e8ca7c06" firstAttribute="centerX" secondItem="2c828829" secondAttribute="centerX" id="buf-cU-UVu"/>
-                            <constraint firstItem="533763f3" firstAttribute="trailing" secondItem="d3b54826" secondAttribute="trailing" constant="35" id="dh2-v4-Zk4"/>
-                            <constraint firstItem="533763f3" firstAttribute="trailing" secondItem="7e24af2e" secondAttribute="trailing" constant="24" id="fMb-lH-RBm"/>
-                            <constraint firstItem="e8ca7c06" firstAttribute="top" secondItem="d3b54826" secondAttribute="bottom" constant="25" id="h7F-7p-S3w"/>
-                            <constraint firstItem="224f100f" firstAttribute="centerX" secondItem="2c828829" secondAttribute="centerX" id="h8P-Ev-ZYi"/>
-                            <constraint firstItem="d3874c4c" firstAttribute="top" secondItem="7e24af2e" secondAttribute="bottom" constant="20" id="kRd-bz-eHv"/>
-                            <constraint firstItem="e1D-FF-tZz" firstAttribute="top" secondItem="7gT-5W-Nss" secondAttribute="bottom" constant="40" id="sP7-Yo-Nv9"/>
+                            <constraint firstItem="CF2-scroll"
+                                firstAttribute="top"
+                                secondItem="533763f3"
+                                secondAttribute="top" id="CF2-c26"/>
+                            <constraint firstItem="CF2-scroll"
+                                firstAttribute="leading"
+                                secondItem="533763f3"
+                                secondAttribute="leading" id="CF2-c27"/>
+                            <constraint firstItem="CF2-scroll"
+                                firstAttribute="trailing"
+                                secondItem="533763f3"
+                                secondAttribute="trailing" id="CF2-c28"/>
+                            <constraint firstItem="CF2-scroll"
+                                firstAttribute="bottom"
+                                secondItem="533763f3"
+                                secondAttribute="bottom" id="CF2-c29"/>
                         </constraints>
+
                     </view>
+
                     <navigationItem key="navigationItem" id="cju-qq-KN1"/>
+
                     <connections>
-                        <outlet property="txtComentario" destination="e1D-FF-tZz" id="Dob-eN-HFs"/>
-                        <outletCollection property="btnEstrellas" destination="msX-cH-484" collectionClass="NSMutableArray" id="VLj-pM-BRN"/>
-                        <outletCollection property="btnEstrellas" destination="z1l-oq-Hbd" collectionClass="NSMutableArray" id="WU3-PJ-a3d"/>
-                        <outletCollection property="btnEstrellas" destination="SUM-at-cTR" collectionClass="NSMutableArray" id="xUC-q3-zLH"/>
-                        <outletCollection property="btnEstrellas" destination="2x2-g8-CAB" collectionClass="NSMutableArray" id="aRk-nZ-zQo"/>
-                        <outletCollection property="btnEstrellas" destination="Kbq-a2-FJs" collectionClass="NSMutableArray" id="6bd-3n-4WU"/>
+
+                        <outlet property="txtComentario"
+                            destination="e1D-FF-tZz" id="Dob-eN-HFs"/>
+
+                        <outlet property="lblCalificacion"
+                            destination="CF2-ratinglabel" id="CF2-outlet01"/>
+
+                        <outletCollection property="btnEstrellas"
+                            destination="msX-cH-484"
+                            collectionClass="NSMutableArray" id="VLj-pM-BRN"/>
+
+                        <outletCollection property="btnEstrellas"
+                            destination="z1l-oq-Hbd"
+                            collectionClass="NSMutableArray" id="WU3-PJ-a3d"/>
+
+                        <outletCollection property="btnEstrellas"
+                            destination="SUM-at-cTR"
+                            collectionClass="NSMutableArray" id="xUC-q3-zLH"/>
+
+                        <outletCollection property="btnEstrellas"
+                            destination="2x2-g8-CAB"
+                            collectionClass="NSMutableArray" id="aRk-nZ-zQo"/>
+
+                        <outletCollection property="btnEstrellas"
+                            destination="Kbq-a2-FJs"
+                            collectionClass="NSMutableArray" id="6bd-3n-4WU"/>
+
                     </connections>
+
                 </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="d3b5fabc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+
+                <placeholder placeholderIdentifier="IBFirstResponder"
+                    id="d3b5fabc"
+                    userLabel="First Responder"
+                    customClass="UIResponder"
+                    sceneMemberID="firstResponder"/>
+
             </objects>
-            <point key="canvasLocation" x="2658.7786259541986" y="1438.7323943661972"/>
+
+            <point key="canvasLocation"
+                x="2658.7786259541986" y="1438.7323943661972"/>
+
         </scene>
         <!--Inicio-->
         <scene sceneID="sTb-Ur-csw">
@@ -4944,6 +5594,7 @@
         <image name="person.crop.circle.fill" catalog="system" width="128" height="128"/>
         <image name="plus" catalog="system" width="128" height="128"/>
         <image name="star" catalog="system" width="128" height="120"/>
+        <image name="star.fill" catalog="system" width="128" height="121"/>
         <image name="wrench" catalog="system" width="128" height="128"/>
         <image name="wrench.and.screwdriver.fill" catalog="system" width="128" height="122"/>
         <namedColor name="AccentColor">
