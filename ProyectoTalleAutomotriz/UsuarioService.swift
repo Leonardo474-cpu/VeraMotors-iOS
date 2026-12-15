@@ -9,7 +9,6 @@ final class UsuarioService {
     func obtenerPerfil(
         completion: @escaping (Result<Usuario, Error>) -> Void
     ) {
-
         APIService.shared.obtener(
             ruta: "/auth/me",
             completion: completion
@@ -17,11 +16,8 @@ final class UsuarioService {
     }
 
     func obtenerPerfilCliente(
-        completion: @escaping (
-            Result<PerfilCliente, Error>
-        ) -> Void
+        completion: @escaping (Result<PerfilCliente, Error>) -> Void
     ) {
-
         APIService.shared.obtener(
             ruta: "/clientes/mi-perfil",
             completion: completion
@@ -35,7 +31,6 @@ final class UsuarioService {
             Result<RespuestaCambioContrasena, Error>
         ) -> Void
     ) {
-
         let solicitud = SolicitudCambioContrasena(
             contrasena_actual: actual,
             contrasena_nueva: nueva
