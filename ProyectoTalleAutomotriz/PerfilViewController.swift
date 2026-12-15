@@ -17,162 +17,111 @@ class PerfilViewController: UIViewController {
     private var cargandoPerfil = false
 
     override func viewDidLoad() {
-
         super.viewDidLoad()
-
         mostrarPerfilBasico()
     }
 
     override func viewWillAppear(_ animated: Bool) {
-
         super.viewWillAppear(animated)
-
         cargarPerfil()
     }
 
-    private func mostrarPerfilBasico() {
+    // MARK: - Perfil
 
+    private func mostrarPerfilBasico() {
         let usuario = Sesion.shared.usuario
 
-        lblCuenta.text =
-            usuario?.nombre ?? "Mi cuenta"
-
-        lblNombre.text =
-            usuario?.nombre ?? "No disponible"
-
-        lblCorreo.text =
-            usuario?.email ?? "No disponible"
+        lblCuenta.text = usuario?.nombre ?? "Mi cuenta"
+        lblNombre.text = usuario?.nombre ?? "No disponible"
+        lblCorreo.text = usuario?.email ?? "No disponible"
 
         lblNombreTitulo.text = "Nombre completo"
-
         lblTipoPersona.text = "Cuenta de cliente"
-
         lblDocumento.text = "No disponible"
-
         lblTelefono.text = "No disponible"
-
         lblDireccion.text = "No disponible"
 
         lblEstadoPerfil.isHidden = true
     }
 
-    @IBAction func btnActualizarDatos(
-        _ sender: UIButton
-    ) {
-
+    @IBAction func btnActualizarDatos(_ sender: UIButton) {
         cargarPerfil()
     }
 
     private func cargarPerfil() {
-
-        if cargandoPerfil || cambiandoContrasena {
+        guard !cargandoPerfil,
+              !cambiandoContrasena,
+              Sesion.shared.usuario != nil else {
             return
         }
 
-        guard Sesion.shared.usuario != nil else {
-            return
-        }
+        cambiarCargaPerfil(true)
 
-        cargandoPerfil = true
+        mostrarEstadoPerfil(
+            "Consultando información de tu cuenta...",
+            color: .systemGray
+        )
 
-        btnActualizarPerfil.isEnabled = false
+        let identificador = Sesion.shared.identificador
 
-        btnActualizarPerfil.configuration?
-            .showsActivityIndicator = true
+        UsuarioService.shared.obtenerPerfilCliente { [weak self] resultado in
+            guard let self else { return }
 
-        lblEstadoPerfil.isHidden = false
+            self.cambiarCargaPerfil(false)
 
-        lblEstadoPerfil.text =
-            "Consultando información de tu cuenta..."
-
-        lblEstadoPerfil.textColor = .systemGray
-
-        let identificador =
-            Sesion.shared.identificador
-
-        UsuarioService.shared.obtenerPerfilCliente {
-            [weak self] resultado in
-
-            guard let self else {
-                return
-            }
-
-            self.cargandoPerfil = false
-
-            self.btnActualizarPerfil.isEnabled = true
-
-            self.btnActualizarPerfil.configuration?
-                .showsActivityIndicator = false
-
-            guard identificador ==
-                Sesion.shared.identificador else {
-
+            guard identificador == Sesion.shared.identificador else {
                 return
             }
 
             switch resultado {
-
             case .success(let perfil):
-
                 self.mostrarPerfilCliente(perfil)
 
             case .failure(let error):
-
                 self.mostrarPerfilBasico()
 
-                self.lblEstadoPerfil.isHidden = false
-
-                self.lblEstadoPerfil.text =
-                    error.localizedDescription
-
-                self.lblEstadoPerfil.textColor =
-                    .systemRed
+                self.mostrarEstadoPerfil(
+                    error.localizedDescription,
+                    color: .systemRed
+                )
             }
         }
     }
 
-    private func mostrarPerfilCliente(
-        _ perfil: PerfilCliente
-    ) {
+    private func cambiarCargaPerfil(_ estado: Bool) {
+        cargandoPerfil = estado
+        btnActualizarPerfil.isEnabled = !estado
+        btnActualizarPerfil.configuration?.showsActivityIndicator = estado
+    }
 
-        lblCuenta.text =
-            perfil.nombre_razon_social
+    private func mostrarEstadoPerfil(_ mensaje: String, color: UIColor) {
+        lblEstadoPerfil.isHidden = false
+        lblEstadoPerfil.text = mensaje
+        lblEstadoPerfil.textColor = color
+    }
 
-        lblNombre.text =
-            perfil.nombre_razon_social
+    private func mostrarPerfilCliente(_ perfil: PerfilCliente) {
+        lblCuenta.text = perfil.nombre_razon_social
+        lblNombre.text = perfil.nombre_razon_social
 
-        lblTipoPersona.text =
-            perfil.tipoPersonaTexto
+        lblTipoPersona.text = perfil.tipoPersonaTexto
+        lblDocumento.text = perfil.documento_identidad
 
-        lblDocumento.text =
-            perfil.documento_identidad
+        lblCorreo.text = perfil.email ?? "No registrado"
+        lblTelefono.text = perfil.telefono ?? "No registrado"
+        lblDireccion.text = perfil.direccion_ubigeo ?? "No registrada"
 
-        lblCorreo.text =
-            perfil.email ?? "No registrado"
-
-        lblTelefono.text =
-            perfil.telefono ?? "No registrado"
-
-        lblDireccion.text =
-            perfil.direccion_ubigeo ?? "No registrada"
-
-        if perfil.tipo_persona == "JURIDICA" {
-
-            lblNombreTitulo.text = "Razón social"
-
-        } else {
-
-            lblNombreTitulo.text = "Nombre completo"
-        }
+        lblNombreTitulo.text = perfil.tipo_persona == "JURIDICA"
+            ? "Razón social"
+            : "Nombre completo"
 
         lblEstadoPerfil.isHidden = true
     }
 
-    @IBAction func btnCerrarSesion(_ sender: UIButton) {
+    // MARK: - Cerrar sesión
 
-        if cambiandoContrasena {
-            return
-        }
+    @IBAction func btnCerrarSesion(_ sender: UIButton) {
+        guard !cambiandoContrasena else { return }
 
         let alerta = UIAlertController(
             title: "Cerrar sesión",
@@ -196,21 +145,17 @@ class PerfilViewController: UIViewController {
     }
 
     private func cerrarSesion() {
-
         guard AuthService.shared.authDisponible else {
             Sesion.shared.usuario = nil
             volverAlLogin()
             return
         }
 
-        AuthService.shared.cerrarSesion {
-            [weak self] resultado in
-
+        AuthService.shared.cerrarSesion { [weak self] resultado in
             DispatchQueue.main.async {
                 guard let self else { return }
 
                 switch resultado {
-
                 case .success:
                     Sesion.shared.usuario = nil
                     self.volverAlLogin()
@@ -226,95 +171,79 @@ class PerfilViewController: UIViewController {
     }
 
     private func volverAlLogin() {
-
-        view.window?.rootViewController?.dismiss(
-            animated: true
-        )
+        view.window?.rootViewController?.dismiss(animated: true)
     }
 
     // MARK: - Cambio de contraseña
 
-    @IBAction func btnCambiarContrasena(
-        _ sender: UIButton
-    ) {
-
-        if cambiandoContrasena {
-            return
-        }
+    @IBAction func btnCambiarContrasena(_ sender: UIButton) {
+        guard !cambiandoContrasena else { return }
 
         mostrarFormularioContrasena()
     }
 
     private func mostrarFormularioContrasena() {
-
         let alerta = UIAlertController(
             title: "Cambiar contraseña",
-            message: """
-            Ingresa tu contraseña actual y una nueva contraseña de al menos 6 caracteres.
-            """,
+            message: "Ingresa tu contraseña actual y una nueva contraseña de al menos 6 caracteres.",
             preferredStyle: .alert
         )
 
-        alerta.addTextField { campo in
-
-            campo.placeholder = "Contraseña actual"
-            campo.isSecureTextEntry = true
-            campo.textContentType = .password
-            campo.autocorrectionType = .no
-            campo.autocapitalizationType = .none
-        }
-
-        alerta.addTextField { campo in
-
-            campo.placeholder = "Nueva contraseña"
-            campo.isSecureTextEntry = true
-            campo.textContentType = .newPassword
-            campo.autocorrectionType = .no
-            campo.autocapitalizationType = .none
-        }
-
-        alerta.addTextField { campo in
-
-            campo.placeholder = "Confirmar contraseña"
-            campo.isSecureTextEntry = true
-            campo.textContentType = .newPassword
-            campo.autocorrectionType = .no
-            campo.autocapitalizationType = .none
-        }
-
-        alerta.addAction(
-            UIAlertAction(
-                title: "Cancelar",
-                style: .cancel
-            )
+        agregarCampoContrasena(
+            a: alerta,
+            placeholder: "Contraseña actual",
+            tipo: .password
         )
 
-        alerta.addAction(
-            UIAlertAction(
-                title: "Guardar",
-                style: .default
-            ) { [weak self, weak alerta] _ in
+        agregarCampoContrasena(
+            a: alerta,
+            placeholder: "Nueva contraseña",
+            tipo: .newPassword
+        )
 
-                guard let self,
-                      let campos = alerta?.textFields,
-                      campos.count == 3 else {
+        agregarCampoContrasena(
+            a: alerta,
+            placeholder: "Confirmar contraseña",
+            tipo: .newPassword
+        )
 
-                    return
-                }
+        alerta.addAction(UIAlertAction(
+            title: "Cancelar",
+            style: .cancel
+        ))
 
-                let actual = campos[0].text ?? ""
-                let nueva = campos[1].text ?? ""
-                let confirmacion = campos[2].text ?? ""
-
-                self.validarContrasena(
-                    actual: actual,
-                    nueva: nueva,
-                    confirmacion: confirmacion
-                )
+        alerta.addAction(UIAlertAction(
+            title: "Guardar",
+            style: .default
+        ) { [weak self, weak alerta] _ in
+            guard let self,
+                  let campos = alerta?.textFields,
+                  campos.count == 3 else {
+                return
             }
-        )
+
+            self.validarContrasena(
+                actual: campos[0].text ?? "",
+                nueva: campos[1].text ?? "",
+                confirmacion: campos[2].text ?? ""
+            )
+        })
 
         present(alerta, animated: true)
+    }
+
+    private func agregarCampoContrasena(
+        a alerta: UIAlertController,
+        placeholder: String,
+        tipo: UITextContentType
+    ) {
+        alerta.addTextField { campo in
+            campo.placeholder = placeholder
+            campo.isSecureTextEntry = true
+            campo.textContentType = tipo
+            campo.autocorrectionType = .no
+            campo.autocapitalizationType = .none
+        }
     }
 
     private func validarContrasena(
@@ -322,128 +251,87 @@ class PerfilViewController: UIViewController {
         nueva: String,
         confirmacion: String
     ) {
+        let error = errorContrasena(
+            actual: actual,
+            nueva: nueva,
+            confirmacion: confirmacion
+        )
 
-        if actual.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        ).isEmpty {
-
-            mostrarErrorContrasena(
-                "Ingresa tu contraseña actual."
-            )
-
+        if let error {
+            mostrarErrorContrasena(error)
             return
+        }
+
+        cambiarContrasena(actual: actual, nueva: nueva)
+    }
+
+    private func errorContrasena(
+        actual: String,
+        nueva: String,
+        confirmacion: String
+    ) -> String? {
+        if actual.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "Ingresa tu contraseña actual."
         }
 
         if actual.unicodeScalars.count > 4096 {
-
-            mostrarErrorContrasena(
-                "La contraseña actual no puede superar los 4096 caracteres."
-            )
-
-            return
+            return "La contraseña actual no puede superar los 4096 caracteres."
         }
 
         if nueva.isEmpty || confirmacion.isEmpty {
-
-            mostrarErrorContrasena(
-                "Completa todos los campos."
-            )
-
-            return
+            return "Completa todos los campos."
         }
 
-        if nueva.unicodeScalars.count < 6 ||
-           nueva.unicodeScalars.count > 128 {
-
-            mostrarErrorContrasena(
-                "La contraseña debe tener entre 6 y 128 caracteres."
-            )
-
-            return
+        if !(6...128).contains(nueva.unicodeScalars.count) {
+            return "La contraseña debe tener entre 6 y 128 caracteres."
         }
 
-        if nueva.trimmingCharacters(
-            in: .whitespacesAndNewlines
-        ).isEmpty {
-
-            mostrarErrorContrasena(
-                "La contraseña no puede contener únicamente espacios."
-            )
-
-            return
+        if nueva.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return "La contraseña no puede contener únicamente espacios."
         }
 
         if nueva.utf8.elementsEqual(actual.utf8) {
-
-            mostrarErrorContrasena(
-                "La nueva contraseña debe ser diferente de la actual."
-            )
-
-            return
+            return "La nueva contraseña debe ser diferente de la actual."
         }
 
         if !nueva.utf8.elementsEqual(confirmacion.utf8) {
-
-            mostrarErrorContrasena(
-                "Las contraseñas nuevas no coinciden."
-            )
-
-            return
+            return "Las contraseñas nuevas no coinciden."
         }
 
-        cambiarContrasena(
-            actual: actual,
-            nueva: nueva
-        )
+        return nil
     }
 
-    private func mostrarErrorContrasena(
-        _ mensaje: String
-    ) {
-
+    private func mostrarErrorContrasena(_ mensaje: String) {
         let alerta = UIAlertController(
             title: "Revisa tu contraseña",
             message: mensaje,
             preferredStyle: .alert
         )
 
-        alerta.addAction(
-            UIAlertAction(
-                title: "Cancelar",
-                style: .cancel
-            )
-        )
+        alerta.addAction(UIAlertAction(
+            title: "Cancelar",
+            style: .cancel
+        ))
 
-        alerta.addAction(
-            UIAlertAction(
-                title: "Volver a intentar",
-                style: .default
-            ) { [weak self] _ in
-
-                self?.mostrarFormularioContrasena()
-            }
-        )
+        alerta.addAction(UIAlertAction(
+            title: "Volver a intentar",
+            style: .default
+        ) { [weak self] _ in
+            self?.mostrarFormularioContrasena()
+        })
 
         present(alerta, animated: true)
     }
 
-    private func cambiarContrasena(
-        actual: String,
-        nueva: String
-    ) {
-
-        if cambiandoContrasena {
-            return
-        }
-
-        guard Sesion.shared.usuario != nil else {
+    private func cambiarContrasena(actual: String, nueva: String) {
+        guard !cambiandoContrasena,
+              Sesion.shared.usuario != nil else {
             return
         }
 
         cambiandoContrasena = true
 
-        let identificador =
-            Sesion.shared.identificador
+        let identificador = Sesion.shared.identificador
 
         let carga = UIAlertController(
             title: "Actualizando contraseña",
@@ -452,8 +340,11 @@ class PerfilViewController: UIViewController {
         )
 
         present(carga, animated: true) { [weak self] in
+            guard let self else { return }
 
-            guard let self else {
+            guard identificador == Sesion.shared.identificador else {
+                self.cambiandoContrasena = false
+                carga.dismiss(animated: true)
                 return
             }
 
@@ -461,70 +352,46 @@ class PerfilViewController: UIViewController {
                 actual: actual,
                 nueva: nueva
             ) { [weak self] resultado in
-
-                guard let self else {
-                    return
-                }
+                guard let self else { return }
 
                 carga.dismiss(animated: true) {
-
                     self.cambiandoContrasena = false
 
-                    guard identificador ==
-                        Sesion.shared.identificador,
-                        self.viewIfLoaded?.window != nil else {
-
+                    guard identificador == Sesion.shared.identificador,
+                          self.viewIfLoaded?.window != nil else {
                         return
                     }
 
                     switch resultado {
-
                     case .success(let respuesta):
-
-                        self.mostrarCambioExitoso(
-                            respuesta
-                        )
+                        self.mostrarCambioExitoso(respuesta)
 
                     case .failure(let error):
-
-                        self.procesarErrorContrasena(
-                            error
-                        )
+                        self.procesarErrorContrasena(error)
                     }
                 }
             }
         }
     }
 
-    private func procesarErrorContrasena(
-        _ error: Error
-    ) {
-
+    private func procesarErrorContrasena(_ error: Error) {
         if let errorAPI = error as? APIError,
            case .sesionInvalida = errorAPI {
-
             return
         }
 
-        mostrarErrorContrasena(
-            error.localizedDescription
-        )
+        mostrarErrorContrasena(error.localizedDescription)
     }
 
     private func mostrarCambioExitoso(
         _ respuesta: RespuestaCambioContrasena
     ) {
-
-        let identificador =
-            Sesion.shared.identificador
+        let identificador = Sesion.shared.identificador
 
         var mensaje = respuesta.mensaje
 
         if respuesta.requiere_nuevo_login {
-
-            mensaje +=
-                "\n\nInicia sesión nuevamente con tu nueva contraseña."
-
+            mensaje += "\n\nInicia sesión nuevamente con tu nueva contraseña."
             cambiandoContrasena = true
         }
 
@@ -534,39 +401,32 @@ class PerfilViewController: UIViewController {
             preferredStyle: .alert
         )
 
-        alerta.addAction(
-            UIAlertAction(
-                title: "Aceptar",
-                style: .default
-            ) { [weak self] _ in
-
-                guard let self,
-                      identificador ==
-                        Sesion.shared.identificador else {
-
-                    return
-                }
-
-                if respuesta.requiere_nuevo_login {
-
-                    self.cerrarSesionPorCambio()
-                }
+        alerta.addAction(UIAlertAction(
+            title: "Aceptar",
+            style: .default
+        ) { [weak self] _ in
+            guard let self,
+                  identificador == Sesion.shared.identificador else {
+                return
             }
-        )
+
+            if respuesta.requiere_nuevo_login {
+                self.cerrarSesionPorCambio()
+            }
+        })
 
         present(alerta, animated: true)
     }
 
     private func cerrarSesionPorCambio() {
-
         Sesion.shared.usuario = nil
 
-        AuthService.shared.cerrarSesion {
-            [weak self] _ in
-
+        AuthService.shared.cerrarSesion { [weak self] _ in
             DispatchQueue.main.async {
+                guard let self else { return }
 
-                self?.volverAlLogin()
+                self.cambiandoContrasena = false
+                self.volverAlLogin()
             }
         }
     }
