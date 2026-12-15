@@ -1,139 +1,94 @@
 import UIKit
 
 class AvisosViewController: UIViewController,
-    UITableViewDelegate,
-    UITableViewDataSource {
+    UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var tblAvisos: UITableView!
     @IBOutlet weak var lblResumen: UILabel!
     @IBOutlet weak var vistaVacia: UIView!
-
     @IBOutlet weak var lblTituloVacio: UILabel!
     @IBOutlet weak var lblMensajeVacio: UILabel!
-
     @IBOutlet weak var filtroAvisos: UISegmentedControl!
     @IBOutlet weak var btnActualizar: UIButton!
 
     private var avisos: [Notificacion] = []
-
     private var avisosVisibles: [Notificacion] = []
 
     private var cargando = false
-
     private var consultandoDetalle = false
 
     override func viewDidLoad() {
-
         super.viewDidLoad()
 
         tblAvisos.delegate = self
         tblAvisos.dataSource = self
-
-        tblAvisos.rowHeight =
-            UITableView.automaticDimension
-
+        tblAvisos.rowHeight = UITableView.automaticDimension
         tblAvisos.estimatedRowHeight = 90
 
         filtroAvisos.selectedSegmentIndex = 0
 
         let refresh = UIRefreshControl()
-
         refresh.addTarget(
             self,
             action: #selector(cargarAvisos),
             for: .valueChanged
         )
-
         tblAvisos.refreshControl = refresh
     }
 
     override func viewWillAppear(_ animated: Bool) {
-
         super.viewWillAppear(animated)
-
         cargarAvisos()
     }
 
     // MARK: - Consulta
 
-    @IBAction func btnActualizarAvisos(
-        _ sender: UIButton
-    ) {
-
+    @IBAction func btnActualizarAvisos(_ sender: UIButton) {
         cargarAvisos()
     }
 
     @objc private func cargarAvisos() {
-
-        if cargando || consultandoDetalle {
-
-            tblAvisos.refreshControl?
-                .endRefreshing()
-
-            return
-        }
-
-        guard Sesion.shared.usuario != nil else {
-
-            tblAvisos.refreshControl?
-                .endRefreshing()
-
+        guard !cargando,
+              !consultandoDetalle,
+              Sesion.shared.usuario != nil else {
+            tblAvisos.refreshControl?.endRefreshing()
             return
         }
 
         cambiarCarga(true)
 
         avisos.removeAll()
-
         avisosVisibles.removeAll()
-
         tblAvisos.reloadData()
 
         tabBarItem.badgeValue = nil
-
-        lblResumen.text =
-            "Consultando notificaciones..."
+        lblResumen.text = "Consultando notificaciones..."
 
         mostrarMensaje(
             titulo: "Consultando avisos",
             mensaje: "Obteniendo tus notificaciones..."
         )
 
-        let identificador =
-            Sesion.shared.identificador
+        let identificador = Sesion.shared.identificador
 
-        NotificacionService.shared.obtenerNotificaciones {
-            [weak self] resultado in
-
-            guard let self else {
-                return
-            }
+        NotificacionService.shared.obtenerNotificaciones { [weak self] resultado in
+            guard let self else { return }
 
             self.cambiarCarga(false)
+            self.tblAvisos.refreshControl?.endRefreshing()
 
-            self.tblAvisos.refreshControl?
-                .endRefreshing()
-
-            guard identificador ==
-                Sesion.shared.identificador else {
-
+            guard identificador == Sesion.shared.identificador else {
                 return
             }
 
             switch resultado {
-
             case .success(let avisos):
-
                 self.avisos = avisos
-
                 self.actualizarResumen()
-
                 self.aplicarFiltro()
 
             case .failure(let error):
-
-                self.lblResumen.text =
-                    "Consulta no disponible"
+                self.lblResumen.text = "Consulta no disponible"
 
                 self.mostrarMensaje(
                     titulo: "No se pudieron cargar los avisos",
@@ -144,66 +99,47 @@ class AvisosViewController: UIViewController,
     }
 
     private func cambiarCarga(_ estado: Bool) {
-
         cargando = estado
+        btnActualizar.configuration?.showsActivityIndicator = estado
+        actualizarControles()
+    }
 
-        btnActualizar.isEnabled =
-            !estado && !consultandoDetalle
+    private func actualizarControles() {
+        let habilitados = !cargando && !consultandoDetalle
 
-        filtroAvisos.isEnabled =
-            !estado && !consultandoDetalle
-
-        btnActualizar.configuration?
-            .showsActivityIndicator = estado
+        btnActualizar.isEnabled = habilitados
+        filtroAvisos.isEnabled = habilitados
     }
 
     // MARK: - Filtros
 
-    @IBAction func cambiarFiltro(
-        _ sender: UISegmentedControl
-    ) {
-
-        if cargando || consultandoDetalle {
-            return
-        }
+    @IBAction func cambiarFiltro(_ sender: UISegmentedControl) {
+        guard !cargando, !consultandoDetalle else { return }
 
         aplicarFiltro()
     }
 
     private func aplicarFiltro() {
+        let soloNoLeidas = filtroAvisos.selectedSegmentIndex == 1
 
-        if filtroAvisos.selectedSegmentIndex == 1 {
-
-            avisosVisibles = avisos.filter {
-                !$0.leida
-            }
-
-        } else {
-
-            avisosVisibles = avisos
-        }
+        avisosVisibles = soloNoLeidas
+            ? avisos.filter { !$0.leida }
+            : avisos
 
         if avisosVisibles.isEmpty {
-
-            if filtroAvisos.selectedSegmentIndex == 1 {
-
+            if soloNoLeidas {
                 mostrarMensaje(
                     titulo: "Estás al día",
                     mensaje: "No tienes notificaciones pendientes de lectura."
                 )
-
             } else {
-
                 mostrarMensaje(
                     titulo: "Sin notificaciones",
                     mensaje: "Aquí aparecerán las novedades de tus servicios y reclamos."
                 )
             }
-
         } else {
-
             vistaVacia.isHidden = true
-
             tblAvisos.isHidden = false
         }
 
@@ -211,47 +147,28 @@ class AvisosViewController: UIViewController,
     }
 
     private func actualizarResumen() {
-
-        let pendientes = avisos.filter {
-            !$0.leida
-        }.count
+        let pendientes = avisos.filter { !$0.leida }.count
 
         if pendientes == 0 {
-
             lblResumen.text = "Estás al día"
-
             tabBarItem.badgeValue = nil
-
-        } else if pendientes == 1 {
-
-            lblResumen.text =
-                "1 notificación sin leer"
-
-            tabBarItem.badgeValue = "1"
-
-        } else {
-
-            lblResumen.text =
-                "\(pendientes) notificaciones sin leer"
-
-            tabBarItem.badgeValue =
-                pendientes > 99
-                    ? "99+"
-                    : "\(pendientes)"
+            return
         }
+
+        lblResumen.text = pendientes == 1
+            ? "1 notificación sin leer"
+            : "\(pendientes) notificaciones sin leer"
+
+        tabBarItem.badgeValue = pendientes > 99
+            ? "99+"
+            : "\(pendientes)"
     }
 
-    private func mostrarMensaje(
-        titulo: String,
-        mensaje: String
-    ) {
-
+    private func mostrarMensaje(titulo: String, mensaje: String) {
         vistaVacia.isHidden = false
-
         tblAvisos.isHidden = true
 
         lblTituloVacio.text = titulo
-
         lblMensajeVacio.text = mensaje
     }
 
@@ -261,7 +178,6 @@ class AvisosViewController: UIViewController,
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-
         return avisosVisibles.count
     }
 
@@ -269,7 +185,6 @@ class AvisosViewController: UIViewController,
         _ tableView: UITableView,
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
-
         let cell = tableView.dequeueReusableCell(
             withIdentifier: "AvisoCell",
             for: indexPath
@@ -277,45 +192,31 @@ class AvisosViewController: UIViewController,
 
         let aviso = avisosVisibles[indexPath.row]
 
-        cell.textLabel?.text =
-            aviso.titulo
-
+        cell.textLabel?.text = aviso.titulo
         cell.textLabel?.numberOfLines = 0
 
-        cell.textLabel?.font =
-            aviso.leida
-                ? .systemFont(ofSize: 16)
-                : .boldSystemFont(ofSize: 16)
+        cell.textLabel?.font = aviso.leida
+            ? .systemFont(ofSize: 16)
+            : .boldSystemFont(ofSize: 16)
 
-        cell.detailTextLabel?.text =
-            "\(aviso.mensaje)\n\(aviso.fechaTexto)"
-
+        cell.detailTextLabel?.text = "\(aviso.mensaje)\n\(aviso.fechaTexto)"
         cell.detailTextLabel?.numberOfLines = 3
+        cell.detailTextLabel?.font = .systemFont(ofSize: 14)
+        cell.detailTextLabel?.textColor = .secondaryLabel
 
-        cell.detailTextLabel?.font =
-            .systemFont(ofSize: 14)
+        cell.imageView?.image = UIImage(systemName: aviso.icono)
+        cell.imageView?.tintColor = aviso.colorIcono
 
-        cell.detailTextLabel?.textColor =
-            .secondaryLabel
+        cell.backgroundColor = aviso.leida
+            ? .systemBackground
+            : UIColor(
+                red: 236.0 / 255,
+                green: 242.0 / 255,
+                blue: 249.0 / 255,
+                alpha: 1
+            )
 
-        cell.imageView?.image =
-            UIImage(systemName: aviso.icono)
-
-        cell.imageView?.tintColor =
-            aviso.colorIcono
-
-        cell.backgroundColor =
-            aviso.leida
-                ? .systemBackground
-                : UIColor(
-                    red: 236.0 / 255,
-                    green: 242.0 / 255,
-                    blue: 249.0 / 255,
-                    alpha: 1
-                )
-
-        cell.accessoryType =
-            .disclosureIndicator
+        cell.accessoryType = .disclosureIndicator
 
         return cell
     }
@@ -326,66 +227,38 @@ class AvisosViewController: UIViewController,
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
+        tableView.deselectRow(at: indexPath, animated: true)
 
-        tableView.deselectRow(
-            at: indexPath,
-            animated: true
-        )
+        guard !cargando, !consultandoDetalle else { return }
 
-        if cargando || consultandoDetalle {
-            return
-        }
-
-        let aviso = avisosVisibles[indexPath.row]
-
-        consultarDetalle(id: aviso.id)
+        consultarDetalle(id: avisosVisibles[indexPath.row].id)
     }
 
-    private func consultarDetalle(
-        id: String
-    ) {
-
+    private func consultarDetalle(id: String) {
         consultandoDetalle = true
+        actualizarControles()
 
-        btnActualizar.isEnabled = false
+        let identificador = Sesion.shared.identificador
 
-        filtroAvisos.isEnabled = false
-
-        let identificador =
-            Sesion.shared.identificador
-
-        NotificacionService.shared.obtenerDetalle(
-            id: id
-        ) { [weak self] resultado in
-
+        NotificacionService.shared.obtenerDetalle(id: id) { [weak self] resultado in
             guard let self,
-                  identificador ==
-                    Sesion.shared.identificador else {
-
+                  identificador == Sesion.shared.identificador else {
                 return
             }
 
             switch resultado {
-
             case .success(let aviso):
-
                 self.actualizarAviso(aviso)
 
-                if self.viewIfLoaded?.window == nil {
-
+                guard self.viewIfLoaded?.window != nil else {
                     self.finalizarConsulta()
-
                     return
                 }
 
                 if aviso.leida {
-
                     self.finalizarConsulta()
-
                     self.mostrarDetalle(aviso)
-
                 } else {
-
                     self.marcarComoLeida(
                         aviso,
                         identificador: identificador
@@ -393,11 +266,9 @@ class AvisosViewController: UIViewController,
                 }
 
             case .failure(let error):
-
                 self.finalizarConsulta()
 
                 if self.viewIfLoaded?.window != nil {
-
                     self.mostrarAlerta(
                         titulo: "No se pudo consultar",
                         mensaje: error.localizedDescription
@@ -411,35 +282,24 @@ class AvisosViewController: UIViewController,
         _ aviso: Notificacion,
         identificador: UUID
     ) {
-
-        NotificacionService.shared.marcarLeida(
-            id: aviso.id
-        ) { [weak self] resultado in
-
+        NotificacionService.shared.marcarLeida(id: aviso.id) { [weak self] resultado in
             guard let self,
-                  identificador ==
-                    Sesion.shared.identificador else {
-
+                  identificador == Sesion.shared.identificador else {
                 return
             }
 
             self.finalizarConsulta()
 
             switch resultado {
-
             case .success(let actualizado):
-
                 self.actualizarAviso(actualizado)
 
                 if self.viewIfLoaded?.window != nil {
-
                     self.mostrarDetalle(actualizado)
                 }
 
             case .failure:
-
                 if self.viewIfLoaded?.window != nil {
-
                     self.mostrarDetalle(
                         aviso,
                         advertencia: "No se pudo confirmar la lectura de esta notificación."
@@ -450,27 +310,18 @@ class AvisosViewController: UIViewController,
     }
 
     private func finalizarConsulta() {
-
         consultandoDetalle = false
-
-        btnActualizar.isEnabled = !cargando
-
-        filtroAvisos.isEnabled = !cargando
+        actualizarControles()
     }
 
-    private func actualizarAviso(
-        _ aviso: Notificacion
-    ) {
-
-        if let indice = avisos.firstIndex(
-            where: { $0.id == aviso.id }
-        ) {
-
+    private func actualizarAviso(_ aviso: Notificacion) {
+        if let indice = avisos.firstIndex(where: {
+            $0.id == aviso.id
+        }) {
             avisos[indice] = aviso
         }
 
         actualizarResumen()
-
         aplicarFiltro()
     }
 
@@ -478,7 +329,6 @@ class AvisosViewController: UIViewController,
         _ aviso: Notificacion,
         advertencia: String? = nil
     ) {
-
         var mensaje = """
         \(aviso.mensaje)
 
@@ -486,15 +336,11 @@ class AvisosViewController: UIViewController,
         """
 
         if let fecha = aviso.fecha_lectura {
-
-            mensaje +=
-                "\nLeída: \(FechaAPI.mostrar(fecha))"
+            mensaje += "\nLeída: \(FechaAPI.mostrar(fecha))"
         }
 
         if let advertencia {
-
-            mensaje +=
-                "\n\n\(advertencia)"
+            mensaje += "\n\n\(advertencia)"
         }
 
         let alerta = UIAlertController(
@@ -503,12 +349,10 @@ class AvisosViewController: UIViewController,
             preferredStyle: .alert
         )
 
-        alerta.addAction(
-            UIAlertAction(
-                title: "Cerrar",
-                style: .default
-            )
-        )
+        alerta.addAction(UIAlertAction(
+            title: "Cerrar",
+            style: .default
+        ))
 
         present(alerta, animated: true)
     }
