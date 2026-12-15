@@ -15,37 +15,9 @@
 			isa = PBXBuildFile;
 			productRef = F10000000000000000000004 /* FirebaseAuth */;
 		};
-		8469605030CB421F00D81BE3 /* UIViewController+CoreData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8469604F30CB421F00D81BE3 /* UIViewController+CoreData.swift */; };
-		8469605230CB428A00D81BE3 /* Entidades+Extensiones.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8469605130CB428A00D81BE3 /* Entidades+Extensiones.swift */; };
-		84AA5C5F30C993660021A779 /* CitaEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5330C993660021A779 /* CitaEntity+CoreDataClass.swift */; };
-		84AA5C6130C993660021A779 /* VehiculoEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5E30C993660021A779 /* VehiculoEntity+CoreDataProperties.swift */; };
-		84AA5C6230C993660021A779 /* NotificacionEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5830C993660021A779 /* NotificacionEntity+CoreDataProperties.swift */; };
-		84AA5C6430C993660021A779 /* OrdenServicioEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5930C993660021A779 /* OrdenServicioEntity+CoreDataClass.swift */; };
-		84AA5C6530C993660021A779 /* CitaEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5430C993660021A779 /* CitaEntity+CoreDataProperties.swift */; };
-		84AA5C6630C993660021A779 /* OrdenServicioEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5A30C993660021A779 /* OrdenServicioEntity+CoreDataProperties.swift */; };
-		84AA5C6730C993660021A779 /* ReclamoEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5B30C993660021A779 /* ReclamoEntity+CoreDataClass.swift */; };
-		84AA5C6830C993660021A779 /* ReclamoEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5C30C993660021A779 /* ReclamoEntity+CoreDataProperties.swift */; };
-		84AA5C6930C993660021A779 /* VehiculoEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5D30C993660021A779 /* VehiculoEntity+CoreDataClass.swift */; };
-		84AA5C6A30C993660021A779 /* NotificacionEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C5730C993660021A779 /* NotificacionEntity+CoreDataClass.swift */; };
-		84AA5C8230C99C6D0021A779 /* CalificacionEntity+CoreDataProperties.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C8130C99C6D0021A779 /* CalificacionEntity+CoreDataProperties.swift */; };
-		84AA5C8330C99C6D0021A779 /* CalificacionEntity+CoreDataClass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AA5C8030C99C6D0021A779 /* CalificacionEntity+CoreDataClass.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		8469604F30CB421F00D81BE3 /* UIViewController+CoreData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIViewController+CoreData.swift"; sourceTree = "<group>"; };
-		8469605130CB428A00D81BE3 /* Entidades+Extensiones.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Entidades+Extensiones.swift"; sourceTree = "<group>"; };
-		84AA5C5330C993660021A779 /* CitaEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CitaEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
-		84AA5C5430C993660021A779 /* CitaEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CitaEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		84AA5C5730C993660021A779 /* NotificacionEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificacionEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
-		84AA5C5830C993660021A779 /* NotificacionEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NotificacionEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		84AA5C5930C993660021A779 /* OrdenServicioEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrdenServicioEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
-		84AA5C5A30C993660021A779 /* OrdenServicioEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OrdenServicioEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		84AA5C5B30C993660021A779 /* ReclamoEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReclamoEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
-		84AA5C5C30C993660021A779 /* ReclamoEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ReclamoEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		84AA5C5D30C993660021A779 /* VehiculoEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VehiculoEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
-		84AA5C5E30C993660021A779 /* VehiculoEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "VehiculoEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
-		84AA5C8030C99C6D0021A779 /* CalificacionEntity+CoreDataClass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CalificacionEntity+CoreDataClass.swift"; sourceTree = "<group>"; };
-		84AA5C8130C99C6D0021A779 /* CalificacionEntity+CoreDataProperties.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CalificacionEntity+CoreDataProperties.swift"; sourceTree = "<group>"; };
 		AEEF8E9230B7ABC400285C04 /* ProyectoTalleAutomotriz.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ProyectoTalleAutomotriz.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -86,20 +58,6 @@
 		AEEF8E8930B7ABC400285C04 = {
 			isa = PBXGroup;
 			children = (
-				8469605130CB428A00D81BE3 /* Entidades+Extensiones.swift */,
-				8469604F30CB421F00D81BE3 /* UIViewController+CoreData.swift */,
-				84AA5C8030C99C6D0021A779 /* CalificacionEntity+CoreDataClass.swift */,
-				84AA5C8130C99C6D0021A779 /* CalificacionEntity+CoreDataProperties.swift */,
-				84AA5C5330C993660021A779 /* CitaEntity+CoreDataClass.swift */,
-				84AA5C5430C993660021A779 /* CitaEntity+CoreDataProperties.swift */,
-				84AA5C5730C993660021A779 /* NotificacionEntity+CoreDataClass.swift */,
-				84AA5C5830C993660021A779 /* NotificacionEntity+CoreDataProperties.swift */,
-				84AA5C5930C993660021A779 /* OrdenServicioEntity+CoreDataClass.swift */,
-				84AA5C5A30C993660021A779 /* OrdenServicioEntity+CoreDataProperties.swift */,
-				84AA5C5B30C993660021A779 /* ReclamoEntity+CoreDataClass.swift */,
-				84AA5C5C30C993660021A779 /* ReclamoEntity+CoreDataProperties.swift */,
-				84AA5C5D30C993660021A779 /* VehiculoEntity+CoreDataClass.swift */,
-				84AA5C5E30C993660021A779 /* VehiculoEntity+CoreDataProperties.swift */,
 				AEEF8E9430B7ABC400285C04 /* ProyectoTalleAutomotriz */,
 				AEEF8E9330B7ABC400285C04 /* Products */,
 			);
@@ -192,20 +150,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8469605230CB428A00D81BE3 /* Entidades+Extensiones.swift in Sources */,
-				8469605030CB421F00D81BE3 /* UIViewController+CoreData.swift in Sources */,
-				84AA5C5F30C993660021A779 /* CitaEntity+CoreDataClass.swift in Sources */,
-				84AA5C6130C993660021A779 /* VehiculoEntity+CoreDataProperties.swift in Sources */,
-				84AA5C6230C993660021A779 /* NotificacionEntity+CoreDataProperties.swift in Sources */,
-				84AA5C6430C993660021A779 /* OrdenServicioEntity+CoreDataClass.swift in Sources */,
-				84AA5C6530C993660021A779 /* CitaEntity+CoreDataProperties.swift in Sources */,
-				84AA5C8230C99C6D0021A779 /* CalificacionEntity+CoreDataProperties.swift in Sources */,
-				84AA5C8330C99C6D0021A779 /* CalificacionEntity+CoreDataClass.swift in Sources */,
-				84AA5C6630C993660021A779 /* OrdenServicioEntity+CoreDataProperties.swift in Sources */,
-				84AA5C6730C993660021A779 /* ReclamoEntity+CoreDataClass.swift in Sources */,
-				84AA5C6830C993660021A779 /* ReclamoEntity+CoreDataProperties.swift in Sources */,
-				84AA5C6930C993660021A779 /* VehiculoEntity+CoreDataClass.swift in Sources */,
-				84AA5C6A30C993660021A779 /* NotificacionEntity+CoreDataClass.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
