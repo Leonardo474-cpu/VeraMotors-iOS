@@ -1,8 +1,7 @@
 import UIKit
 
 class ServiciosViewController: UIViewController,
-    UITableViewDelegate,
-    UITableViewDataSource {
+    UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var lblVehiculo: UILabel!
     @IBOutlet weak var lblPlaca: UILabel!
@@ -12,30 +11,22 @@ class ServiciosViewController: UIViewController,
     @IBOutlet weak var lblEtapaActual: UILabel!
 
     @IBOutlet weak var tblEtapas: UITableView!
-
     @IBOutlet weak var vistaVacia: UIView!
     @IBOutlet weak var vistaServicio: UIView!
-
     @IBOutlet weak var lblTituloVacio: UILabel!
     @IBOutlet weak var lblMensajeVacio: UILabel!
-
     @IBOutlet weak var btnSeleccionarOrden: UIButton!
     @IBOutlet weak var lblActualizacionServicio: UILabel!
 
     private var ordenes: [Orden] = []
-
     private var ordenSeleccionada: Orden?
-
     private var estados: [HistorialEstado] = []
 
     private var historialDisponible = false
-
     private var cargando = false
-
     private var consultaDetalle = UUID()
 
     override func viewDidLoad() {
-
         super.viewDidLoad()
 
         tblEtapas.delegate = self
@@ -45,72 +36,54 @@ class ServiciosViewController: UIViewController,
         lblProgreso.isHidden = true
         prgProgreso.isHidden = true
 
-        btnSeleccionarOrden.showsMenuAsPrimaryAction =
-            true
+        btnSeleccionarOrden.showsMenuAsPrimaryAction = true
 
-        navigationItem.rightBarButtonItem =
-            UIBarButtonItem(
-                barButtonSystemItem: .refresh,
-                target: self,
-                action: #selector(actualizar)
-            )
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .refresh,
+            target: self,
+            action: #selector(cargarOrdenes)
+        )
 
         cargarOrdenes()
     }
 
-    @objc private func actualizar() {
-
-        cargarOrdenes()
-    }
-
-    private func cargarOrdenes() {
-
-        if cargando {
-            return
-        }
+    @objc private func cargarOrdenes() {
+        guard !cargando else { return }
 
         cargando = true
-
         consultaDetalle = UUID()
 
-        navigationItem.rightBarButtonItem?
-            .isEnabled = false
+        navigationItem.rightBarButtonItem?.isEnabled = false
 
         mostrarMensaje(
             titulo: "Consultando servicios",
             mensaje: "Obteniendo tus órdenes activas..."
         )
 
-        OrdenService.shared.obtenerActivas {
-            [weak self] resultado in
+        let identificador = Sesion.shared.identificador
 
-            guard let self else {
+        OrdenService.shared.obtenerActivas { [weak self] resultado in
+            guard let self else { return }
+
+            self.cargando = false
+            self.navigationItem.rightBarButtonItem?.isEnabled = true
+
+            guard identificador == Sesion.shared.identificador else {
                 return
             }
 
-            self.cargando = false
-
-            self.navigationItem.rightBarButtonItem?
-                .isEnabled = true
-
             switch resultado {
-
             case .success(let ordenes):
-
-                let idAnterior =
-                    self.ordenSeleccionada?.id
-
+                let idAnterior = self.ordenSeleccionada?.id
                 self.ordenes = ordenes
 
                 guard let primera = ordenes.first else {
-
                     self.ordenSeleccionada = nil
 
                     self.mostrarMensaje(
                         titulo: "Sin servicios activos",
                         mensaje: "Cuando tu vehículo ingrese al taller, podrás consultar aquí su servicio."
                     )
-
                     return
                 }
 
@@ -121,7 +94,6 @@ class ServiciosViewController: UIViewController,
                 self.seleccionarOrden(seleccionada)
 
             case .failure(let error):
-
                 self.mostrarMensaje(
                     titulo: "Consulta no disponible",
                     mensaje: error.localizedDescription
@@ -131,23 +103,16 @@ class ServiciosViewController: UIViewController,
     }
 
     private func configurarSelector() {
-
-        btnSeleccionarOrden.isHidden =
-            ordenes.count <= 1
-
-        btnSeleccionarOrden.configuration?.title =
-            "Cambiar servicio (\(ordenes.count))"
+        btnSeleccionarOrden.isHidden = ordenes.count <= 1
+        btnSeleccionarOrden.configuration?.title = "Cambiar servicio (\(ordenes.count))"
 
         let acciones = ordenes.map { orden in
-
             UIAction(
                 title: "\(orden.nombreVehiculo) · \(orden.vehiculo.placa)",
                 subtitle: orden.codigo_ods,
                 image: UIImage(systemName: "car.fill"),
-                state: orden.id == ordenSeleccionada?.id
-                    ? .on : .off
+                state: orden.id == ordenSeleccionada?.id ? .on : .off
             ) { [weak self] _ in
-
                 self?.seleccionarOrden(orden)
             }
         }
@@ -159,53 +124,38 @@ class ServiciosViewController: UIViewController,
     }
 
     private func seleccionarOrden(_ orden: Orden) {
-
         ordenSeleccionada = orden
 
         estados.removeAll()
-
         historialDisponible = false
 
         let consulta = UUID()
-
         consultaDetalle = consulta
 
-        configurarSelector()
+        let identificador = Sesion.shared.identificador
 
+        configurarSelector()
         mostrarOrden(orden)
 
-        lblEtapaActual.text =
-            "Consultando etapas..."
-
+        lblEtapaActual.text = "Consultando etapas..."
         tblEtapas.reloadData()
 
-        OrdenService.shared.obtenerEstados(
-            id: orden.id
-        ) { [weak self] resultado in
-
+        OrdenService.shared.obtenerEstados(id: orden.id) { [weak self] resultado in
             guard let self,
-                  self.consultaDetalle == consulta else {
-
+                  self.consultaDetalle == consulta,
+                  identificador == Sesion.shared.identificador else {
                 return
             }
 
             switch resultado {
-
             case .success(let estados):
-
                 self.estados = estados
-
                 self.historialDisponible = true
-
-                self.lblEtapaActual.text =
-                    "Etapa actual: \(orden.estado_actual.nombre)"
+                self.lblEtapaActual.text = "Etapa actual: \(orden.estado_actual.nombre)"
 
             case .failure:
-
                 self.historialDisponible = false
-
-                self.lblEtapaActual.text =
-                    "Historial de etapas no disponible"
+                self.lblEtapaActual.text = "Historial de etapas no disponible"
             }
 
             self.tblEtapas.reloadData()
@@ -213,38 +163,23 @@ class ServiciosViewController: UIViewController,
     }
 
     private func mostrarOrden(_ orden: Orden) {
-
         vistaVacia.isHidden = true
-
         vistaServicio.isHidden = false
 
-        lblVehiculo.text =
-            orden.nombreVehiculo
-
-        lblPlaca.text =
-            "\(orden.vehiculo.placa) · \(orden.codigo_ods)"
-
-        lblEstado.text =
-            orden.estado_actual.nombre
-
-        lblEstado.textColor =
-            orden.estado_actual.color
+        lblVehiculo.text = orden.nombreVehiculo
+        lblPlaca.text = "\(orden.vehiculo.placa) · \(orden.codigo_ods)"
+        lblEstado.text = orden.estado_actual.nombre
+        lblEstado.textColor = orden.estado_actual.color
 
         lblActualizacionServicio.text =
             "Actualizado: \(FechaAPI.mostrar(orden.updated_at))"
     }
 
-    private func mostrarMensaje(
-        titulo: String,
-        mensaje: String
-    ) {
-
+    private func mostrarMensaje(titulo: String, mensaje: String) {
         vistaServicio.isHidden = true
-
         vistaVacia.isHidden = false
 
         lblTituloVacio.text = titulo
-
         lblMensajeVacio.text = mensaje
     }
 
@@ -254,89 +189,57 @@ class ServiciosViewController: UIViewController,
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-
-        if ordenSeleccionada == nil {
-            return 0
-        }
-
-        return EstadoOrden.allCases.count
+        return ordenSeleccionada == nil
+            ? 0
+            : EstadoOrden.allCases.count
     }
 
     func tableView(
         _ tableView: UITableView,
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
-
         let cell = tableView.dequeueReusableCell(
             withIdentifier: "EtapaCell",
             for: indexPath
         )
 
-        let etapa =
-            EstadoOrden.allCases[indexPath.row]
-
-        cell.textLabel?.text = etapa.nombre
-
-        cell.textLabel?.font =
-            .systemFont(ofSize: 16)
-
-        let esActual =
-            etapa == ordenSeleccionada?.estado_actual
+        let etapa = EstadoOrden.allCases[indexPath.row]
+        let esActual = etapa == ordenSeleccionada?.estado_actual
 
         let registro = estados.last {
             $0.estado_nuevo == etapa
         }
 
+        cell.textLabel?.text = etapa.nombre
+
+        cell.textLabel?.font = esActual
+            ? .boldSystemFont(ofSize: 16)
+            : .systemFont(ofSize: 16)
+
+        let texto: String
+        let icono: String
+        let color: UIColor
+
         if esActual {
-
-            cell.textLabel?.font =
-                .boldSystemFont(ofSize: 16)
-
-            cell.detailTextLabel?.text =
-                "Etapa actual"
-
-            cell.detailTextLabel?.textColor =
-                etapa.color
-
-            cell.imageView?.image = UIImage(
-                systemName: etapa.icono
-            )
-
-            cell.imageView?.tintColor =
-                etapa.color
+            texto = "Etapa actual"
+            icono = etapa.icono
+            color = etapa.color
 
         } else if let registro {
-
-            cell.detailTextLabel?.text =
-                "Registrada: \(registro.fechaTexto)"
-
-            cell.detailTextLabel?.textColor =
-                .systemGreen
-
-            cell.imageView?.image = UIImage(
-                systemName: "checkmark.circle.fill"
-            )
-
-            cell.imageView?.tintColor =
-                .systemGreen
+            texto = "Registrada: \(registro.fechaTexto)"
+            icono = "checkmark.circle.fill"
+            color = .systemGreen
 
         } else {
-
-            cell.detailTextLabel?.text =
-                historialDisponible
-                    ? "Sin registro"
-                    : "No disponible"
-
-            cell.detailTextLabel?.textColor =
-                .systemGray
-
-            cell.imageView?.image = UIImage(
-                systemName: "circle"
-            )
-
-            cell.imageView?.tintColor =
-                .systemGray
+            texto = historialDisponible ? "Sin registro" : "No disponible"
+            icono = "circle"
+            color = .systemGray
         }
+
+        cell.detailTextLabel?.text = texto
+        cell.detailTextLabel?.textColor = color
+        cell.imageView?.image = UIImage(systemName: icono)
+        cell.imageView?.tintColor = color
 
         return cell
     }

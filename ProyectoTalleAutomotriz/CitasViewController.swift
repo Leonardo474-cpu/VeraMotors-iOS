@@ -1,14 +1,11 @@
 import UIKit
 
 class CitasViewController: UIViewController,
-    UITableViewDelegate,
-    UITableViewDataSource {
+    UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var tblCitas: UITableView!
 
-    private var citas: [Cita] = []
     private var vehiculos: [Vehiculo] = []
-
     private var proxima: Cita?
     private var otras: [Cita] = []
 
@@ -23,13 +20,11 @@ class CitasViewController: UIViewController,
         tblCitas.allowsSelection = true
 
         let refresh = UIRefreshControl()
-
         refresh.addTarget(
             self,
             action: #selector(cargarCitas),
             for: .valueChanged
         )
-
         tblCitas.refreshControl = refresh
     }
 
@@ -39,103 +34,68 @@ class CitasViewController: UIViewController,
     }
 
     @objc private func cargarCitas() {
-
-        if cargando || cancelando {
-            return
-        }
+        guard !cargando, !cancelando else { return }
 
         cargando = true
-
-        citas.removeAll()
         vehiculos.removeAll()
-
         proxima = nil
         otras.removeAll()
 
         tblCitas.reloadData()
-
         mostrarMensaje("Cargando citas...")
 
-        VehiculoService.shared.obtenerTodos {
-            [weak self] resultado in
+        let identificador = Sesion.shared.identificador
 
-            DispatchQueue.main.async {
+        VehiculoService.shared.obtenerTodos { [weak self] resultado in
+            guard let self else { return }
 
-                guard let self else { return }
+            guard identificador == Sesion.shared.identificador else {
+                self.finalizarCarga()
+                return
+            }
 
-                if case .success(let datos) = resultado {
-                    self.vehiculos = datos
-                }
+            if case .success(let vehiculos) = resultado {
+                self.vehiculos = vehiculos
+            }
 
-                self.cargarPagina()
+            self.consultarCitas(identificador: identificador)
+        }
+    }
+
+    private func consultarCitas(identificador: UUID) {
+        CitaService.shared.obtenerTodas { [weak self] resultado in
+            guard let self else { return }
+
+            self.finalizarCarga()
+
+            guard identificador == Sesion.shared.identificador else {
+                return
+            }
+
+            switch resultado {
+            case .success(let citas):
+                self.organizarCitas(citas)
+
+            case .failure(let error):
+                self.finalizarConError(error.localizedDescription)
             }
         }
     }
 
-    private func cargarPagina(
-        cursor: String? = nil,
-        cursores: Set<String> = []
-    ) {
-
-        CitaService.shared.obtenerCitas(
-            cursor: cursor
-        ) { [weak self] resultado in
-
-            DispatchQueue.main.async {
-
-                guard let self else { return }
-
-                switch resultado {
-
-                case .success(let pagina):
-
-                    self.citas.append(
-                        contentsOf: pagina.items
-                    )
-
-                    if let siguiente = pagina.next_cursor {
-
-                        if cursores.contains(siguiente) {
-                            self.finalizarConError(
-                                "No se pudo completar la consulta."
-                            )
-                            return
-                        }
-
-                        var visitados = cursores
-                        visitados.insert(siguiente)
-
-                        self.cargarPagina(
-                            cursor: siguiente,
-                            cursores: visitados
-                        )
-
-                    } else {
-                        self.organizarCitas()
-                    }
-
-                case .failure(let error):
-
-                    self.finalizarConError(
-                        error.localizedDescription
-                    )
-                }
-            }
-        }
+    private func finalizarCarga() {
+        cargando = false
+        tblCitas.refreshControl?.endRefreshing()
     }
 
-    private func organizarCitas() {
-
+    private func organizarCitas(_ citas: [Cita]) {
         let ahora = Date()
 
         let ordenadas = citas.sorted {
-
             ($0.fechaInicio ?? .distantFuture) <
             ($1.fechaInicio ?? .distantFuture)
         }
 
         proxima = ordenadas.first {
-
             $0.estado == "PENDIENTE" &&
             ($0.fechaInicio ?? .distantPast) >= ahora
         }
@@ -144,27 +104,19 @@ class CitasViewController: UIViewController,
             $0.id != proxima?.id
         }
 
-        cargando = false
-
-        tblCitas.refreshControl?.endRefreshing()
         tblCitas.reloadData()
 
         if citas.isEmpty {
-
             mostrarMensaje(
                 "No tienes citas programadas.\nContacta con tu taller para coordinar una visita."
             )
-
         } else {
-
             tblCitas.backgroundView = nil
         }
     }
 
     private func mostrarMensaje(_ mensaje: String) {
-
         let label = UILabel()
-
         label.text = mensaje
         label.textAlignment = .center
         label.textColor = .secondaryLabel
@@ -175,28 +127,16 @@ class CitasViewController: UIViewController,
     }
 
     private func finalizarConError(_ mensaje: String) {
-
-        cargando = false
-
-        citas.removeAll()
         proxima = nil
         otras.removeAll()
 
-        tblCitas.refreshControl?.endRefreshing()
         tblCitas.reloadData()
-
         mostrarMensaje("No se pudieron cargar las citas.")
 
-        mostrarAlerta(
-            titulo: "Error",
-            mensaje: mensaje
-        )
+        mostrarAlerta(titulo: "Error", mensaje: mensaje)
     }
 
-    private func cita(
-        en indexPath: IndexPath
-    ) -> Cita? {
-
+    private func cita(en indexPath: IndexPath) -> Cita? {
         if indexPath.section == 0 {
             return proxima
         }
@@ -204,26 +144,19 @@ class CitasViewController: UIViewController,
         return otras[indexPath.row]
     }
 
-    private func nombreVehiculo(
-        de cita: Cita
-    ) -> String {
-
-        if let vehiculo = vehiculos.first(
-            where: { $0.id == cita.vehiculo_id }
-        ) {
-
-            return "\(vehiculo.nombreCompleto) · \(vehiculo.placa)"
+    private func nombreVehiculo(de cita: Cita) -> String {
+        guard let vehiculo = vehiculos.first(where: {
+            $0.id == cita.vehiculo_id
+        }) else {
+            return "Vehículo no disponible"
         }
 
-        return "Vehículo no disponible"
+        return "\(vehiculo.nombreCompleto) · \(vehiculo.placa)"
     }
 
     // MARK: - Tabla
 
-    func numberOfSections(
-        in tableView: UITableView
-    ) -> Int {
-
+    func numberOfSections(in tableView: UITableView) -> Int {
         return 2
     }
 
@@ -231,7 +164,6 @@ class CitasViewController: UIViewController,
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-
         if section == 0 {
             return proxima == nil ? 0 : 1
         }
@@ -243,7 +175,6 @@ class CitasViewController: UIViewController,
         _ tableView: UITableView,
         titleForHeaderInSection section: Int
     ) -> String? {
-
         if section == 0 {
             return proxima == nil ? nil : "Próxima cita"
         }
@@ -255,44 +186,28 @@ class CitasViewController: UIViewController,
         _ tableView: UITableView,
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
-
         let cell = tableView.dequeueReusableCell(
             withIdentifier: "CitaCell",
             for: indexPath
         )
 
         if let cita = cita(en: indexPath) {
-
-            cell.textLabel?.text =
-                nombreVehiculo(de: cita)
-
-            cell.detailTextLabel?.text =
-                "\(cita.fechaTexto) · \(cita.estadoTexto)"
-
-            cell.imageView?.image = UIImage(
-                systemName: cita.iconoEstado
-            )
-
-            cell.imageView?.tintColor =
-                cita.colorEstado
-
+            cell.textLabel?.text = nombreVehiculo(de: cita)
+            cell.detailTextLabel?.text = "\(cita.fechaTexto) · \(cita.estadoTexto)"
+            cell.imageView?.image = UIImage(systemName: cita.iconoEstado)
+            cell.imageView?.tintColor = cita.colorEstado
             cell.accessoryType = .disclosureIndicator
             cell.selectionStyle = .default
         }
 
-        if indexPath.section == 0 {
-
-            cell.backgroundColor = UIColor(
+        cell.backgroundColor = indexPath.section == 0
+            ? UIColor(
                 red: 228.0 / 255,
                 green: 237.0 / 255,
                 blue: 247.0 / 255,
                 alpha: 1
             )
-
-        } else {
-
-            cell.backgroundColor = .white
-        }
+            : .white
 
         return cell
     }
@@ -303,15 +218,9 @@ class CitasViewController: UIViewController,
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
+        tableView.deselectRow(at: indexPath, animated: true)
 
-        tableView.deselectRow(
-            at: indexPath,
-            animated: true
-        )
-
-        guard let cita = cita(en: indexPath) else {
-            return
-        }
+        guard let cita = cita(en: indexPath) else { return }
 
         let mensaje = """
         \(nombreVehiculo(de: cita))
@@ -334,12 +243,10 @@ class CitasViewController: UIViewController,
         ))
 
         if cita.estado == "PENDIENTE" {
-
             alerta.addAction(UIAlertAction(
                 title: "Cancelar cita",
                 style: .destructive
             ) { [weak self] _ in
-
                 self?.confirmarCancelacion(cita)
             })
         }
@@ -353,10 +260,8 @@ class CitasViewController: UIViewController,
         _ tableView: UITableView,
         trailingSwipeActionsConfigurationForRowAt indexPath: IndexPath
     ) -> UISwipeActionsConfiguration? {
-
         guard let cita = cita(en: indexPath),
               cita.estado == "PENDIENTE" else {
-
             return nil
         }
 
@@ -364,26 +269,18 @@ class CitasViewController: UIViewController,
             style: .destructive,
             title: "Cancelar"
         ) { [weak self] _, _, completion in
-
             completion(false)
-
             self?.confirmarCancelacion(cita)
         }
 
-        let configuracion = UISwipeActionsConfiguration(
-            actions: [accion]
-        )
-
+        let configuracion = UISwipeActionsConfiguration(actions: [accion])
         configuracion.performsFirstActionWithFullSwipe = false
 
         return configuracion
     }
 
     private func confirmarCancelacion(_ cita: Cita) {
-
-        if cancelando || cargando {
-            return
-        }
+        guard !cancelando, !cargando else { return }
 
         let alerta = UIAlertController(
             title: "Cancelar cita",
@@ -400,7 +297,6 @@ class CitasViewController: UIViewController,
             title: "Cancelar cita",
             style: .destructive
         ) { [weak self] _ in
-
             self?.cancelarCita(cita)
         })
 
@@ -408,32 +304,28 @@ class CitasViewController: UIViewController,
     }
 
     private func cancelarCita(_ cita: Cita) {
-
         cancelando = true
 
-        CitaService.shared.cancelarCita(
-            id: cita.id
-        ) { [weak self] resultado in
+        let identificador = Sesion.shared.identificador
 
-            DispatchQueue.main.async {
+        CitaService.shared.cancelarCita(id: cita.id) { [weak self] resultado in
+            guard let self else { return }
 
-                guard let self else { return }
+            self.cancelando = false
 
-                self.cancelando = false
+            guard identificador == Sesion.shared.identificador else {
+                return
+            }
 
-                switch resultado {
+            switch resultado {
+            case .success:
+                self.cargarCitas()
 
-                case .success:
-
-                    self.cargarCitas()
-
-                case .failure(let error):
-
-                    self.mostrarAlerta(
-                        titulo: "No se pudo cancelar",
-                        mensaje: error.localizedDescription
-                    )
-                }
+            case .failure(let error):
+                self.mostrarAlerta(
+                    titulo: "No se pudo cancelar",
+                    mensaje: error.localizedDescription
+                )
             }
         }
     }

@@ -19,6 +19,15 @@ final class CitaService {
         )
     }
 
+    func obtenerTodas(
+        completion: @escaping (Result<[Cita], Error>) -> Void
+    ) {
+        APIService.shared.obtenerTodas(
+            ruta: rutaBase,
+            completion: completion
+        )
+    }
+
     func cancelarCita(
         id: String,
         completion: @escaping (Result<Cita, Error>) -> Void

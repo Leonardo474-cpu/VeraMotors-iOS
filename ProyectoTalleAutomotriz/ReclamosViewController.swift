@@ -1,65 +1,49 @@
 import UIKit
 
 class ReclamosViewController: UIViewController,
-    UITableViewDelegate,
-    UITableViewDataSource {
+    UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var tblReclamos: UITableView!
     @IBOutlet weak var lblResumen: UILabel!
     @IBOutlet weak var vistaVacia: UIView!
-
     @IBOutlet weak var lblTituloVacio: UILabel!
     @IBOutlet weak var lblMensajeVacio: UILabel!
 
     private var reclamos: [Reclamo] = []
-
     private var cargando = false
 
     override func viewDidLoad() {
-
         super.viewDidLoad()
 
         tblReclamos.delegate = self
         tblReclamos.dataSource = self
 
         let refresh = UIRefreshControl()
-
         refresh.addTarget(
             self,
             action: #selector(cargarReclamos),
             for: .valueChanged
         )
-
         tblReclamos.refreshControl = refresh
 
-        navigationItem.rightBarButtonItem =
-            UIBarButtonItem(
-                barButtonSystemItem: .refresh,
-                target: self,
-                action: #selector(cargarReclamos)
-            )
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .refresh,
+            target: self,
+            action: #selector(cargarReclamos)
+        )
     }
 
     override func viewWillAppear(_ animated: Bool) {
-
         super.viewWillAppear(animated)
-
         cargarReclamos()
     }
 
     @objc private func cargarReclamos() {
+        guard !cargando else { return }
 
-        if cargando {
-            return
-        }
-
-        cargando = true
-
-        navigationItem.rightBarButtonItem?
-            .isEnabled = false
+        cambiarCarga(true)
 
         reclamos.removeAll()
-
         tblReclamos.reloadData()
 
         mostrarMensaje(
@@ -67,42 +51,24 @@ class ReclamosViewController: UIViewController,
             mensaje: "Obteniendo tus solicitudes..."
         )
 
-        let identificador =
-            Sesion.shared.identificador
+        let identificador = Sesion.shared.identificador
 
-        ReclamoService.shared.obtenerReclamos {
-            [weak self] resultado in
+        ReclamoService.shared.obtenerReclamos { [weak self] resultado in
+            guard let self else { return }
 
-            guard let self else {
-                return
-            }
+            self.cambiarCarga(false)
 
-            self.cargando = false
-
-            self.navigationItem.rightBarButtonItem?
-                .isEnabled = true
-
-            self.tblReclamos.refreshControl?
-                .endRefreshing()
-
-            guard identificador ==
-                Sesion.shared.identificador else {
-
+            guard identificador == Sesion.shared.identificador else {
                 return
             }
 
             switch resultado {
-
             case .success(let reclamos):
-
                 self.reclamos = reclamos
-
                 self.actualizarResumen()
-
                 self.tblReclamos.reloadData()
 
             case .failure(let error):
-
                 self.mostrarMensaje(
                     titulo: "Consulta no disponible",
                     mensaje: error.localizedDescription
@@ -111,24 +77,28 @@ class ReclamosViewController: UIViewController,
         }
     }
 
-    private func actualizarResumen() {
+    private func cambiarCarga(_ estado: Bool) {
+        cargando = estado
+        navigationItem.rightBarButtonItem?.isEnabled = !estado
 
+        if !estado {
+            tblReclamos.refreshControl?.endRefreshing()
+        }
+    }
+
+    private func actualizarResumen() {
         let cantidad = reclamos.count
 
-        if cantidad == 0 {
-
+        if reclamos.isEmpty {
             mostrarMensaje(
                 titulo: "Sin reclamos registrados",
                 mensaje: "Aquí podrás consultar y dar seguimiento a tus reclamos."
             )
-
             return
         }
 
         vistaVacia.isHidden = true
-
         tblReclamos.isHidden = false
-
         lblResumen.isHidden = false
 
         lblResumen.text = cantidad == 1
@@ -136,19 +106,12 @@ class ReclamosViewController: UIViewController,
             : "\(cantidad) reclamos registrados"
     }
 
-    private func mostrarMensaje(
-        titulo: String,
-        mensaje: String
-    ) {
-
+    private func mostrarMensaje(titulo: String, mensaje: String) {
         vistaVacia.isHidden = false
-
         tblReclamos.isHidden = true
-
         lblResumen.isHidden = true
 
         lblTituloVacio.text = titulo
-
         lblMensajeVacio.text = mensaje
     }
 
@@ -158,7 +121,6 @@ class ReclamosViewController: UIViewController,
         _ tableView: UITableView,
         numberOfRowsInSection section: Int
     ) -> Int {
-
         return reclamos.count
     }
 
@@ -166,7 +128,6 @@ class ReclamosViewController: UIViewController,
         _ tableView: UITableView,
         cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
-
         let cell = tableView.dequeueReusableCell(
             withIdentifier: "ReclamoCell",
             for: indexPath
@@ -175,20 +136,10 @@ class ReclamosViewController: UIViewController,
         let reclamo = reclamos[indexPath.row]
 
         cell.textLabel?.text = reclamo.titulo
-
-        cell.detailTextLabel?.text =
-            "\(reclamo.estadoTexto) · \(reclamo.fechaTexto)"
-
-        cell.detailTextLabel?.textColor =
-            reclamo.colorEstado
-
-        cell.imageView?.image = UIImage(
-            systemName: reclamo.iconoEstado
-        )
-
-        cell.imageView?.tintColor =
-            reclamo.colorEstado
-
+        cell.detailTextLabel?.text = "\(reclamo.estadoTexto) · \(reclamo.fechaTexto)"
+        cell.detailTextLabel?.textColor = reclamo.colorEstado
+        cell.imageView?.image = UIImage(systemName: reclamo.iconoEstado)
+        cell.imageView?.tintColor = reclamo.colorEstado
         cell.accessoryType = .disclosureIndicator
 
         return cell
@@ -200,11 +151,7 @@ class ReclamosViewController: UIViewController,
         _ tableView: UITableView,
         didSelectRowAt indexPath: IndexPath
     ) {
-
-        tableView.deselectRow(
-            at: indexPath,
-            animated: true
-        )
+        tableView.deselectRow(at: indexPath, animated: true)
 
         performSegue(
             withIdentifier: "mostrarDetalleReclamo",
@@ -212,15 +159,9 @@ class ReclamosViewController: UIViewController,
         )
     }
 
-    override func prepare(
-        for segue: UIStoryboardSegue,
-        sender: Any?
-    ) {
-
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "mostrarDetalleReclamo",
-           let destino = segue.destination
-                as? DetalleReclamoViewController {
-
+           let destino = segue.destination as? DetalleReclamoViewController {
             destino.reclamo = sender as? Reclamo
         }
     }
