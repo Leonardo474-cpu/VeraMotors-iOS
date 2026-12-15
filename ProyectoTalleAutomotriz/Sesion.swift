@@ -1,9 +1,7 @@
 import Foundation
 
 extension Notification.Name {
-
-    static let sesionExpirada =
-        Notification.Name("sesionExpirada")
+    static let sesionExpirada = Notification.Name("sesionExpirada")
 }
 
 final class Sesion {
@@ -13,7 +11,6 @@ final class Sesion {
     private(set) var identificador = UUID()
 
     var usuario: Usuario? {
-
         didSet {
             identificador = UUID()
         }
@@ -22,10 +19,7 @@ final class Sesion {
     private init() {}
 
     func invalidar() {
-
-        guard usuario != nil else {
-            return
-        }
+        guard usuario != nil else { return }
 
         usuario = nil
 
